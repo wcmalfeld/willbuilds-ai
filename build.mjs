@@ -190,7 +190,7 @@ ${filterTags.map((t) => `        <button class="chip" type="button" data-tag="${
     </div>
 ${list}
   </section>`;
-  return shell({ path, title: `${title} — willbuilds.ai`, description: site.sections[key], active: key, body });
+  return shell({ path, title: `${title} | willbuilds.ai`, description: site.sections[key], active: key, body });
 }
 
 function projectPage(p) {
@@ -234,7 +234,7 @@ ${readmeSection('tags', tagList(p.tags))}
   </article>`;
   return shell({
     path,
-    title: `${p.title} — willbuilds.ai`,
+    title: `${p.title} | willbuilds.ai`,
     description: p.description,
     active: p.category,
     image: p.thumbnail,
@@ -250,7 +250,7 @@ function notesPage() {
   <ul class="proj-list">
 ${notes.map((n) => noteRow(n, r, 'h2')).join('\n')}
   </ul>`;
-  return shell({ path, title: 'Notes — willbuilds.ai', description: site.sections.notes, active: 'notes', body });
+  return shell({ path, title: 'Notes | willbuilds.ai', description: site.sections.notes, active: 'notes', body });
 }
 
 function notePage(n) {
@@ -265,7 +265,7 @@ ${markdown(n.body)}
     </div>
     <p class="back-link"><a href="${r}notes/">← back to notes</a></p>
   </article>`;
-  return shell({ path, title: `${n.title} — willbuilds.ai`, description: n.summary, active: 'notes', body });
+  return shell({ path, title: `${n.title} | willbuilds.ai`, description: n.summary, active: 'notes', body });
 }
 
 function aboutPage() {
@@ -282,7 +282,7 @@ ${readmeSection('elsewhere', `<ul class="link-list">
 ${site.links.map((l) => `      <li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)}</a></li>`).join('\n')}
       <li><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></li>
     </ul>`)}`;
-  return shell({ path, title: 'About — willbuilds.ai', description: `${site.name}, ${site.role}.`, active: 'about', body });
+  return shell({ path, title: 'About | willbuilds.ai', description: `${site.name}, ${site.role}.`, active: 'about', body });
 }
 
 function notFoundPage() {
@@ -305,7 +305,7 @@ function notFoundPage() {
       </div>
     </div>
   </section>`;
-  return shell({ path: '404.html', root: r, title: 'Not found — willbuilds.ai', description: site.description, body, noindex: true });
+  return shell({ path: '404.html', root: r, title: 'Not found | willbuilds.ai', description: site.description, body, noindex: true });
 }
 
 function sitemap() {
