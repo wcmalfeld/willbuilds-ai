@@ -65,7 +65,7 @@ Optional fields — any that are missing are simply left off the page:
 | Field | Notes |
 |---|---|
 | `featured` | `true` to show it as a card on the homepage below the flagships (up to 9; any beyond that are left off, in file order). None are featured now, so the homepage shows only flagships |
-| `flagship` | `true` on up to three projects: they get larger cards above the homepage's featured grid, in file order, and come first in the search engine description |
+| `flagship` | `true` on up to three projects: they get larger cards above the homepage's featured grid, in file order |
 | `testimonial` | A client's own words, used with their permission: `{ "quote": "…", "name": "…", "role": "Owner, …" }`. Shown on the flagship card and the project page. Don't type quotation marks around the quote; the build adds them |
 | `client`, `access` | Who it was built for, and who can use it (for private apps with no public link). Shown under the title |
 | `stats` | Headline numbers under the main screenshot: `[{ "value": "33", "label": "bike models" }]` |
@@ -84,7 +84,7 @@ The build stops with a clear message if a required field is missing, a slug is d
 
 ## Search engine description
 
-The homepage's description (the text Google usually shows under the link) is generated: it lists the featured projects in homepage order, followed by `tagline` from `content/site.json`. Names are added while the description stays within about 160 characters; any that don't fit become "and more". Feature or reorder projects, rebuild, and the description follows.
+The homepage's description (the text Google usually shows under the link) is `description` in `content/site.json`. Keep it within about 160 characters, and update it when the flagship clients change.
 
 ## Add a note
 
