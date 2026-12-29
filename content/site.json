@@ -26,7 +26,7 @@
       {
         "key": "mathlete",
         "title": "Mathlete learning tools",
-        "blurb": "Interactive math games I built for Mathlete MTB, my math and physics tutoring for young athletes. Each one puts students in a mountain-bike scenario and runs at six levels, from Algebra I through Calculus.",
+        "blurb": "Math and physics courses and interactive labs for young athletes, taught through the sports they already love.",
         "link": { "url": "https://www.mathletemtb.com/", "text": "about mathlete mtb" }
       },
       {
@@ -57,7 +57,7 @@
     ]
   },
   "sections": {
-    "projects": "Software I've built for local businesses, for my students and for myself: a bike shop training app, interactive math games from Algebra I through Calculus, HVAC design software, and tools for volunteer teams, writing and planning.",
+    "projects": "Software I've built for local businesses, for my students and for myself: a bike shop training app, math and physics courses for student athletes, HVAC design software, and tools for volunteer teams, writing and planning.",
     "lab": "Prototypes and experiments — ideas with a working implementation that aren't finished products yet.",
     "notes": "Writing on building software, AI and teaching."
   }
