@@ -471,7 +471,7 @@ function testimonialHtml(t) {
   return `
         <figure class="testimonial">
           <blockquote>“${esc(t.quote)}”</blockquote>
-          <figcaption>— ${esc(t.name)}${t.role ? `, ${esc(t.role)}` : ''}</figcaption>
+          <figcaption>${esc(t.name)}${t.role ? `, ${esc(t.role)}` : ''}</figcaption>
         </figure>`;
 }
 

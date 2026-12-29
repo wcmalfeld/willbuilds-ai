@@ -242,14 +242,14 @@
     "group": "business",
     "status": "in-development",
     "summary": "AI drafts the next step for each customer request; a person approves it.",
-    "description": "AI-assisted operations for small businesses: RelayOps takes in customer requests, classifies and summarizes them with an AI model, pulls up the relevant business records and proposes the next step — a reply, a service ticket, an appointment or a refund request — for a person to review, approve and execute.",
+    "description": "AI-assisted operations for small businesses: RelayOps takes in customer requests, classifies and summarizes them with an AI model, pulls up the relevant business records and proposes the next step (a reply, a service ticket, an appointment or a refund request) for a person to review, approve and execute.",
     "overview": [
       "Small businesses lose hours sorting the same customer requests: where's my order, is my bike ready, can I book a tune-up. RelayOps reads each request, works out what it's about, finds the matching orders, customers and policies, and drafts the next step with every claim labelled as confirmed by records, supplied by the customer, an assumption or not available.",
-      "It is deliberately not an autonomous agent. The AI can only propose one of seven fixed, schema-checked action types. Application code decides the risk, a person executes, and high-risk actions also need an owner's approval that is bound to the exact values approved — change anything and the approval is void. Every step lands in an append-only audit log.",
-      "The demo business is Summit Cycles, a fictional bike shop, with a second fictional business, Harbor Kayak Co., to show that each company's data is walled off. All data is fictional, and customer messages are simulated — nothing is emailed."
+      "It is deliberately not an autonomous agent. The AI can only propose one of seven fixed, schema-checked action types. Application code decides the risk, a person executes, and high-risk actions also need an owner's approval that is bound to the exact values approved. Change anything and the approval is void. Every step lands in an append-only audit log.",
+      "The demo business is Summit Cycles, a fictional bike shop, with a second fictional business, Harbor Kayak Co., to show that each company's data is walled off. All data is fictional, and customer messages are simulated, so nothing is emailed."
     ],
     "howTo": {
-      "intro": "RelayOps runs locally with Node.js 22.12+ and PostgreSQL 15+. No AI credentials are needed — it uses a built-in mock model by default. Set it up once:",
+      "intro": "RelayOps runs locally with Node.js 22.12+ and PostgreSQL 15+. No AI credentials are needed, because it uses a built-in mock model by default. Set it up once:",
       "setup": [
         "npm install",
         "cp .env.example .env.local",
@@ -262,7 +262,7 @@
         "Sign in as Priya, a front-desk member. The login page has one-click buttons for every demo account; all use the password relayops-demo-2026.",
         "Open Requests → New request. Enter Alex Morgan, alex.morgan@example.com, the subject \"Where is my order?\" and the message \"Order SC-10421, when will it arrive?\". Leave \"Classify and draft with AI\" checked and create it.",
         "On the request page, compare the original message with the AI interpretation: the category, how sure it is, and the order number it pulled out. \"Business records found\" shows the order, customer and shipping policy it retrieved.",
-        "Review the \"Send customer response\" proposal — the exact recipient, subject and body. Edit it if you like (the AI's version is kept), then click \"Send for approval\". Members can't approve their own proposals.",
+        "Review the \"Send customer response\" proposal: the exact recipient, subject and body. Edit it if you like (the AI's version is kept), then click \"Send for approval\". Members can't approve their own proposals.",
         "Sign out and sign in as Maya, the owner. Open Approvals, choose the pending proposal, then \"Review and decide\" → \"Approve and execute\".",
         "The reply appears under Messages, labelled Simulated, and the request is completed. The Activity timeline and the business-wide Audit log show every step, from received to executed."
       ],
@@ -275,7 +275,7 @@
       ]
     },
     "details": [
-      "Seven typed actions: customer replies, service tickets, appointments, internal notes, status and assignment changes, and refund requests — which are drafts only, since no money moves.",
+      "Seven typed actions: customer replies, service tickets, appointments, internal notes, status and assignment changes, and refund requests, which are drafts only, since no money moves.",
       "Risk levels are defined in code, never by the model; workflow rules can add approval requirements but nothing can remove one.",
       "Approvals are tied to a hash of the exact values, and the database refuses to execute anything without a matching approval. Each proposal can run exactly once.",
       "Row-level security in Postgres separates businesses on every query; members see only requests assigned to them or unassigned.",
@@ -316,7 +316,7 @@
       ]
     },
     "details": [
-      "One questionnaire definition drives both the form and the server-side validation, so the questions never drift — and it will be what the AI prompt is built from.",
+      "One questionnaire definition drives both the form and the server-side validation, so the questions never drift, and it will be what the AI prompt is built from.",
       "Structured choices where possible, with free-text notes, so answers are easy to compare across volunteers.",
       "Mission status tracks automatically: collecting → ready for consensus → complete.",
       "Plain HTML, CSS and JavaScript with no build step, served by Express, with SQLite in a single file.",
@@ -335,13 +335,13 @@
     "group": "writing",
     "status": "in-development",
     "summary": "Turns short writing into images of words on real surfaces.",
-    "description": "An open-source studio that turns short writing into images where the words look physically written, painted, printed or traced onto a real surface — made for Substack Notes and other feeds.",
+    "description": "An open-source studio that turns short writing into images where the words look physically written, painted, printed or traced onto a real surface. Made for Substack Notes and other feeds.",
     "overview": [
-      "Text-on-image posts usually come out looking flat or, when an image model draws the words, misspelled. Surface Studio never lets an image model draw your text. Type the words, pick a surface — brick, paper, a chalkboard, a fogged window and 57 more — choose how the words go on (spray, ink, chalk, paint, print and more), then pick a composition and export.",
+      "Text-on-image posts usually come out looking flat or, when an image model draws the words, misspelled. Surface Studio never lets an image model draw your text. Type the words, pick a surface (brick, paper, a chalkboard, a fogged window and 57 more), choose how the words go on (spray, ink, chalk, paint, print and more), then pick a composition and export.",
       "Every image is built from three independent layers: the scene, the typography and the material. They're merged only at the end, with perspective, bends, relief and lighting tying them together. Editing the text never regenerates the scene, and changing the surface never touches the text. Every render checks that the drawn characters match your text exactly, and export refuses to write a file if they don't."
     ],
     "details": [
-      "61 surfaces, each rendering in four compositions, with text verified exact on every one — including punctuation, emoji, accents and CJK.",
+      "61 surfaces, each rendering in four compositions, with text verified exact on every one, including punctuation, emoji, accents and CJK.",
       "Controls for alignment, size and emphasis, material intensity and drips, lighting, mood and rotation.",
       "Optional AI scene generation (OpenAI, Google Imagen, Replicate) produces a blank surface; you place the writing by dragging four corners.",
       "A framework-free rendering engine and studio UI, a single-file browser prototype, and a full-stack Next.js app with SQLite storage.",
@@ -366,7 +366,7 @@
     ],
     "details": [
       "Five habit types: check-off, amount, times per period, measurement and quit.",
-      "Flexible schedules — daily, weekdays, every N days, N times a week or month — with partial, skipped and paused days that each affect streaks differently.",
+      "Flexible schedules (daily, weekdays, every N days, N times a week or month), with partial, skipped and paused days that each affect streaks differently.",
       "A library of 121 habit templates to search, preview and customize.",
       "Tasks with lists, due dates, priorities, recurrence, reminders and drag-to-reorder.",
       "A calendar with habit rings and task dots on every day.",
@@ -390,13 +390,13 @@
     "description": "A private library for the lessons and ideas worth keeping. Every note is a page of notebook paper: capture a thought in a few seconds, scroll back through them one at a time, or lay them all out on a desk.",
     "overview": [
       "The lessons that change how I work and live tend to get lost in random notes apps, screenshots and bookmarks. The Notebook gives them one quiet home. Each note is a page of notebook paper, and adding one takes a few seconds with Quick Capture.",
-      "Reading them back is the point. The Scroll shows one note at a time — newest first, favorites only, or shuffled — and the Library lays every note out on a desk with search, categories and favorites. New notebooks start with twelve categories, such as Mindset, Discipline, Money and Health & Fitness."
+      "Reading them back is the point. The Scroll shows one note at a time (newest first, favorites only, or shuffled), and the Library lays every note out on a desk with search, categories and favorites. New notebooks start with twelve categories, such as Mindset, Discipline, Money and Health & Fitness."
     ],
     "details": [
       "Your original writing can't be changed: edits are saved as revisions, and any edited note can show its original version.",
       "Search combines ranked full-text search with partial-word matching across titles, writing, tags and categories.",
       "Shuffle uses a seeded order, so paging through a shuffled feed never repeats or skips a note.",
-      "Each person's notes are walled off twice — in every query and in the database itself.",
+      "Each person's notes are walled off twice: in every query and in the database itself.",
       "Export everything to Markdown or JSON; deleting your account removes everything.",
       "Next: uploading and importing existing notes, and AI suggestions for titles, categories and tags that are always labeled and never rewrite your words."
     ],
@@ -416,7 +416,7 @@
     "summary": "An AI strategist that finds what's holding you back and plans your next move.",
     "description": "An AI-powered personal strategy app that treats your life like a game: it maps where you are, finds the one constraint holding you back, and turns that into a 30-day campaign, a daily plan and your highest-leverage next move.",
     "overview": [
-      "Most planners hand you a to-do list. Life as a Game starts with strategy: it maps your life across stability, money, career, health, people, adventure and craft, works out the single constraint holding everything else back, and builds a 30-day campaign to break it — with milestones, a daily plan and one highest-leverage move for today.",
+      "Most planners hand you a to-do list. Life as a Game starts with strategy: it maps your life across stability, money, career, health, people, adventure and craft, works out the single constraint holding everything else back, and builds a 30-day campaign to break it, with milestones, a daily plan and one highest-leverage move for today.",
       "Mission Control shows that move with why it matters, what success means, what comes next and a smaller version for low-energy days, along with your level, XP and streak. When the day goes sideways, \"My day changed. Replan.\" rebuilds the plan, and Reconcile decides which missed tasks still matter instead of pushing them all forward.",
       "The AI strategist never changes anything on its own: every suggestion comes back as a list of changes you approve. You can explore the live version with Jordan, an example player, or start your own game. The hosted version runs without the AI; run it locally with an Anthropic API key to turn on strategy, replanning and coaching."
     ],
