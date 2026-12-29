@@ -17,13 +17,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/style.css">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <a class="skip-link" href="#main">skip to content</a>
 
 <header class="topbar">
   <div class="wrap">
-    <a class="prompt-logo" href="../../" aria-label="willbuilds.ai home"><span class="user">will</span><span class="at">@</span><span class="host">builds</span><span class="sep">:~$</span></a>
+    <a class="prompt-logo" href="../../"><span class="user">will</span><span class="at">@</span><span class="host">builds</span><span class="sep">:~$</span><span class="visually-hidden"> — willbuilds.ai home</span></a>
     <nav aria-label="Primary">
       <ul class="topnav">
         <li><a href="../../projects/" aria-current="true">projects</a></li>
@@ -47,7 +49,7 @@
       <div><dt>built with</dt><dd>Node.js, Express, SQLite, JavaScript, Claude API (planned)</dd></div>
     </dl>
     <div class="btn-row"><a class="btn" href="https://github.com/wcmalfeld/SAR" target="_blank" rel="noopener">source code →</a></div>
-    <figure class="readme-media"><img src="../../images/sar-debrief.png" alt="SAR Debrief's Start a new mission form, filled in for a missing hiker in the Remarkables range near Queenstown, New Zealand, with 7 expected volunteers"></figure>
+    <figure class="readme-media"><img src="../../images/sar-debrief.png" width="1600" height="1000" alt="SAR Debrief's Start a new mission form, filled in for a missing hiker in the Remarkables range near Queenstown, New Zealand, with 7 expected volunteers"></figure>
     <section class="readme-sect">
       <h2 class="readme-h"><span class="hash" aria-hidden="true">## </span>overview</h2>
       <p>After a search-and-rescue mission, every volunteer saw a different part of it. Collecting those accounts and turning them into one debrief usually means a lot of note-chasing, and details that don't match get smoothed over. SAR Debrief gives every volunteer the same structured questionnaire built on standard SAR debrief topics, so their answers can be compared side by side.</p>
@@ -63,6 +65,7 @@
 npm run dev      # http://localhost:3000</code></pre>
       <ol class="howto-steps"><li>Create a mission from the dashboard: name, date, location, a description of the subject, and how many volunteers are expected to submit a debrief.</li><li>The app generates a short mission code, such as 4YVHLB, and opens the mission status page, which shows submission progress and a link to the debrief form.</li><li>Share the form link with the team. Each volunteer enters their name and fills out the debrief questionnaire; each person can submit only once per mission.</li><li>When the last expected volunteer submits, the mission moves from collecting to ready for consensus. If someone never submits, the mission lead can use &quot;Close submissions now&quot; on the status page.</li></ol>
     </section>
+
     <section class="readme-sect">
       <h2 class="readme-h"><span class="hash" aria-hidden="true">## </span>details</h2>
       <ul><li>One questionnaire definition drives both the form and the server-side validation, so the questions never drift — and it will be what the AI prompt is built from.</li><li>Structured choices where possible, with free-text notes, so answers are easy to compare across volunteers.</li><li>Mission status tracks automatically: collecting → ready for consensus → complete.</li><li>Plain HTML, CSS and JavaScript with no build step, served by Express, with SQLite in a single file.</li><li>Next: AI consensus generation with the Claude API, a full view of each volunteer's submission, PDF or text export, passcodes, and testing with realistic multi-volunteer missions.</li></ul>

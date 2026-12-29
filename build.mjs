@@ -5,7 +5,8 @@
    run `node build.mjs`, then commit the generated files.
    ============================================================ */
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -60,9 +61,10 @@ console.log(`built ${pages.length} pages + 404.html, sitemap.xml (${projects.len
 
 function homePage() {
   const r = '';
-  const featured = projects.filter((p) => p.featured);
+  const flagship = projects.find((p) => p.flagship);
+  const featured = projects.filter((p) => p.featured && p !== flagship);
   // Nine fills three full rows of the three-column card grid.
-  const picks = (featured.length ? featured : inSection('projects')).slice(0, 9);
+  const picks = (featured.length ? featured : inSection('projects').filter((p) => p !== flagship)).slice(0, 9);
   const recent = notes.slice(0, 3);
   const body = `
   <section class="term" aria-labelledby="intro-title">
@@ -83,6 +85,7 @@ ${site.intro.map((l) => `      <p class="term-line term-out">${esc(l)}</p>`).joi
       <p class="term-line"><span class="term-prompt" aria-hidden="true">$</span> <span class="cursor" aria-hidden="true"></span></p>
     </div>
   </section>
+${flagship ? flagshipPanel(flagship, r) : ''}
 ${picks.length ? `
   <section class="sect" aria-labelledby="featured-title">
     ${sectHead('featured-title', '$ ls ./projects --featured', 'Featured projects')}
@@ -105,7 +108,7 @@ ${recent.map((n) => noteRow(n, r, 'h3')).join('\n')}
   return shell({
     path: '',
     title: site.title,
-    description: featuredDescription(picks),
+    description: featuredDescription([flagship, ...picks].filter(Boolean)),
     head: `<script>
   /* The site used to be one page; send old #projects / #about links to the new pages. */
   (function () { var to = { '#projects': 'projects/', '#about': 'about/' }[location.hash]; if (to) location.replace(to); })();
@@ -172,7 +175,7 @@ ${items.map((p) => projectRow(p, r, 'h2', { compact: true })).join('\n')}
   const body = `
   ${pageHead(r, [[key]], title, site.sections[key])}
   <section class="listing" data-listing data-noun="${noun[0]}" data-nouns="${noun[1]}" aria-label="${esc(title)}">
-    <div class="list-tools" data-tools hidden>
+    <div class="list-tools" data-tools>
       <div class="search">
         <label class="search-label" for="q-${key}"><span aria-hidden="true">$ grep -i</span><span class="visually-hidden">Search ${noun[1]}</span></label>
         <input class="search-input" id="q-${key}" type="search" placeholder="search ${noun[1]}…" autocomplete="off" spellcheck="false" data-query>
@@ -201,6 +204,8 @@ function projectPage(p) {
   ].filter(Boolean);
   const meta = [
     ['status', statusBadge(p.status, '')],
+    p.client && ['built for', esc(p.client)],
+    p.access && ['access', esc(p.access)],
     ['section', `<a href="${sectionHref}">${p.category}${group ? ` / ${group.key}` : ''}</a>`],
     p.technologies?.length && ['built with', esc(p.technologies.join(', '))],
   ].filter(Boolean);
@@ -211,11 +216,15 @@ function projectPage(p) {
 ${meta.map(([k, v]) => `      <div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n')}
     </dl>${links.length ? `
     <div class="btn-row">${links.join('\n      ')}</div>` : ''}${p.thumbnail ? `
-    <figure class="readme-media"><img src="${r}${esc(p.thumbnail)}" alt="${esc(p.thumbnailAlt || `${p.title} screenshot`)}"></figure>` : ''}
+    ${figure({ src: p.thumbnail, alt: p.thumbnailAlt || `${p.title} screenshot`, caption: p.thumbnailCaption }, r)}` : ''}${p.stats?.length ? `
+    <dl class="stats">
+${p.stats.map((s) => `      <div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('\n')}
+    </dl>` : ''}
 ${readmeSection('overview', p.overview?.map((t) => `<p>${esc(t)}</p>`).join('\n'))}
 ${readmeSection('problem', p.problem && `<p>${esc(p.problem)}</p>`)}
 ${readmeSection('solution', p.solution && `<p>${esc(p.solution)}</p>`)}
 ${readmeSection('how to use it', howToHtml(p.howTo))}
+${(p.sections || []).map((s) => caseSection(s, r)).join('\n')}
 ${readmeSection('details', p.details?.length && `<ul>${p.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>`)}
 ${readmeSection('tags', tagList(p.tags))}
     <p class="back-link"><a href="${sectionHref}">← back to ${group ? esc(group.title.toLowerCase()) : section.title.toLowerCase()}</a></p>
@@ -331,14 +340,16 @@ function shell({ path, root, title, description, active, image, head = '', body,
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${r}css/style.css">${head ? `\n${head}` : ''}
+<link rel="stylesheet" href="${r}css/style.css">
+<link rel="icon" href="${r}images/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js');</script>${head ? `\n${head}` : ''}
 </head>
 <body>
 <a class="skip-link" href="#main">skip to content</a>
 
 <header class="topbar">
   <div class="wrap">
-    <a class="prompt-logo" href="${home}" aria-label="willbuilds.ai home"><span class="user">will</span><span class="at">@</span><span class="host">builds</span><span class="sep">:~$</span></a>
+    <a class="prompt-logo" href="${home}"><span class="user">will</span><span class="at">@</span><span class="host">builds</span><span class="sep">:~$</span><span class="visually-hidden"> — willbuilds.ai home</span></a>
     <nav aria-label="Primary">
       <ul class="topnav">
 ${nav.join('\n')}
@@ -392,7 +403,8 @@ function sectHead(id, cmd, title) {
 }
 
 function projectRow(p, r, h, { compact = false } = {}) {
-  const search = [p.title, p.summary, p.description, ...p.tags, ...(p.technologies || []), ...(p.overview || []), ...(p.details || []), ...(p.howTo?.steps || [])]
+  const search = [p.title, p.summary, p.description, ...p.tags, ...(p.technologies || []), ...(p.overview || []), ...(p.details || []), ...(p.howTo?.steps || []), p.client, ...(p.sections || []).flatMap((s) => [s.title, ...s.body])]
+    .filter(Boolean)
     .join(' ').toLowerCase();
   if (compact) {
     return `          <li class="proj proj--compact" data-search="${esc(search)}" data-tags="${esc(p.tags.join(' '))}">
@@ -409,7 +421,7 @@ function projectRow(p, r, h, { compact = false } = {}) {
           <p class="proj-desc">${esc(p.description)}</p>
           <div class="proj-meta">${statusBadge(p.status)}${tagList(p.tags)}</div>
         </div>${p.thumbnail ? `
-        <img class="proj-thumb" src="${r}${esc(p.thumbnail)}" alt="" loading="lazy">` : ''}
+        <img class="proj-thumb" src="${r}${esc(thumb(p.thumbnail))}"${sizeAttrs(thumb(p.thumbnail))} alt="" loading="lazy">` : ''}
       </li>`;
 }
 
@@ -436,7 +448,7 @@ function listJoin(items, useAnd = true) {
 function projectCard(p, r) {
   const folder = p.group || p.category;
   return `      <li class="card">${p.thumbnail ? `
-        <img class="card-thumb" src="${r}${esc(p.thumbnail)}" alt="" loading="lazy">` : ''}
+        <img class="card-thumb" src="${r}${esc(thumb(p.thumbnail))}"${sizeAttrs(thumb(p.thumbnail))} alt="" loading="lazy">` : ''}
         <div class="card-body">
           <p class="card-path" aria-hidden="true">~/${esc(p.category)}/${p.group ? `${esc(folder)}/` : ''}</p>
           <h3 class="card-title"><a class="proj-title" href="${r}${p.category}/${p.slug}/">${esc(p.title)}</a></h3>
@@ -444,6 +456,36 @@ function projectCard(p, r) {
           <div class="card-meta">${statusBadge(p.status)}</div>
         </div>
       </li>`;
+}
+
+// The one project marked "flagship" gets a full-width panel above the card grid.
+function flagshipPanel(p, r) {
+  return `
+  <section class="sect" aria-labelledby="flagship-title">
+    ${sectHead('flagship-title', '$ cat ./projects/flagship', 'Flagship project')}
+    <div class="card flagship">${p.thumbnail ? `
+      <img class="card-thumb" src="${r}${esc(thumb(p.thumbnail))}"${sizeAttrs(thumb(p.thumbnail))} alt="">` : ''}
+      <div class="card-body">${p.client ? `
+        <p class="card-path">built for ${esc(p.client)}</p>` : ''}
+        <h3 class="card-title"><a class="proj-title" href="${r}${p.category}/${p.slug}/">${esc(p.title)}</a></h3>
+        <p class="card-desc">${esc(p.description)}</p>
+        <div class="card-meta">${statusBadge(p.status)}<span class="flagship-more" aria-hidden="true">read the case study →</span></div>
+      </div>
+    </div>
+  </section>`;
+}
+
+// One case-study section: { title, body: [Markdown lines], images: [{ src, alt, caption }] }.
+// Two or more images sit side by side.
+function caseSection(s, r) {
+  const images = s.images || [];
+  const figures = images.map((i) => figure(i, r, ' loading="lazy"')).join('\n');
+  return `${readmeSection(s.title, markdown(s.body.join('\n')))}${images.length > 1 ? `
+    <div class="media-row">${figures}</div>` : figures && `\n    ${figures}`}`;
+}
+
+function figure({ src, alt, caption }, r, attrs = '') {
+  return `<figure class="readme-media"><img src="${r}${esc(src)}"${sizeAttrs(src)} alt="${esc(alt)}"${attrs}>${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`;
 }
 
 function noteRow(n, r, h) {
@@ -531,8 +573,16 @@ function validate() {
       fail(`${where}: "group" must be one of ${groups.map((g) => g.key).join(', ')} (set in content/site.json)`);
     }
     if (p.thumbnail && !existsSync(join(ROOT, p.thumbnail))) fail(`${where}: thumbnail ${p.thumbnail} not found`);
+    for (const s of p.sections || []) {
+      if (!s.title || !Array.isArray(s.body)) fail(`${where}: every section needs a "title" and a "body" list`);
+      for (const i of s.images || []) {
+        if (!i.src || !existsSync(join(ROOT, i.src))) fail(`${where}: section image ${i.src} not found`);
+        if (!i.alt) fail(`${where}: section image ${i.src} needs "alt" text`);
+      }
+    }
     p.tags ||= [];
   });
+  if (projects.filter((p) => p.flagship).length > 1) fail('content/projects.json: only one project can be the flagship');
 }
 
 /* ---------- helpers ---------- */
@@ -595,6 +645,48 @@ function rel(path) {
 function emit(path, html) {
   pages.push(path);
   write(path ? `${path}index.html` : 'index.html', html);
+}
+
+// Width/height attributes for an image, read from the PNG or JPEG header, so the
+// browser reserves its space before it loads (no layout shift).
+function sizeAttrs(file) {
+  try {
+    const b = readFileSync(join(ROOT, file));
+    if (b.toString('ascii', 1, 4) === 'PNG') return ` width="${b.readUInt32BE(16)}" height="${b.readUInt32BE(20)}"`;
+    for (let i = 2; i < b.length - 9;) {
+      if (b[i] !== 0xff) break;
+      const marker = b[i + 1];
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+        return ` width="${b.readUInt16BE(i + 7)}" height="${b.readUInt16BE(i + 5)}"`;
+      }
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  } catch { /* unreadable: leave the size off */ }
+  return '';
+}
+
+// Homepage cards and list rows show a screenshot at a few hundred pixels wide,
+// so they get an 800px JPEG copy in images/thumbs/ (about a tenth of the size).
+// It's made with macOS's built-in sips and remade when the screenshot changes.
+// Without sips the full screenshot is used.
+function thumb(file) {
+  const thumbs = (thumb.cache ??= new Map());
+  if (thumbs.has(file)) return thumbs.get(file);
+  const out = `images/thumbs/${file.split('/').pop().replace(/\.\w+$/, '')}.jpg`;
+  let use = file;
+  try {
+    const src = join(ROOT, file);
+    const dst = join(ROOT, out);
+    if (!existsSync(dst) || statSync(dst).mtimeMs < statSync(src).mtimeMs) {
+      mkdirSync(dirname(dst), { recursive: true });
+      execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '80', '-Z', '800', src, '--out', dst], { stdio: 'ignore' });
+    }
+    use = out;
+  } catch {
+    if (existsSync(join(ROOT, out))) use = out;
+  }
+  thumbs.set(file, use);
+  return use;
 }
 
 function write(file, contents) {

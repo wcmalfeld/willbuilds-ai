@@ -8,11 +8,11 @@
   --color-surface:        #F4F5F2;
   --color-text-primary:   #111111;
   --color-text-secondary: #5E5E5E;
-  --color-accent:         #0B8A3D;   /* readable terminal green on white */
+  --color-accent:         #097D37;   /* terminal green; 5.2:1 on white, 4.8:1 on surface (WCAG AA) */
   --color-on-accent:      #FFFFFF;
   --color-border:         #111111;   /* strong hairline: terminal window, list edges */
   --color-border-soft:    #D8D8D8;   /* dividers between entries */
-  --color-success:        #0B8A3D;
+  --color-success:        #097D37;
   --color-warning:        #9A5B00;
   --color-error:          #B42318;
 
@@ -78,6 +78,13 @@ body {
 
 a { color: var(--color-accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Links inside running text are underlined, so they don't rely on color alone. */
+p a:not(.btn), .prose a, .readme-sect li a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* The search bar is only useful with JavaScript; hide it before first paint without JS, instead of revealing it after (layout shift). */
+html:not(.js) [data-tools] { display: none; }
+
+img[width][height] { height: auto; }
 
 a:focus-visible, button:focus-visible, input:focus-visible {
   outline: 2px solid var(--color-accent);
@@ -448,6 +455,15 @@ img { max-width: 100%; }
 }
 .card-meta { margin-top: var(--space-2); font-size: var(--text-xs); }
 
+/* The flagship project: one full-width card, screenshot beside the text. */
+.flagship { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.flagship .card-thumb { height: 100%; aspect-ratio: auto; min-height: 300px; border-bottom: 0; border-right: 1px solid var(--color-border-soft); }
+.flagship .card-body { padding: var(--space-5); gap: var(--space-3); }
+.flagship .card-title { font-size: var(--text-xl); line-height: 1.25; }
+.flagship .card-desc { font-size: var(--text-base); }
+.flagship .card-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+.flagship-more { color: var(--color-accent); }
+
 /* ---------- section explorer: file tree + one group at a time ---------- */
 .explorer {
   display: grid;
@@ -564,6 +580,18 @@ img { max-width: 100%; }
 
 .readme-media { margin: var(--space-5) 0; }
 .readme-media img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); }
+.readme-media figcaption { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-secondary); }
+.media-row { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: var(--space-5); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-5);
+  margin: var(--space-6) 0 0;
+}
+.stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.stats dt { font-size: var(--text-xs); color: var(--color-text-secondary); }
+.stats dd { margin: 0; font-size: var(--text-xl); font-weight: 600; line-height: 1.25; color: var(--color-accent); }
 
 .readme-sect { margin-top: var(--space-7); max-width: var(--measure); }
 .readme-h {
@@ -580,6 +608,7 @@ img { max-width: 100%; }
 .readme-sect p:last-child { margin-bottom: 0; }
 .readme-sect ul:not(.tags) { margin: 0; padding-left: 2ch; }
 .readme-sect ul:not(.tags) li + li { margin-top: var(--space-2); }
+.readme-sect ul:not(.tags):not(:last-child) { margin-bottom: var(--space-4); }
 .readme-sect ol { margin: 0 0 var(--space-4); padding-left: 3ch; }
 .readme-sect ol li + li { margin-top: var(--space-3); }
 .readme-sect ol li::marker { color: var(--color-accent); font-weight: 600; }
@@ -656,6 +685,11 @@ img { max-width: 100%; }
   .page-lede { font-size: var(--text-base); }
   .proj--thumb { grid-template-columns: minmax(0, 1fr); }
   .proj-thumb { order: -1; max-width: 420px; }
+  .flagship { grid-template-columns: minmax(0, 1fr); }
+  .flagship .card-thumb { height: auto; min-height: 0; aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--color-border-soft); }
+  .flagship .card-body { padding: var(--space-4); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .media-row { gap: var(--space-3); }
   .readme-meta div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   /* The tree folds into a row of tabs above the list. */
   .explorer { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }

@@ -1,16 +1,16 @@
 {
   "name": "Will Malfeld",
   "role": "software engineer & educator",
-  "title": "willbuilds.ai — math, HVAC & planning tools by Will Malfeld",
+  "title": "willbuilds.ai — custom software & learning tools by Will Malfeld",
   "tagline": "software by Will Malfeld, engineer and math educator.",
   "description": "Software by Will Malfeld, engineer and math educator: mountain-bike math games for Algebra I–Calculus, HVAC Studio for HVAC design, and personal tools like The Notebook.",
   "intro": [
-    "I build small tools that solve specific problems in my",
-    "own life — then ship them so other people can use them too."
+    "I build software that solves specific problems — for local",
+    "businesses, for my students, and in my own life."
   ],
   "about": [
     "I'm Will Malfeld, a software engineer and educator.",
-    "I build small tools that solve specific problems in my own life — then ship them so other people can use them too. A lot of them come out of teaching and tutoring math and physics.",
+    "I build software that solves specific problems. Some of it is for local businesses, like the staff training app I built for University Bicycles in Boulder. A lot of it comes out of teaching and tutoring math and physics, and the rest started as tools I needed in my own life.",
     "For my full background, see willmalfeld.com."
   ],
   "skills": [],
@@ -57,7 +57,7 @@
     ]
   },
   "sections": {
-    "projects": "Mathlete learning tools — interactive math games from Algebra I through Calculus — plus HVAC design software, small-business, volunteer-team, writing and personal assistant tools I built and use.",
+    "projects": "Software I've built for local businesses, for my students and for myself: a bike shop training app, interactive math games from Algebra I through Calculus, HVAC design software, and tools for volunteer teams, writing and planning.",
     "lab": "Prototypes and experiments — ideas with a working implementation that aren't finished products yet.",
     "notes": "Writing on building software, AI and teaching."
   }

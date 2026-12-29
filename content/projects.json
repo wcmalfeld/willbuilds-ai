@@ -1,5 +1,157 @@
 [
   {
+    "slug": "ubikes-training",
+    "title": "University Bicycles Training Platform",
+    "category": "projects",
+    "group": "business",
+    "status": "live",
+    "flagship": true,
+    "client": "University Bicycles, Boulder, Colorado",
+    "access": "private, by invitation only",
+    "summary": "Bike shop staff learn the bikes, then practice on simulated customers.",
+    "description": "A custom training app for University Bicycles in Boulder, where staff learn the bikes and practice with simulated customers before they meet real ones.",
+    "overview": [
+      "A new hire at a bike shop has a lot to learn. University Bicycles sells everything from kids' balance bikes to electric mountain bikes, and one model can come in several builds at very different prices. Knowing the specs is only half the job. The other half is listening to a customer and explaining why a bike suits them.",
+      "I built the shop a private app that teaches both. Staff learn the bikes the shop carries, then practice with simulated customers who have a budget, a goal and a few details they only share if asked. Managers can see who is ready for the sales floor and what each person should work on next.",
+      "The app is live and was demoed to the shop in December 2026. Staff rollout is next."
+    ],
+    "problem": "Product knowledge in a bike shop is usually spread across manufacturer websites, product pages, experienced staff and hallway conversations. That makes it hard for a new associate to tell similar bikes apart, to know what changes from one build to the next, or to turn specs into words a customer cares about. And there's rarely a way to practice without a real customer standing there.",
+    "stats": [
+      {
+        "value": "33",
+        "label": "bike models, in 69 builds"
+      },
+      {
+        "value": "168",
+        "label": "knowledge questions"
+      },
+      {
+        "value": "19",
+        "label": "lessons"
+      },
+      {
+        "value": "8",
+        "label": "practice customers"
+      }
+    ],
+    "sections": [
+      {
+        "title": "built with the shop",
+        "body": [
+          "The app is built around how University Bicycles sells, and the shop shaped it from the start.",
+          "",
+          "- **The shop decides what's true.** Bikes, lessons and customers go live only after a shop admin approves them.",
+          "- **The training reflects the shop's values.** Learning a customer's name is part of what makes the shop special, so practice customers don't give theirs until the associate asks.",
+          "- **Feedback becomes features quickly.** The project went from first commit to live demo in three days, and requests from the shop have gone live the same day."
+        ]
+      },
+      {
+        "title": "learn the bikes",
+        "body": [
+          "A six-stage roadmap covers Kids, Town, Gravel, Road, Mountain and E-Bikes. Passing one stage's final check opens the next.",
+          "",
+          "- **Clear bike pages:** what each bike is, who it suits, who it doesn't, and what to say about it, with real photos.",
+          "- **Side-by-side comparisons:** facts about every build are kept apart from facts about just one.",
+          "- **Similar bikes across brands:** real alternatives, with what the rider gives up by choosing each one.",
+          "- **Quick knowledge checks:** missed questions come back later, so learning sticks."
+        ],
+        "images": [
+          {
+            "src": "images/ubikes-training/roadmap.png",
+            "alt": "Roadmap stages three to six: Gravel Bikes completed, Road Bikes ready to start, Mountain Bikes and E-Bikes locked until the stage before is complete",
+            "caption": "The learning roadmap. Each stage opens when the one before it is passed."
+          }
+        ]
+      },
+      {
+        "title": "practice with customers",
+        "body": [
+          "Staff chat with a simulated customer, ask questions, recommend up to three bikes and explain their choice. The score, out of 100, rewards listening and honest fit. Recommending a pricier bike never earns more.",
+          "",
+          "- **Discovery:** did they ask about what matters?",
+          "- **Fit:** does the bike suit the rider and the budget?",
+          "- **Knowledge:** did they get the facts right?",
+          "- **Communication:** can they pick a clear, honest reply?",
+          "",
+          "Then they see what went well, what they missed, and one thing to try next time."
+        ],
+        "images": [
+          {
+            "src": "images/ubikes-training/debrief.png",
+            "alt": "A practice debrief scoring 53 of 100, split into discovery, recommendation fit, product knowledge and communication, with what to work on next, what went well and questions the associate could have asked",
+            "caption": "The debrief shows what went well and what to ask next time. The person and results shown are made up."
+          }
+        ]
+      },
+      {
+        "title": "coach the team",
+        "body": [
+          "- **See the whole team:** strengths, gaps and practice results in one place. Managers can read a practice conversation and see exactly what someone missed.",
+          "- **Certify people in person:** the app shows when someone has met the shop's standard, but only a manager who has watched them with customers can certify them.",
+          "- **Keep content current:** admins edit bikes, lessons and customers themselves, with no developer needed.",
+          "- **Catch problems early:** staff can report a mistake on any bike page, and the app flags facts and prices that are due for another check."
+        ],
+        "images": [
+          {
+            "src": "images/ubikes-training/team.png",
+            "alt": "The Team page: a table of five made-up associates with their readiness, their progress in each bike category and their latest practice score",
+            "caption": "The Team page shows managers who needs help, and with what. The people and results in these screenshots are made up."
+          }
+        ]
+      },
+      {
+        "title": "built on trust",
+        "body": [
+          "- **No invented facts.** Bike details come with a source and a date. If something hasn't been confirmed, the page says \"Not verified\".",
+          "- **No AI guesswork in the scoring.** Practice customers follow written rules, so the same conversation always earns the same score.",
+          "- **Real photos only.** There are no AI-generated bike images.",
+          "- **Private by design.** Staff see only what their role allows, and the database enforces that as well as the app."
+        ]
+      },
+      {
+        "title": "works on a phone",
+        "body": [
+          "Staff can learn and practice on a phone, tablet or computer. More than 700 automated tests cover all three, in Chrome, Firefox and Safari engines, along with accessibility checks on the main screens."
+        ],
+        "images": [
+          {
+            "src": "images/ubikes-training/phone-conversation.png",
+            "alt": "A practice conversation on a phone: the associate asks Riley's name, then where Riley plans to ride",
+            "caption": "Practice on a phone."
+          },
+          {
+            "src": "images/ubikes-training/phone-roadmap.png",
+            "alt": "The learning roadmap on a phone, with one of six categories complete",
+            "caption": "The roadmap on a phone."
+          }
+        ]
+      },
+      {
+        "title": "what's next",
+        "body": [
+          "The first associates get their invitations, and a pilot begins. It will look at how long new associates take to become ready, how their knowledge and practice scores change, and whether managers get fewer repeat questions. More bikes, practice customers and comparisons will follow."
+        ]
+      }
+    ],
+    "tags": [
+      "staff-training",
+      "retail",
+      "sales-coaching",
+      "small-business"
+    ],
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase (Postgres)",
+      "Render"
+    ],
+    "thumbnail": "images/ubikes-training.png",
+    "thumbnailAlt": "A practice conversation in the University Bicycles training app: Riley, a simulated customer who wants a first gravel bike, shares a name, riding plans and commuting needs as the associate asks",
+    "thumbnailCaption": "A practice conversation. The customer shares details only when asked."
+  },
+  {
     "slug": "mathlete-mtb",
     "title": "Mathlete MTB",
     "category": "projects",
@@ -301,6 +453,34 @@
     "thumbnailAlt": "The Notebook Library: notes shown as pages of lined notebook paper, with search and category filters",
     "liveUrl": "https://the-notebook-5tt6.onrender.com",
     "sourceUrl": "https://github.com/wcmalfeld/the-notebook"
+  },
+  {
+    "slug": "life-as-a-game",
+    "title": "Life as a Game",
+    "category": "projects",
+    "group": "personal",
+    "status": "live",
+    "summary": "An AI strategist that finds what's holding you back and plans your next move.",
+    "description": "An AI-powered personal strategy app that treats your life like a game: it maps where you are, finds the one constraint holding you back, and turns that into a 30-day campaign, a daily plan and your highest-leverage next move.",
+    "overview": [
+      "Most planners hand you a to-do list. Life as a Game starts with strategy: it maps your life across stability, money, career, health, people, adventure and craft, works out the single constraint holding everything else back, and builds a 30-day campaign to break it — with milestones, a daily plan and one highest-leverage move for today.",
+      "Mission Control shows that move with why it matters, what success means, what comes next and a smaller version for low-energy days, along with your level, XP and streak. When the day goes sideways, \"My day changed. Replan.\" rebuilds the plan, and Reconcile decides which missed tasks still matter instead of pushing them all forward.",
+      "The AI strategist never changes anything on its own: every suggestion comes back as a list of changes you approve. You can explore the live version with Jordan, an example player, or start your own game. The hosted version runs without the AI; run it locally with an Anthropic API key to turn on strategy, replanning and coaching."
+    ],
+    "details": [
+      "Life Map: a profile across seven areas, with the AI's guesses labelled as hypotheses with a confidence level that you can correct.",
+      "Strategy: a vision at 30 days, 1 year and 5–10 years, a goal tree from life vision to projects, and the trade-offs to keep in view.",
+      "Scheduler: fits tasks into your available time, with breathing room, and says what doesn't fit and why.",
+      "Decision Lab, Experiments and a Strategist chat for working through choices and testing ideas.",
+      "Any move can be broken into smaller steps or resized to 15, 30 or 60 minutes.",
+      "Plain HTML, CSS and JavaScript with no build step and no dependencies; a small Node server keeps the API key off the browser, and your game is saved in the browser."
+    ],
+    "tags": ["productivity", "planning", "personal-development", "ai"],
+    "technologies": ["JavaScript", "Node.js", "Claude API"],
+    "thumbnail": "images/life-as-a-game.png",
+    "thumbnailAlt": "Life as a Game Mission Control for the example player Jordan: level 3 with stats, and today's highest-leverage move, a 20-minute message asking a former manager for two intros",
+    "liveUrl": "https://wcmalfeld.github.io/life-as-a-game/",
+    "sourceUrl": "https://github.com/wcmalfeld/life-as-a-game"
   },
   {
     "slug": "leverage-planner",

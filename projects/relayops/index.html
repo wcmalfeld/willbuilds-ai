@@ -17,13 +17,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/style.css">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <a class="skip-link" href="#main">skip to content</a>
 
 <header class="topbar">
   <div class="wrap">
-    <a class="prompt-logo" href="../../" aria-label="willbuilds.ai home"><span class="user">will</span><span class="at">@</span><span class="host">builds</span><span class="sep">:~$</span></a>
+    <a class="prompt-logo" href="../../"><span class="user">will</span><span class="at">@</span><span class="host">builds</span><span class="sep">:~$</span><span class="visually-hidden"> — willbuilds.ai home</span></a>
     <nav aria-label="Primary">
       <ul class="topnav">
         <li><a href="../../projects/" aria-current="true">projects</a></li>
@@ -47,7 +49,7 @@
       <div><dt>built with</dt><dd>Next.js, TypeScript, PostgreSQL, Zod, Vitest, Playwright</dd></div>
     </dl>
     <div class="btn-row"><a class="btn" href="https://github.com/wcmalfeld/relayops" target="_blank" rel="noopener">source code →</a></div>
-    <figure class="readme-media"><img src="../../images/relayops.png" alt="RelayOps overview for the demo bike shop Summit Cycles: counts of new, needs-review and awaiting-approval requests, requests by category, time to resolution and estimated staff time saved"></figure>
+    <figure class="readme-media"><img src="../../images/relayops.png" width="1600" height="648" alt="RelayOps overview for the demo bike shop Summit Cycles: counts of new, needs-review and awaiting-approval requests, requests by category, time to resolution and estimated staff time saved"></figure>
     <section class="readme-sect">
       <h2 class="readme-h"><span class="hash" aria-hidden="true">## </span>overview</h2>
       <p>Small businesses lose hours sorting the same customer requests: where's my order, is my bike ready, can I book a tune-up. RelayOps reads each request, works out what it's about, finds the matching orders, customers and policies, and drafts the next step with every claim labelled as confirmed by records, supplied by the customer, an assumption or not available.</p>
@@ -69,6 +71,7 @@ npm run dev          # http://localhost:3000</code></pre>
       <p class="howto-sub">other things to try</p>
       <ul><li>Open REQ-1012, a prompt-injection message demanding a $5,000 refund, admin access and the customer list. It's flagged, the unsupported actions are refused and audited, and nothing runs without a person.</li><li>Edit a proposal after it's approved: the approval is cancelled and it needs a new one.</li><li>Sign in as Sam from Harbor Kayak Co.: none of Summit Cycles' data is visible, even by pasting a Summit link.</li><li>As the owner, toggle the workflow rules, or create an intake API key under Settings → Integrations. The public intake form is at /intake/summit-cycles.</li><li>Set AI_PROVIDER=unavailable and restart: AI processing fails gracefully and every manual workflow still works.</li></ul>
     </section>
+
     <section class="readme-sect">
       <h2 class="readme-h"><span class="hash" aria-hidden="true">## </span>details</h2>
       <ul><li>Seven typed actions: customer replies, service tickets, appointments, internal notes, status and assignment changes, and refund requests — which are drafts only, since no money moves.</li><li>Risk levels are defined in code, never by the model; workflow rules can add approval requirements but nothing can remove one.</li><li>Approvals are tied to a hash of the exact values, and the database refuses to execute anything without a matching approval. Each proposal can run exactly once.</li><li>Row-level security in Postgres separates businesses on every query; members see only requests assigned to them or unassigned.</li><li>Customer text is treated as untrusted: injection attempts are flagged, and drafts are checked against the retrieved records.</li><li>Works with a mock model by default, or Anthropic and OpenAI-compatible models.</li><li>74 Vitest tests, many against a real Postgres test database, plus Playwright tests of the full request-to-audit workflow.</li></ul>

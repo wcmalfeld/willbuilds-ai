@@ -17,13 +17,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/style.css">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <a class="skip-link" href="#main">skip to content</a>
 
 <header class="topbar">
   <div class="wrap">
-    <a class="prompt-logo" href="../../" aria-label="willbuilds.ai home"><span class="user">will</span><span class="at">@</span><span class="host">builds</span><span class="sep">:~$</span></a>
+    <a class="prompt-logo" href="../../"><span class="user">will</span><span class="at">@</span><span class="host">builds</span><span class="sep">:~$</span><span class="visually-hidden"> — willbuilds.ai home</span></a>
     <nav aria-label="Primary">
       <ul class="topnav">
         <li><a href="../../projects/" aria-current="true">projects</a></li>
@@ -47,12 +49,13 @@
       <div><dt>built with</dt><dd>Swift, SwiftUI, SwiftData, iOS 17</dd></div>
     </dl>
     <div class="btn-row"><a class="btn" href="https://github.com/wcmalfeld/Tend" target="_blank" rel="noopener">source code →</a></div>
-    <figure class="readme-media"><img src="../../images/tend.png" alt="Tend's Today screen on an iPhone: a week strip with completion rings, 45% of the day done, and habit cards for drinking water, meditating, reading and working out"></figure>
+    <figure class="readme-media"><img src="../../images/tend.png" width="1600" height="1000" alt="Tend's Today screen on an iPhone: a week strip with completion rings, 45% of the day done, and habit cards for drinking water, meditating, reading and working out"></figure>
     <section class="readme-sect">
       <h2 class="readme-h"><span class="hash" aria-hidden="true">## </span>overview</h2>
       <p>Most habit apps treat every habit as a daily checkbox. Tend handles the way habits actually work: drink 8 glasses of water, meditate 10 minutes, work out 3 times a week, or quit something entirely. The Today view puts a week strip with completion rings, a progress summary, every habit card and the day's tasks on one screen, with undo on everything.</p>
 <p>All of the habit logic lives in a standalone, unit-tested Swift engine. Statuses and streaks are recomputed from the full history every time, so editing a past day always updates every number. Days are stored as calendar days rather than timestamps, so daylight saving time and travel never shift your history.</p>
     </section>
+
 
 
 
