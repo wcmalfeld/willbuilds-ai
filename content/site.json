@@ -5,9 +5,10 @@
   "tagline": "software by Will Malfeld, engineer and math educator.",
   "description": "Software by Will Malfeld, engineer and math educator: mountain-bike math games for Algebra I–Calculus, HVAC Studio for HVAC design, and personal tools like The Notebook.",
   "intro": [
-    "I build software that solves specific problems — for local",
-    "businesses, for my students, and in my own life."
+    "I'm a software engineer and a teacher, so I listen first and explain things clearly.",
+    "My team and I build custom software around the way your business works."
   ],
+  "cta": "tell us about your business",
   "about": [
     "I'm Will Malfeld, a software engineer and educator.",
     "I build software that solves specific problems. Some of it is for local businesses, like the staff training app I built for University Bicycles in Boulder. A lot of it comes out of teaching and tutoring math and physics, and the rest started as tools I needed in my own life.",

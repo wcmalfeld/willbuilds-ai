@@ -19,7 +19,7 @@ Requires Node 18+. There is nothing to install.
 
 ```
 content/
-  site.json        Name, intro text, About page copy, contact links, section blurbs
+  site.json        Name, intro text, homepage contact button (cta; opens an email), About page copy, contact links, section blurbs
   projects.json    Every project — one record each (see below)
   notes/           Notes as Markdown; files starting with _ are ignored
 build.mjs          Turns content/ into HTML pages
@@ -64,8 +64,9 @@ Optional fields — any that are missing are simply left off the page:
 
 | Field | Notes |
 |---|---|
-| `featured` | `true` to show it as a card on the homepage (up to 9; any beyond that are left off, in file order) |
+| `featured` | `true` to show it as a card on the homepage below the flagships (up to 9; any beyond that are left off, in file order). None are featured now, so the homepage shows only flagships |
 | `flagship` | `true` on up to three projects: they get larger cards above the homepage's featured grid, in file order, and come first in the search engine description |
+| `testimonial` | A client's own words, used with their permission: `{ "quote": "…", "name": "…", "role": "Owner, …" }`. Shown on the flagship card and the project page. Don't type quotation marks around the quote; the build adds them |
 | `client`, `access` | Who it was built for, and who can use it (for private apps with no public link). Shown under the title |
 | `stats` | Headline numbers under the main screenshot: `[{ "value": "33", "label": "bike models" }]` |
 | `sections` | Case-study sections: `[{ "title": "…", "body": ["Markdown line", …], "images": [{ "src": "images/…", "alt": "…", "caption": "…" }] }]`. Two or more images sit side by side |

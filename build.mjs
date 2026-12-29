@@ -63,8 +63,9 @@ function homePage() {
   const r = '';
   const flagships = projects.filter((p) => p.flagship);
   const featured = projects.filter((p) => p.featured && !p.flagship);
+  // With flagships and nothing featured, the homepage shows the flagships alone.
   // Nine fills three full rows of the three-column card grid.
-  const picks = (featured.length ? featured : inSection('projects').filter((p) => !p.flagship)).slice(0, 9);
+  const picks = (featured.length || flagships.length ? featured : inSection('projects')).slice(0, 9);
   const recent = notes.slice(0, 3);
   const body = `
   <section class="term" aria-labelledby="intro-title">
@@ -78,7 +79,8 @@ function homePage() {
       <p class="term-line"><span class="term-prompt" aria-hidden="true">$</span> cat about.txt</p>
 ${site.intro.map((l) => `      <p class="term-line term-out">${esc(l)}</p>`).join('\n')}
       <div class="term-actions">
-        <a class="btn btn--primary" href="projects/">explore projects →</a>${shown('lab') ? `
+${site.cta ? `        <a class="btn btn--primary" href="mailto:${esc(site.email)}">${esc(site.cta)} →</a>
+` : ''}        <a class="btn${site.cta ? '' : ' btn--primary'}" href="projects/">explore projects →</a>${shown('lab') ? `
         <a class="btn" href="lab/">visit the lab →</a>` : ''}${notes.length ? `
         <a class="btn" href="notes/">read notes →</a>` : ''}
       </div>
@@ -92,11 +94,11 @@ ${picks.length ? `
     <ul class="card-grid">
 ${picks.map((p) => projectCard(p, r)).join('\n')}
     </ul>
-    <p class="sect-more">
-      <a href="projects/">all projects (${inSection('projects').length}) →</a>${shown('lab') ? `
-      <a href="lab/">lab experiments (${inSection('lab').length}) →</a>` : ''}
-    </p>
   </section>` : ''}
+  <p class="sect-more home-more">
+    <a href="projects/">all projects (${inSection('projects').length}) →</a>${shown('lab') ? `
+    <a href="lab/">lab experiments (${inSection('lab').length}) →</a>` : ''}
+  </p>
 ${recent.length ? `
   <section class="sect" aria-labelledby="notes-title">
     ${sectHead('notes-title', '$ ls -t ./notes | head -3', 'Recent notes')}
@@ -220,6 +222,7 @@ ${meta.map(([k, v]) => `      <div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n')
     <dl class="stats">
 ${p.stats.map((s) => `      <div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('\n')}
     </dl>` : ''}
+${p.testimonial ? `    ${testimonialHtml(p.testimonial)}` : ''}
 ${readmeSection('overview', p.overview?.map((t) => `<p>${esc(t)}</p>`).join('\n'))}
 ${readmeSection('problem', p.problem && `<p>${esc(p.problem)}</p>`)}
 ${readmeSection('solution', p.solution && `<p>${esc(p.solution)}</p>`)}
@@ -476,10 +479,20 @@ function flagshipCard(p, r) {
       <div class="card-body">${p.client ? `
         <p class="card-path">built for ${esc(p.client)}</p>` : ''}
         <h3 class="card-title"><a class="proj-title" href="${r}${p.category}/${p.slug}/">${esc(p.title)}</a></h3>
-        <p class="card-desc">${esc(p.description)}</p>
+        <p class="card-desc">${esc(p.description)}</p>${testimonialHtml(p.testimonial)}
         <div class="card-meta">${statusBadge(p.status)}<span class="flagship-more" aria-hidden="true">read the case study →</span></div>
       </div>
       </li>`;
+}
+
+// A client's own words: { quote, name, role }. Shown on the homepage card and the project page.
+function testimonialHtml(t) {
+  if (!t) return '';
+  return `
+        <figure class="testimonial">
+          <blockquote>“${esc(t.quote)}”</blockquote>
+          <figcaption>— ${esc(t.name)}${t.role ? `, ${esc(t.role)}` : ''}</figcaption>
+        </figure>`;
 }
 
 // One case-study section: { title, body: [Markdown lines], images: [{ src, alt, caption }] }.
@@ -580,6 +593,7 @@ function validate() {
       fail(`${where}: "group" must be one of ${groups.map((g) => g.key).join(', ')} (set in content/site.json)`);
     }
     if (p.thumbnail && !existsSync(join(ROOT, p.thumbnail))) fail(`${where}: thumbnail ${p.thumbnail} not found`);
+    if (p.testimonial && !(p.testimonial.quote && p.testimonial.name)) fail(`${where}: a testimonial needs a "quote" and a "name"`);
     for (const s of p.sections || []) {
       if (!s.title || !Array.isArray(s.body)) fail(`${where}: every section needs a "title" and a "body" list`);
       for (const i of s.images || []) {
