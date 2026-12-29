@@ -71,7 +71,7 @@ function homePage() {
   <section class="term" aria-labelledby="intro-title">
     <div class="term-bar" aria-hidden="true">
       <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
-      <span class="term-title">will@builds — 80x24</span>
+      <span class="term-title">will@builds: 80x24</span>
     </div>
     <div class="term-body">
       <p class="term-line"><span class="term-prompt" aria-hidden="true">$</span> whoami</p>
@@ -292,7 +292,7 @@ function notFoundPage() {
   <section class="term" aria-labelledby="nf-title">
     <div class="term-bar" aria-hidden="true">
       <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
-      <span class="term-title">will@builds — 404</span>
+      <span class="term-title">will@builds: 404</span>
     </div>
     <div class="term-body">
       <p class="term-line"><span class="term-prompt" aria-hidden="true">$</span> cd <span data-path>this-page</span></p>
