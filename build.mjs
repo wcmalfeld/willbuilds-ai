@@ -272,7 +272,7 @@ function aboutPage() {
   const path = 'about/';
   const r = rel(path);
   const body = `
-  ${pageHead(r, [['about']], 'About', `${site.name} — ${site.role}`)}
+  ${pageHead(r, [['about']], 'About', `${site.name}, ${site.role}`)}
   <div class="prose">
 ${site.about.map((t) => `    <p>${linkify(esc(t))}</p>`).join('\n')}
   </div>
