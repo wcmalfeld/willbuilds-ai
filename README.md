@@ -65,7 +65,7 @@ Optional fields — any that are missing are simply left off the page:
 | Field | Notes |
 |---|---|
 | `featured` | `true` to show it as a card on the homepage (up to 9; any beyond that are left off, in file order) |
-| `flagship` | `true` on at most one project: it gets a full-width panel above the homepage cards, and comes first in the search engine description |
+| `flagship` | `true` on up to three projects: they get larger cards above the homepage's featured grid, in file order, and come first in the search engine description |
 | `client`, `access` | Who it was built for, and who can use it (for private apps with no public link). Shown under the title |
 | `stats` | Headline numbers under the main screenshot: `[{ "value": "33", "label": "bike models" }]` |
 | `sections` | Case-study sections: `[{ "title": "…", "body": ["Markdown line", …], "images": [{ "src": "images/…", "alt": "…", "caption": "…" }] }]`. Two or more images sit side by side |

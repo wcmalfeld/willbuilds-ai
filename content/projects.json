@@ -133,20 +133,8 @@
         ]
       }
     ],
-    "tags": [
-      "staff-training",
-      "retail",
-      "sales-coaching",
-      "small-business"
-    ],
-    "technologies": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Supabase (Postgres)",
-      "Render"
-    ],
+    "tags": ["staff-training", "retail", "sales-coaching", "small-business"],
+    "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase (Postgres)", "Render"],
     "thumbnail": "images/ubikes-training.png",
     "thumbnailAlt": "A practice conversation in the University Bicycles training app: Riley, a simulated customer who wants a first gravel bike, shares a name, riding plans and commuting needs as the associate asks",
     "thumbnailCaption": "A practice conversation. The customer shares details only when asked."
@@ -157,25 +145,68 @@
     "category": "projects",
     "group": "mathlete",
     "status": "live",
-    "featured": true,
-    "summary": "My tutoring business and its lab of mountain-bike math tools.",
-    "description": "The home of my math and physics tutoring for young athletes: the Mathlete Lab of interactive mountain-bike math tools, plus one-on-one sessions in math, physics and SAT prep.",
-    "overview": [
-      "Mathlete MTB is my tutoring business, built around a simple idea: young athletes learn math faster when the problems are about something they care about. The site brings together the Mathlete Lab — interactive tools that put students on the trail, at the race desk or in the bike shop — and private one-on-one tutoring.",
-      "The Lab is organized into four themed labs: the Engineering Lab (physics, motion and mechanical systems), Trail Crew (trail design, mapping and terrain), Race Team (performance analysis and statistics) and Bike Workshop (gearing and component setup). Students can filter every tool by activity, math subject, level and time."
+    "flagship": true,
+    "client": "World Class Academy",
+    "access": "public course pages; labs and lesson plans need an access code or account",
+    "summary": "Math and physics courses taught through mountain biking, in use at World Class Academy.",
+    "description": "A learning platform built for World Class Academy, where student athletes learn math and physics through the sport they already love.",
+    "stats": [
+      {
+        "value": "6",
+        "label": "courses, from Algebra 1 to Physics"
+      },
+      {
+        "value": "59",
+        "label": "units"
+      },
+      {
+        "value": "277",
+        "label": "topics"
+      },
+      {
+        "value": "154",
+        "label": "50-minute lesson plans"
+      }
     ],
-    "details": [
-      "Open tools: Trail Builder, MTB Physics Playground, Gear Ratio Lab, Strava Showdown and Jump Lab.",
-      "Members-only tools for my students, including Summit Expedition.",
-      "Focus Training: math tools built on research into short attention spans, in development.",
-      "Private tutoring on Zoom with a shared whiteboard, from middle school math through Calculus, high school physics and SAT prep, with online booking.",
-      "A companion Mathlete Ski section."
+    "overview": [
+      "Mathlete is built around a simple idea: young athletes learn math faster when the problems are about something they care about. Slope is a trail gradient, a parabola is a jump, and torque is a drivetrain.",
+      "I taught math and physics at World Class Academy, and I built this platform for it. The academy's students and teachers use it now. Students get courses and interactive labs, and teachers get lesson plans and a view of how each class is doing.",
+      "It's also the home of my one-on-one math and physics coaching, and Mathlete Ski brings the same approach to skiing."
+    ],
+    "problem": "Students at a sports academy care deeply about their sport, and a standard textbook rarely mentions it. Their teachers can write better problems themselves, but building a full year of them, with labs, lesson plans and a way to see who's keeping up, is more than one teacher has time for.",
+    "sections": [
+      {
+        "title": "for students",
+        "body": [
+          "- **Full courses:** Algebra 1, Geometry, Algebra 2, Precalculus, Statistics and Physics, organized into units and topics.",
+          "- **Interactive labs:** design a jump and predict the landing, gear a race bike for a course, or lay out signs for a trail network.",
+          "- **Work that's saved:** students pick up where they left off, and their dashboard shows what's been assigned.",
+          "- **A built-in whiteboard:** scratch paper that opens beside any lab, so the working stays next to the question."
+        ]
+      },
+      {
+        "title": "for teachers",
+        "body": [
+          "- **Ready-to-teach lesson plans:** 50-minute lessons with objectives, an activity and practice.",
+          "- **Classes and assignments:** set a lab or a topic for a class, with a due date, and see who's done.",
+          "- **Protected answer keys:** they open only for school instructors and teachers whose accounts have been verified."
+        ]
+      },
+      {
+        "title": "for schools",
+        "body": [
+          "- **A private workspace:** each school has its own members, classes and records, kept separate from every other school's.",
+          "- **Simple onboarding:** invite people one at a time or import a list.",
+          "- **Control over content:** a school chooses which resources to switch on."
+        ]
+      }
     ],
     "tags": ["education", "tutoring", "mountain-biking"],
-    "thumbnail": "images/mathlete-mtb.png",
-    "thumbnailAlt": "Mathlete MTB homepage: the Mathlete Lab with its Engineering Lab, Trail Crew, Race Team and Bike Workshop",
-    "liveUrl": "https://wcmalfeld.github.io/MathleteMTB-Site/",
-    "sourceUrl": "https://github.com/wcmalfeld/MathleteMTB-Site"
+    "technologies": ["JavaScript", "HTML & CSS", "Supabase (Postgres)", "Cloudflare"],
+    "thumbnail": "images/mathlete-platform.png",
+    "thumbnailAlt": "The Geometry course on Mathlete MTB: 9 units and 43 topics, starting with Foundations of Geometry, where students draft a trail bike",
+    "thumbnailCaption": "The Geometry course, taught through bike frames, wheels, berms and jumps.",
+    "liveUrl": "https://www.mathletemtb.com/"
   },
   {
     "slug": "gear-ratio-lab",
@@ -200,8 +231,8 @@
     "tags": ["education", "tutoring", "game", "mountain-biking"],
     "thumbnail": "images/gear-ratio-lab.png",
     "thumbnailAlt": "Gear Ratio Lab: choosing a math class and a race course on the mechanic's bench",
-    "liveUrl": "https://wcmalfeld.github.io/GearRatioLab_LearningTool/",
-    "sourceUrl": "https://github.com/wcmalfeld/GearRatioLab_LearningTool"
+    "liveUrl": "https://www.mathletemtb.com/learning-lab/gear-ratio-lab/",
+    "access": "part of Mathlete MTB; opens with an access code"
   },
   {
     "slug": "strava-showdown",
@@ -225,8 +256,8 @@
     "tags": ["education", "tutoring", "game", "mountain-biking"],
     "thumbnail": "images/strava-showdown.png",
     "thumbnailAlt": "Strava Showdown: choosing a math class and a race field at the analyst's desk",
-    "liveUrl": "https://wcmalfeld.github.io/StravaShowdown_LearningTool/",
-    "sourceUrl": "https://github.com/wcmalfeld/StravaShowdown_LearningTool"
+    "liveUrl": "https://www.mathletemtb.com/learning-lab/strava-showdown/",
+    "access": "part of Mathlete MTB; opens with an access code"
   },
   {
     "slug": "trail-builder",
@@ -249,8 +280,8 @@
     "tags": ["education", "tutoring", "game", "mountain-biking"],
     "thumbnail": "images/trail-builder.png",
     "thumbnailAlt": "Trail Builder: choosing a math class, a destination and a client work order",
-    "liveUrl": "https://wcmalfeld.github.io/TrailBuilder_Math/",
-    "sourceUrl": "https://github.com/wcmalfeld/TrailBuilder_Math"
+    "liveUrl": "https://www.mathletemtb.com/learning-lab/trail-builder/",
+    "access": "part of Mathlete MTB; opens with an access code"
   },
   {
     "slug": "hvac-studio",

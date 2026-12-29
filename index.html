@@ -60,10 +60,11 @@
 
   <section class="sect" aria-labelledby="flagship-title">
     <div class="sect-head">
-      <p class="sect-cmd" aria-hidden="true">$ cat ./projects/flagship</p>
-      <h2 class="sect-title" id="flagship-title">Flagship project</h2>
+      <p class="sect-cmd" aria-hidden="true">$ ls ./projects --flagship</p>
+      <h2 class="sect-title" id="flagship-title">Flagship projects</h2>
     </div>
-    <div class="card flagship">
+    <ul class="flagship-grid">
+      <li class="card flagship">
       <img class="card-thumb" src="images/thumbs/ubikes-training.jpg" width="800" height="610" alt="">
       <div class="card-body">
         <p class="card-path">built for University Bicycles, Boulder, Colorado</p>
@@ -71,7 +72,17 @@
         <p class="card-desc">A custom training app for University Bicycles in Boulder, where staff learn the bikes and practice with simulated customers before they meet real ones.</p>
         <div class="card-meta"><span class="status status--live"><span class="status-mark" aria-hidden="true"></span>status: live</span><span class="flagship-more" aria-hidden="true">read the case study →</span></div>
       </div>
-    </div>
+      </li>
+      <li class="card flagship">
+      <img class="card-thumb" src="images/thumbs/mathlete-platform.jpg" width="800" height="555" alt="">
+      <div class="card-body">
+        <p class="card-path">built for World Class Academy</p>
+        <h3 class="card-title"><a class="proj-title" href="projects/mathlete-mtb/">Mathlete MTB</a></h3>
+        <p class="card-desc">A learning platform built for World Class Academy, where student athletes learn math and physics through the sport they already love.</p>
+        <div class="card-meta"><span class="status status--live"><span class="status-mark" aria-hidden="true"></span>status: live</span><span class="flagship-more" aria-hidden="true">read the case study →</span></div>
+      </div>
+      </li>
+    </ul>
   </section>
 
   <section class="sect" aria-labelledby="featured-title">
@@ -80,15 +91,6 @@
       <h2 class="sect-title" id="featured-title">Featured projects</h2>
     </div>
     <ul class="card-grid">
-      <li class="card">
-        <img class="card-thumb" src="images/thumbs/mathlete-mtb.jpg" width="800" height="500" alt="" loading="lazy">
-        <div class="card-body">
-          <p class="card-path" aria-hidden="true">~/projects/mathlete/</p>
-          <h3 class="card-title"><a class="proj-title" href="projects/mathlete-mtb/">Mathlete MTB</a></h3>
-          <p class="card-desc">My tutoring business and its lab of mountain-bike math tools.</p>
-          <div class="card-meta"><span class="status status--live"><span class="status-mark" aria-hidden="true"></span>status: live</span></div>
-        </div>
-      </li>
       <li class="card">
         <img class="card-thumb" src="images/thumbs/gear-ratio-lab.jpg" width="800" height="500" alt="" loading="lazy">
         <div class="card-body">

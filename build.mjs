@@ -61,10 +61,10 @@ console.log(`built ${pages.length} pages + 404.html, sitemap.xml (${projects.len
 
 function homePage() {
   const r = '';
-  const flagship = projects.find((p) => p.flagship);
-  const featured = projects.filter((p) => p.featured && p !== flagship);
+  const flagships = projects.filter((p) => p.flagship);
+  const featured = projects.filter((p) => p.featured && !p.flagship);
   // Nine fills three full rows of the three-column card grid.
-  const picks = (featured.length ? featured : inSection('projects').filter((p) => p !== flagship)).slice(0, 9);
+  const picks = (featured.length ? featured : inSection('projects').filter((p) => !p.flagship)).slice(0, 9);
   const recent = notes.slice(0, 3);
   const body = `
   <section class="term" aria-labelledby="intro-title">
@@ -85,7 +85,7 @@ ${site.intro.map((l) => `      <p class="term-line term-out">${esc(l)}</p>`).joi
       <p class="term-line"><span class="term-prompt" aria-hidden="true">$</span> <span class="cursor" aria-hidden="true"></span></p>
     </div>
   </section>
-${flagship ? flagshipPanel(flagship, r) : ''}
+${flagships.length ? flagshipSection(flagships, r) : ''}
 ${picks.length ? `
   <section class="sect" aria-labelledby="featured-title">
     ${sectHead('featured-title', '$ ls ./projects --featured', 'Featured projects')}
@@ -108,7 +108,7 @@ ${recent.map((n) => noteRow(n, r, 'h3')).join('\n')}
   return shell({
     path: '',
     title: site.title,
-    description: featuredDescription([flagship, ...picks].filter(Boolean)),
+    description: featuredDescription([...flagships, ...picks]),
     head: `<script>
   /* The site used to be one page; send old #projects / #about links to the new pages. */
   (function () { var to = { '#projects': 'projects/', '#about': 'about/' }[location.hash]; if (to) location.replace(to); })();
@@ -458,12 +458,20 @@ function projectCard(p, r) {
       </li>`;
 }
 
-// The one project marked "flagship" gets a full-width panel above the card grid.
-function flagshipPanel(p, r) {
+// Projects marked "flagship" (up to three) get larger cards above the featured
+// grid. They share the row evenly, so one, two or three all fill it.
+function flagshipSection(items, r) {
   return `
   <section class="sect" aria-labelledby="flagship-title">
-    ${sectHead('flagship-title', '$ cat ./projects/flagship', 'Flagship project')}
-    <div class="card flagship">${p.thumbnail ? `
+    ${sectHead('flagship-title', '$ ls ./projects --flagship', items.length > 1 ? 'Flagship projects' : 'Flagship project')}
+    <ul class="flagship-grid">
+${items.map((p) => flagshipCard(p, r)).join('\n')}
+    </ul>
+  </section>`;
+}
+
+function flagshipCard(p, r) {
+  return `      <li class="card flagship">${p.thumbnail ? `
       <img class="card-thumb" src="${r}${esc(thumb(p.thumbnail))}"${sizeAttrs(thumb(p.thumbnail))} alt="">` : ''}
       <div class="card-body">${p.client ? `
         <p class="card-path">built for ${esc(p.client)}</p>` : ''}
@@ -471,8 +479,7 @@ function flagshipPanel(p, r) {
         <p class="card-desc">${esc(p.description)}</p>
         <div class="card-meta">${statusBadge(p.status)}<span class="flagship-more" aria-hidden="true">read the case study →</span></div>
       </div>
-    </div>
-  </section>`;
+      </li>`;
 }
 
 // One case-study section: { title, body: [Markdown lines], images: [{ src, alt, caption }] }.
@@ -582,7 +589,7 @@ function validate() {
     }
     p.tags ||= [];
   });
-  if (projects.filter((p) => p.flagship).length > 1) fail('content/projects.json: only one project can be the flagship');
+  if (projects.filter((p) => p.flagship).length > 3) fail('content/projects.json: at most three projects can be flagships');
 }
 
 /* ---------- helpers ---------- */
