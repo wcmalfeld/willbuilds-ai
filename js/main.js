@@ -1,4 +1,5 @@
-// Two parts: the Projects and Lab listings, then the homepage project boxes.
+// Three parts: the Projects and Lab listings, the homepage project boxes, and
+// click-to-enlarge for the pictures on project pages.
 
 // Section tree, search and tag filters for the Projects and Lab listings.
 // build.mjs renders every entry as plain HTML; this script only hides and
@@ -128,3 +129,66 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
   mark(0);
   follow();
 });
+
+// Project pages: clicking a picture opens it large, over the page. The pictures
+// are plain links to the image file, so without JavaScript they still open.
+const zooms = [...document.querySelectorAll('[data-zoom]')];
+if (zooms.length && window.HTMLDialogElement) {
+  const many = zooms.length > 1;
+  const box = document.createElement('dialog');
+  box.className = 'viewer';
+  box.setAttribute('aria-label', 'Enlarged picture');
+  box.innerHTML = `
+    <div class="viewer-bar">
+      <span class="viewer-count" aria-live="polite"></span>
+      ${many ? `<button class="btn btn--small" type="button" data-turn="-1" aria-label="previous picture">←</button>
+      <button class="btn btn--small" type="button" data-turn="1" aria-label="next picture">→</button>` : ''}
+      <button class="btn btn--small" type="button" data-close>close</button>
+    </div>
+    <div class="viewer-pan"><img alt=""></div>
+    <p class="viewer-caption"></p>`;
+  document.body.append(box);
+  const big = box.querySelector('img');
+  const pan = box.querySelector('.viewer-pan');
+  const caption = box.querySelector('.viewer-caption');
+  let at = 0;
+
+  function view(index) {
+    at = (index + zooms.length) % zooms.length;
+    const small = zooms[at].querySelector('img');
+    // The size comes from the page's own image, so nothing jumps while it loads.
+    const [w, h] = [Number(small.getAttribute('width')) || 1600, Number(small.getAttribute('height')) || 1000];
+    box.style.setProperty('--w', w);
+    box.style.setProperty('--ratio', w / h);
+    // Always clearly bigger than on the page, even if that means scrolling.
+    box.style.setProperty('--least', `${Math.round(small.getBoundingClientRect().width * 1.25)}px`);
+    big.src = zooms[at].href;
+    big.alt = small.alt;
+    caption.textContent = zooms[at].closest('figure').querySelector('figcaption')?.textContent ?? '';
+    caption.hidden = !caption.textContent;
+    box.querySelector('.viewer-count').textContent = many ? `picture ${at + 1} of ${zooms.length}` : '';
+    pan.scrollTo(0, 0);
+  }
+
+  zooms.forEach((link, i) => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (e) => {
+      // Leave "open in a new tab" clicks alone.
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      view(i);
+      box.showModal();
+    });
+  });
+  box.addEventListener('click', (e) => {
+    const turn = e.target.closest('[data-turn]');
+    if (turn) view(at + Number(turn.dataset.turn));
+    // The dialog itself is only hit by a click on the dark area around it.
+    else if (e.target === box || e.target.closest('[data-close]')) box.close();
+  });
+  box.addEventListener('keydown', (e) => {
+    if (!many || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    view(at + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+}

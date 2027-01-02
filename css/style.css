@@ -663,6 +663,50 @@ html:not(.js) .slider-nav { display: none; }
 .readme-media { margin: var(--space-5) 0; }
 .readme-media img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); }
 .readme-media figcaption { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-secondary); }
+/* Pictures open large when clicked; the [+] says so, also on a touch screen. */
+.zoom { display: block; position: relative; cursor: zoom-in; }
+.zoom:hover img { border-color: var(--color-accent); }
+.zoom::after {
+  content: '[+]' / '';
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  padding: 2px var(--space-2);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+.zoom:hover::after { border-color: var(--color-accent); color: var(--color-accent); }
+
+.viewer {
+  /* As large as the window allows, up to 1.5 times the picture's own size. A
+     nearly square picture can be taller than the window; it scrolls. */
+  --fit: min(100vw - 48px, var(--w) * 1.5px, max(var(--least), (100vh - 150px) * var(--ratio)));
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--space-3));
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  color: var(--color-text-primary);
+}
+.viewer::backdrop { background: rgb(0 0 0 / 0.8); }
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+.viewer-count { margin-right: auto; font-size: var(--text-xs); color: var(--color-text-secondary); }
+.viewer-pan { max-height: calc(100vh - 150px); overflow: auto; overscroll-behavior: contain; }
+.viewer-pan img { display: block; width: var(--fit); max-width: none; height: auto; aspect-ratio: var(--ratio); margin: 0 auto; }
+/* The caption wraps to the picture's width rather than widening the box. */
+.viewer-caption { width: 0; min-width: 100%; margin: 0; padding: var(--space-2) var(--space-3); border-top: 1px solid var(--color-border-soft); font-size: var(--text-xs); color: var(--color-text-secondary); }
+
 .media-row { display: grid; grid-template-columns: repeat(2, minmax(0, 360px)); gap: var(--space-5); }
 
 .stats {
@@ -779,6 +823,9 @@ html:not(.js) .slider-nav { display: none; }
 
   .card:has(:focus-visible) { transform: translateY(-4px); box-shadow: 0 4px 0 var(--color-accent); }
 
+  .viewer[open] { animation: viewer-open 0.18s ease-out; }
+  .viewer[open]::backdrop { animation: viewer-fade 0.18s ease-out; }
+
   @media (hover: hover) {
     a:hover > .arrow { transform: translateX(4px); }
     a:hover > .arrow--back { transform: translateX(-4px); }
@@ -788,6 +835,8 @@ html:not(.js) .slider-nav { display: none; }
     .card:hover .card-thumb, .split-shot:hover img { transform: scale(1.04); }
   }
 }
+@keyframes viewer-open { from { opacity: 0; transform: scale(0.97); } }
+@keyframes viewer-fade { from { opacity: 0; } }
 @keyframes ridge-draw {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0 0 0 0); }
@@ -828,6 +877,14 @@ html:not(.js) .slider-nav { display: none; }
   .about-photo { width: 380px; }
 }
 
+/* ---------- tablets and phones ---------- */
+@media (max-width: 960px) {
+  /* A screenshot that fits the screen is no bigger than on the page, so it's
+     sized by height instead and slides sideways. */
+  .viewer { --fit: max(min(100vw - 26px, 420px), 60vh * var(--ratio), var(--least)); }
+  .viewer-pan { max-height: 72vh; }
+}
+
 /* ---------- small screens ---------- */
 @media (max-width: 640px) {
   :root { --gutter: 16px; --text-2xl: 28px; --text-xl: 22px; }
@@ -852,6 +909,7 @@ html:not(.js) .slider-nav { display: none; }
   .panel .testimonial blockquote { font-size: var(--text-base); }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .media-row { gap: var(--space-3); }
+  .viewer-bar .btn { min-height: 44px; min-width: 44px; justify-content: center; }
   .readme-meta div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   /* The tree folds into a row of tabs above the list. */
   .explorer { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }

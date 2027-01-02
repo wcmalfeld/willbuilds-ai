@@ -585,8 +585,9 @@ function caseImages(s, r) {
     <div class="media-row">${figures}</div>` : figures && `\n    ${figures}`;
 }
 
+// Each picture links to its full-size file; js/main.js opens it over the page instead.
 function figure({ src, alt, caption }, r, attrs = '') {
-  return `<figure class="readme-media"><img src="${r}${esc(src)}"${sizeAttrs(src)} alt="${esc(alt)}"${attrs}>${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`;
+  return `<figure class="readme-media"><a class="zoom" href="${r}${esc(src)}" data-zoom><img src="${r}${esc(src)}"${sizeAttrs(src)} alt="${esc(alt)}"${attrs}></a>${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`;
 }
 
 function noteRow(n, r, h) {
