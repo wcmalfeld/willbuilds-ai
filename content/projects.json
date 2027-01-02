@@ -179,7 +179,7 @@
   },
   {
     "slug": "mathlete-mtb",
-    "title": "Mathlete MTB",
+    "title": "World Class Academy Math",
     "category": "projects",
     "group": "mathlete",
     "status": "live",
@@ -221,9 +221,9 @@
       }
     ],
     "overview": [
-      "Mathlete is built around a simple idea: young athletes learn math faster when the problems are about something they care about. Slope is a trail gradient, a parabola is a jump, and torque is a drivetrain.",
+      "World Class Academy Math is built around a simple idea: young athletes learn math faster when the problems are about something they care about. Slope is a trail gradient, a parabola is a jump, and torque is a drivetrain.",
       "I taught math and physics at World Class Academy, and I built this platform for it. The academy's students and teachers use it now. Students get courses and interactive labs, and teachers get lesson plans and a view of how each class is doing.",
-      "It's also the home of my one-on-one math and physics coaching, and Mathlete Ski brings the same approach to skiing."
+      "It's also the home of my one-on-one math and physics coaching, and a ski version brings the same approach to skiing."
     ],
     "problem": "Students at a sports academy care deeply about their sport, and a standard textbook rarely mentions it. Their teachers can write better problems themselves, but building a full year of them, with labs, lesson plans and a way to see who's keeping up, is more than one teacher has time for.",
     "sections": [
@@ -256,7 +256,7 @@
     "tags": ["education", "tutoring", "mountain-biking"],
     "technologies": ["JavaScript", "HTML & CSS", "Supabase (Postgres)", "Cloudflare"],
     "thumbnail": "images/mathlete-platform.png",
-    "thumbnailAlt": "The Geometry course on Mathlete MTB: 9 units and 43 topics, starting with Foundations of Geometry, where students draft a trail bike",
+    "thumbnailAlt": "The Geometry course in World Class Academy Math: 9 units and 43 topics, starting with Foundations of Geometry, where students draft a trail bike",
     "thumbnailCaption": "The Geometry course, taught through bike frames, wheels, berms and jumps.",
     "liveUrl": "https://www.mathletemtb.com/"
   },
