@@ -350,7 +350,7 @@ function shell({ path, root, title, description, active, image, head = '', body,
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="${home}">${inlineSvg('images/willbuilds-wordmark.svg')}<span class="visually-hidden">willbuilds.ai home</span></a>
+    <a class="brand" href="${home}">${inlineSvg('images/willbuilds-logo.svg')}<span class="visually-hidden">willbuilds.ai home</span></a>
     <nav aria-label="Primary">
       <ul class="topnav">
 ${nav.join('\n')}
@@ -477,13 +477,13 @@ function clientBox(p, r) {
           <dl class="points">
 ${p.highlights.map((h) => `            <div><dt>${esc(h.label)}</dt><dd>${esc(h.text)}</dd></div>`).join('\n')}
           </dl>` : ''}${statsHtml(p.stats)}`],
-    p.business && ['the business', businessHtml(p.business, r)],
+    p.business && ['the business', businessHtml(p.business, r, `<h4 class="panel-title">${esc(p.business.name)}</h4>`)],
     p.testimonial && ['in their words', testimonialHtml(p.testimonial)],
   ].filter(Boolean);
   const many = panels.length > 1;
   return `    <section class="client" aria-labelledby="${esc(p.slug)}-name"${many ? ' data-slider' : ''}>
       <div class="client-head">
-        <h3 class="client-name" id="${esc(p.slug)}-name">${esc(name)}</h3>${many ? `
+        <h3 class="client-name" id="${esc(p.slug)}-name">${p.business?.logo ? logoHtml(p.business, r) : esc(name)}</h3>${many ? `
         <div class="slider-nav">
           <div class="slider-tabs" role="group" aria-label="${esc(name)}: choose what to see">
 ${panels.map(([label], i) => `            <button class="chip" type="button" data-slide-to="${i}" aria-pressed="${i === 0}">${label}</button>`).join('\n')}
@@ -522,16 +522,22 @@ function testimonialHtml(t) {
         </figure>`;
 }
 
-// The client's business: { name, about, logo, website, websiteImage, photo }.
+// A business's logo, with its light version (logoDark) for dark mode.
+function logoHtml(b, r) {
+  return `<picture>${b.logoDark ? `<source media="(prefers-color-scheme: dark)" srcset="${r}${esc(b.logoDark)}">` : ''}<img class="biz-logo" src="${r}${esc(b.logo)}"${sizeAttrs(b.logo)} alt="${esc(b.name)}"></picture>`;
+}
+
+// The client's business: { name, about, logo, logoDark, website, websiteImage, photo }.
 // websiteImage is a screenshot of their site and photo is their building; each is
-// { src, alt } and takes its place beside the description once it's there.
-function businessHtml(b, r) {
+// { src, alt } and takes its place beside the description once it's there. The
+// homepage has the logo above the box already, so it passes the name as the top.
+function businessHtml(b, r, top = b.logo ? logoHtml(b, r) : '') {
   const shots = [b.photo, b.websiteImage].filter(Boolean);
   const site = b.website && b.website.replace(/^https?:\/\/(www\.)?|\/$/g, '');
   return `
           <div class="biz biz--${shots.length}">
-            <div class="biz-text">${b.logo ? `
-              <span class="biz-logo"><img src="${r}${esc(b.logo)}"${sizeAttrs(b.logo)} alt="${esc(b.name)} logo"></span>` : ''}
+            <div class="biz-text">
+              ${top}
               <p>${esc(b.about)}</p>${site ? `
               <p class="biz-link"><a href="${esc(b.website)}" target="_blank" rel="noopener">visit ${esc(site)} →</a></p>` : ''}
             </div>${shots.map((s) => `
@@ -642,7 +648,7 @@ function validate() {
     if (p.business) {
       const b = p.business;
       if (!b.name || !b.about) fail(`${where}: "business" needs a "name" and an "about"`);
-      if (b.logo && !existsSync(join(ROOT, b.logo))) fail(`${where}: business logo ${b.logo} not found`);
+      for (const k of ['logo', 'logoDark']) if (b[k] && !existsSync(join(ROOT, b[k]))) fail(`${where}: business ${k} ${b[k]} not found`);
       for (const k of ['photo', 'websiteImage']) {
         if (!b[k]) continue;
         if (!b[k].src || !existsSync(join(ROOT, b[k].src))) fail(`${where}: business ${k} ${b[k].src} not found`);

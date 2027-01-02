@@ -128,9 +128,9 @@ img { max-width: 100%; }
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-5);
 }
-.brand { display: block; padding: var(--space-2) 0; color: var(--color-text-primary); }
+.brand { display: block; color: var(--color-text-primary); }
 .brand:hover { color: var(--color-accent); }
-.brand svg { display: block; height: 18px; width: auto; }
+.brand svg { display: block; height: 40px; width: auto; }
 
 .topnav {
   display: flex;
@@ -464,7 +464,7 @@ img { max-width: 100%; }
   gap: var(--space-2) var(--space-4);
   margin: 0 0 var(--space-3);
 }
-.client-name { margin: 0; font-size: var(--text-lg); font-weight: 600; line-height: 1.3; }
+.client-name { display: flex; align-items: center; min-height: 48px; margin: 0; font-size: var(--text-lg); font-weight: 600; line-height: 1.3; }
 .slider-nav { display: flex; align-items: center; gap: var(--space-3); }
 html:not(.js) .slider-nav { display: none; }
 .slider-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
@@ -521,14 +521,13 @@ html:not(.js) .slider-nav { display: none; }
 
 .home-more { margin: 0 0 var(--space-7); }
 
-/* The client's business, in a homepage box and on the project page. Logos sit
-   on white in both themes, because most are black. */
+/* The client's business, in a homepage box and on the project page. */
 .biz { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4) var(--space-5); align-items: start; }
 .biz--1, .biz--2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .biz--2 .biz-text { grid-column: 1 / -1; }
 .biz-text p { margin: var(--space-3) 0 0; font-size: var(--text-sm); line-height: 1.6; }
-.biz-logo { display: inline-block; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-soft); background: #fff; }
-.biz-logo img { display: block; width: auto; height: auto; max-width: 180px; max-height: 72px; }
+.biz-logo { display: block; width: auto; height: auto; max-width: 200px; max-height: 48px; }
+.readme .biz-logo { margin-bottom: var(--space-4); }
 .biz-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--color-border-soft); }
 
 /* A client's quote, in a homepage box and on the project page. */
@@ -756,7 +755,7 @@ html:not(.js) .slider-nav { display: none; }
 @media (max-width: 640px) {
   :root { --gutter: 16px; --text-2xl: 28px; --text-xl: 22px; }
   .topbar .wrap { gap: var(--space-2) var(--space-3); }
-  .brand svg { height: 13px; }
+  .brand svg { height: 28px; }
   .home-logo { max-width: 240px; margin-top: var(--space-6); }
   .term { margin: var(--space-6) 0; }
   .term-body { padding: var(--space-4); }

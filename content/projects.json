@@ -11,6 +11,7 @@
       "name": "University Bicycles",
       "about": "University Bicycles has been a Boulder bike shop since 1985. At its store on Pearl Street it sells, rents, fits and repairs everything from kids' bikes to e-bikes, and it displays a museum of more than 50 bikes dating back to 1888.",
       "logo": "images/businesses/university-bicycles-logo.png",
+      "logoDark": "images/businesses/university-bicycles-logo-dark.png",
       "website": "https://www.ubikes.com/",
       "websiteImage": { "src": "images/businesses/university-bicycles-website.jpg", "alt": "The University Bicycles website, with the words: Since 1985, we've been supporting Boulder with unrelenting friendliness and expert service" }
     },
@@ -163,6 +164,7 @@
       "name": "World Class Academy",
       "about": "World Class Academy is an accredited, nonprofit high school for student athletes. Students travel the world with their teachers and coaches, keeping up their classes while they train in mountain biking, climbing, kayaking, kiteboarding, surfing or snow sports.",
       "logo": "images/businesses/world-class-academy-logo.svg",
+      "logoDark": "images/businesses/world-class-academy-logo-dark.svg",
       "website": "https://worldclassacademy.com/",
       "websiteImage": { "src": "images/businesses/world-class-academy-website.jpg", "alt": "The World Class Academy website, with the school's name over a mountain at dusk" }
     },
@@ -243,7 +245,8 @@
     "business": {
       "name": "Energy Innovations",
       "about": "Energy Innovations is a home energy company in Boulder. It designs heating and cooling systems, rates how efficiently homes use energy (HERS ratings), and inspects and tests houses to see how they really perform.",
-      "logo": "images/businesses/energy-innovations-logo.jpg"
+      "logo": "images/businesses/energy-innovations-logo.png",
+      "logoDark": "images/businesses/energy-innovations-logo-dark.png"
     },
     "highlights": [
       { "label": "Plan", "text": "Draw rooms over the architect's plans, and their sizes go into the building record." },

@@ -25,9 +25,9 @@ content/
 build.mjs          Turns content/ into HTML pages
 css/style.css      All styling: design tokens, light + dark theme
 js/main.js         Search + tag filters on the Projects and Lab pages; homepage project boxes
-images/            Screenshots, favicon.svg and the two logos: willbuilds-wordmark.svg (top bar)
-                   and willbuilds-logo.svg (homepage). Both take the text color, so one file
-                   works in light and dark mode
+images/            Screenshots, favicon.svg and the logos: willbuilds-logo.svg (top bar and
+                   homepage) and willbuilds-wordmark.svg (the name without the mountain, not
+                   used now). Both take the text color, so one file works in light and dark mode
   thumbs/          800px JPEG copies of screenshots for homepage cards; made by build.mjs
                    with macOS sips and remade when a screenshot changes. Commit them.
 
@@ -70,7 +70,7 @@ Optional fields — any that are missing are simply left off the page:
 | `flagship` | `true` to show it under "Current projects" on the homepage: a section per business, in file order, each with a wide box that scrolls left and right through the project, what it does, the business and the testimonial |
 | `highlights` | Short points in the project's homepage box: `[{ "label": "Learn", "text": "…" }]`. Three works well |
 | `testimonial` | A client's own words, used with their permission: `{ "quote": "…", "name": "…", "role": "Owner, …" }`. For a longer one, make `quote` a list of paragraphs. Shown in the project's homepage box and on the project page. Don't type quotation marks around the quote; the build adds them |
-| `business` | About the client's business, shown in the project's homepage box and on the project page: `{ "name": "…", "about": "…", "logo": "images/businesses/…", "website": "https://…", "websiteImage": { "src": "…", "alt": "…" }, "photo": { "src": "…", "alt": "…" } }`. `photo` is for a picture of their building. Only `name` and `about` are required |
+| `business` | About the client's business, shown in the project's homepage box and on the project page: `{ "name": "…", "about": "…", "logo": "images/businesses/…", "logoDark": "images/businesses/…", "website": "https://…", "websiteImage": { "src": "…", "alt": "…" }, "photo": { "src": "…", "alt": "…" } }`. The logo is the heading of the project's homepage section; give it a transparent background, and a light version in `logoDark` for dark mode. `photo` is for a picture of their building. Only `name` and `about` are required |
 | `client`, `access` | Who it was built for, and who can use it (for private apps with no public link). Shown under the title |
 | `stats` | Headline numbers under the main screenshot: `[{ "value": "33", "label": "bike models" }]` |
 | `sections` | Case-study sections: `[{ "title": "…", "body": ["Markdown line", …], "images": [{ "src": "images/…", "alt": "…", "caption": "…" }] }]`. Two or more images sit side by side |
