@@ -21,15 +21,23 @@
       { "label": "Practice", "text": "Conversations with simulated customers, each scored with feedback." },
       { "label": "Coach", "text": "Managers see who's ready for the sales floor and what to work on next." }
     ],
-    "spotlight": {
-      "tab": "compare bikes",
-      "title": "Compare any bikes, side by side",
-      "text": "Staff pick any two or three bikes the shop has in the app, from any brand or category. They see who each bike suits, what a rider gives up by choosing it, and how the specs and prices differ.",
-      "image": { "src": "images/ubikes-training/compare-bikes.png", "alt": "Three trail bikes side by side in the University Bicycles training app, the Santa Cruz Hightower, Specialized Stumpjumper 15 EVO and Pivot Trailcat LT, each with a photo, why to consider it, who it's best for, who it's less ideal for and its tradeoffs" }
-    },
+    "spotlight": [
+      {
+        "tab": "practice",
+        "title": "Practice before the sales floor",
+        "text": "Staff chat with simulated customers who have a budget, a goal and a few details they only share if asked. They recommend a bike, explain why it fits, then see what went well and what to try next time.",
+        "image": { "src": "images/ubikes-training.png", "alt": "A practice conversation in the University Bicycles training app: Riley, a simulated customer who wants a first gravel bike, shares a name, riding plans and commuting needs as the associate asks" }
+      },
+      {
+        "tab": "compare bikes",
+        "title": "Compare any bikes, side by side",
+        "text": "Staff pick any two or three bikes the shop has in the app, from any brand or category. They see who each bike suits, what a rider gives up by choosing it, and how the specs and prices differ.",
+        "image": { "src": "images/ubikes-training/compare-bikes.png", "alt": "Three trail bikes side by side in the University Bicycles training app, the Santa Cruz Hightower, Specialized Stumpjumper 15 EVO and Pivot Trailcat LT, each with a photo, why to consider it, who it's best for, who it's less ideal for and its tradeoffs" }
+      }
+    ],
     "access": "private, by invitation only",
     "summary": "Bike shop staff learn the bikes, then practice on simulated customers.",
-    "description": "A custom training app for University Bicycles in Boulder, where staff learn the bikes and practice with simulated customers before they meet real ones.",
+    "description": "A custom training app for University Bicycles in Boulder. Staff follow a six-stage roadmap to learn the bikes, then practice with simulated customers before they meet real ones.",
     "overview": [
       "A new hire at a bike shop has a lot to learn. University Bicycles sells everything from kids' balance bikes to electric mountain bikes, and one model can come in several builds at very different prices. Knowing the specs is only half the job. The other half is listening to a customer and explaining why a bike suits them.",
       "I built the shop a private app that teaches both. Staff learn the bikes the shop carries, then practice with simulated customers who have a budget, a goal and a few details they only share if asked. Managers can see who is ready for the sales floor and what each person should work on next.",
@@ -68,16 +76,18 @@
       {
         "title": "learn the bikes",
         "body": [
-          "A six-stage roadmap covers Kids, Town, Gravel, Road, Mountain and E-Bikes. Passing one stage's final check opens the next.",
+          "New hires follow a roadmap of six stages: Kids, Town, Gravel, Road, Mountain and E-Bikes. They take on one kind of bike at a time, so nobody has to learn the whole shop at once.",
           "",
+          "- **One stage at a time:** finishing a stage's lesson and scoring 80% or more on its final check opens the next one.",
+          "- **Progress you can see:** the route fills in as stages are passed, and the bike from the shop's logo rides to the next one.",
           "- **Clear bike pages:** what each bike is, who it suits, who it doesn't, and what to say about it, with real photos.",
           "- **Quick knowledge checks:** missed questions come back later, so learning sticks."
         ],
         "images": [
           {
-            "src": "images/ubikes-training/roadmap.png",
-            "alt": "Roadmap stages three to six: Gravel Bikes completed, Road Bikes ready to start, Mountain Bikes and E-Bikes locked until the stage before is complete",
-            "caption": "The learning roadmap. Each stage opens when the one before it is passed."
+            "src": "images/ubikes-training/six-stages.png",
+            "alt": "The learning roadmap in the University Bicycles training app: Kids Bikes completed, Town Bikes and Gravel Bikes ready to start, joined by a winding route with the shop's bike at stage two",
+            "caption": "The learning roadmap as a manager sees it, with every stage open. New hires open them one at a time."
           }
         ]
       },
@@ -113,7 +123,6 @@
           "",
           "Then they see what went well, what they missed, and one thing to try next time."
         ],
-        "stack": true,
         "images": [
           {
             "src": "images/ubikes-training.png",
@@ -179,9 +188,9 @@
     ],
     "tags": ["staff-training", "retail", "sales-coaching", "small-business"],
     "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase (Postgres)", "Render"],
-    "thumbnail": "images/ubikes-training/six-stages.png",
-    "thumbnailAlt": "The learning roadmap in the University Bicycles training app: Kids Bikes completed, Town Bikes and Gravel Bikes ready to start, joined by a winding route with the shop's bike at stage two",
-    "thumbnailCaption": "The learning roadmap. The bike from the shop's logo marks how far someone has come."
+    "thumbnail": "images/ubikes-training/learn-roadmap.png",
+    "thumbnailAlt": "The Learn page in the University Bicycles training app: 1 of 6 categories complete, with a winding route from Kids Bikes, completed, to Town Bikes, where the shop's bike is waiting",
+    "thumbnailCaption": "The learning roadmap. The shop's bike rides to the next stage as each one is passed."
   },
   {
     "slug": "mathlete-mtb",

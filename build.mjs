@@ -372,7 +372,7 @@ ${body}
       <p class="term-line"><span class="term-prompt" aria-hidden="true">$</span> contact --email <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
 ${site.links.map((l) => `      <p class="term-line"><span class="term-prompt" aria-hidden="true">$</span> contact ${esc(l.flag)} <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)}</a></p>`).join('\n')}
     </div>
-    <p class="footer-note"># © ${new Date().getFullYear()} ${esc(site.name)} · willbuilds.ai</p>
+    <p class="footer-note"># © ${new Date().getFullYear()} ${esc(site.company)} · willbuilds.ai</p>
   </div>
 </footer>
 
@@ -475,14 +475,14 @@ function clientBox(p, r) {
             </div>${p.thumbnail ? `
             <a class="split-shot" href="${href}" tabindex="-1" aria-hidden="true"><img src="${r}${esc(thumb(p.thumbnail))}"${sizeAttrs(thumb(p.thumbnail))} alt=""></a>` : ''}
           </div>`],
-    p.spotlight && [p.spotlight.tab, `
+    ...[].concat(p.spotlight || []).map((s) => [s.tab, `
           <div class="split">
             <div class="split-text">
-              <h4 class="panel-title">${esc(p.spotlight.title)}</h4>
-              <p class="panel-desc">${esc(p.spotlight.text)}</p>
+              <h4 class="panel-title">${esc(s.title)}</h4>
+              <p class="panel-desc">${esc(s.text)}</p>
             </div>
-            <a class="split-shot" href="${href}"><img src="${r}${esc(thumb(p.spotlight.image.src))}"${sizeAttrs(thumb(p.spotlight.image.src))} alt="${esc(p.spotlight.image.alt)}" loading="lazy"></a>
-          </div>`],
+            <a class="split-shot" href="${href}"><img src="${r}${esc(thumb(s.image.src))}"${sizeAttrs(thumb(s.image.src))} alt="${esc(s.image.alt)}" loading="lazy"></a>
+          </div>`]),
     (p.highlights?.length || p.stats?.length) && ['what it does', `${p.highlights?.length ? `
           <dl class="points">
 ${p.highlights.map((h) => `            <div><dt>${esc(h.label)}</dt><dd>${esc(h.text)}</dd></div>`).join('\n')}
@@ -556,11 +556,11 @@ function businessHtml(b, r, top = b.logo ? logoHtml(b, r) : '') {
 }
 
 // One case-study section: { title, body: [Markdown lines], images: [{ src, alt, caption }] }.
-// Two or more images sit side by side, or full width below each other with stack: true.
+// Two or more images sit side by side.
 function caseSection(s, r) {
   const images = s.images || [];
   const figures = images.map((i) => figure(i, r, ' loading="lazy"')).join('\n');
-  return `${readmeSection(s.title, markdown(s.body.join('\n')))}${images.length > 1 && !s.stack ? `
+  return `${readmeSection(s.title, markdown(s.body.join('\n')))}${images.length > 1 ? `
     <div class="media-row">${figures}</div>` : figures && `\n    ${figures}`}`;
 }
 
@@ -655,8 +655,7 @@ function validate() {
     if (p.thumbnail && !existsSync(join(ROOT, p.thumbnail))) fail(`${where}: thumbnail ${p.thumbnail} not found`);
     if (p.highlights?.some((h) => !h.label || !h.text)) fail(`${where}: every highlight needs a "label" and a "text"`);
     if (p.testimonial && !(p.testimonial.quote && p.testimonial.name)) fail(`${where}: a testimonial needs a "quote" and a "name"`);
-    if (p.spotlight) {
-      const { tab, title, text, image } = p.spotlight;
+    for (const { tab, title, text, image } of [].concat(p.spotlight || [])) {
       if (!tab || !title || !text || !image?.alt) fail(`${where}: "spotlight" needs a "tab", "title", "text" and an "image" with "alt" text`);
       if (!image.src || !existsSync(join(ROOT, image.src))) fail(`${where}: spotlight image ${image.src} not found`);
     }

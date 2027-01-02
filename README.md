@@ -19,7 +19,7 @@ Requires Node 18+. There is nothing to install.
 
 ```
 content/
-  site.json        Name, intro text, homepage contact button (cta; opens an email), About page copy, contact links, section blurbs
+  site.json        Name, company name (footer), intro text, homepage contact button (cta; opens an email), About page copy, contact links, section blurbs
   projects.json    Every project — one record each (see below)
   notes/           Notes as Markdown; files starting with _ are ignored
 build.mjs          Turns content/ into HTML pages
@@ -69,12 +69,12 @@ Optional fields — any that are missing are simply left off the page:
 | `featured` | `true` to show it as a card on the homepage below the current projects (up to 9; any beyond that are left off, in file order). None are featured now |
 | `flagship` | `true` to show it under "Current projects" on the homepage: a section per business, in file order, each with a wide box that scrolls left and right through the project, what it does, the business and the testimonial |
 | `highlights` | Short points in the project's homepage box: `[{ "label": "Learn", "text": "…" }]`. Three works well |
-| `spotlight` | One feature worth its own tab in the project's homepage box: `{ "tab": "compare bikes", "title": "…", "text": "…", "image": { "src": "…", "alt": "…" } }` |
+| `spotlight` | One feature worth its own tab in the project's homepage box: `{ "tab": "compare bikes", "title": "…", "text": "…", "image": { "src": "…", "alt": "…" } }`. Make it a list for more than one |
 | `testimonial` | A client's own words, used with their permission: `{ "quote": "…", "name": "…", "role": "Owner, …" }`. For a longer one, make `quote` a list of paragraphs. Shown in the project's homepage box and on the project page. Don't type quotation marks around the quote; the build adds them |
 | `business` | About the client's business, shown in the project's homepage box and on the project page: `{ "name": "…", "about": "…", "logo": "images/businesses/…", "logoDark": "images/businesses/…", "website": "https://…", "websiteImage": { "src": "…", "alt": "…" }, "photo": { "src": "…", "alt": "…" } }`. The logo is the heading of the project's homepage section; give it a transparent background, and a light version in `logoDark` for dark mode. `logoHeight` makes it smaller than the usual 48 pixels (`"logoHeight": 32`). When you replace a logo, give the new file a new name, or browsers may keep showing the old one. `photo` is for a picture of their building. Only `name` and `about` are required |
 | `client`, `access` | Who it was built for, and who can use it (for private apps with no public link). Shown under the title |
 | `stats` | Headline numbers under the main screenshot: `[{ "value": "33", "label": "bike models" }]` |
-| `sections` | Case-study sections: `[{ "title": "…", "body": ["Markdown line", …], "images": [{ "src": "images/…", "alt": "…", "caption": "…" }] }]`. Two or more images sit side by side; add `"stack": true` to show them full width, one below the other |
+| `sections` | Case-study sections: `[{ "title": "…", "body": ["Markdown line", …], "images": [{ "src": "images/…", "alt": "…", "caption": "…" }] }]`. Two or more images sit side by side |
 | `summary` | A short one-liner for the homepage cards and the compact rows on the Projects page; falls back to `description` |
 | `overview` | List of paragraphs for the project page |
 | `problem`, `solution` | One paragraph each |
