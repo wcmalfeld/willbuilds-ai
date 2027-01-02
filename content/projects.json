@@ -199,6 +199,12 @@
       { "label": "Teachers", "text": "Ready-to-teach lesson plans, classes and assignments." },
       { "label": "Schools", "text": "A private workspace with their own members, classes and records." }
     ],
+    "spotlight": {
+      "tab": "skill tree",
+      "title": "A map of every skill",
+      "text": "Each student has a skill tree that connects the math and physics they're learning. Mastering one skill unlocks the next, and the tree always suggests where to go from here. Teachers can open it too, to see who needs help.",
+      "image": { "src": "images/world-class-academy/skill-tree-map.png", "alt": "Part of the skill tree: Algebra and Functions and Graphs skills joined by dotted trails, with Systems of Equations and Linear Equations and Functions in progress" }
+    },
     "access": "public course pages; labs and lesson plans need an access code or account",
     "summary": "Math and physics courses taught through mountain biking, in use at World Class Academy.",
     "description": "A learning platform built for World Class Academy, where student athletes learn math and physics through the sport they already love.",
@@ -234,6 +240,25 @@
           "- **Interactive labs:** design a jump and predict the landing, gear a race bike for a course, or lay out signs for a trail network.",
           "- **Work that's saved:** students pick up where they left off, and their dashboard shows what's been assigned.",
           "- **A built-in whiteboard:** scratch paper that opens beside any lab, so the working stays next to the question."
+        ]
+      },
+      {
+        "title": "the skill tree",
+        "body": [
+          "My Skill Tree is each student's map of the math and physics they've learned. Every unit in the six courses is a skill on the map, joined by trails to the skills it builds on.",
+          "",
+          "- **Always a next step:** the tree suggests what to work on next and links straight to the lesson.",
+          "- **Skills open up:** mastering one skill unlocks the ones that build on it, so students can see where today's work leads.",
+          "- **Progress is earned:** watching a video or finishing a lab isn't enough. Students master a skill by getting questions right, without hints.",
+          "- **Mountain biking or skiing:** one switch changes which sport the lessons use.",
+          "- **Teachers see it too:** a teacher can open any of their students' trees to see what's solid and what needs work."
+        ],
+        "images": [
+          {
+            "src": "images/world-class-academy/skill-tree.png",
+            "alt": "My Skill Tree: a summary showing 4 skills in progress and 2 ready to unlock out of 40, a suggested next skill, Linear Equations and Functions, and a map of connected skills in Algebra, Functions and Graphs, and Geometry and Trigonometry",
+            "caption": "The skill tree for someone just getting started. 40 skills are open now, and 19 more are on the way."
+          }
         ]
       },
       {
