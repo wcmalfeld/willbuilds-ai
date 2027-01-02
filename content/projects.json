@@ -214,12 +214,20 @@
       { "label": "Teachers", "text": "Ready-to-teach lesson plans, classes and assignments." },
       { "label": "Schools", "text": "A private workspace with their own members, classes and records." }
     ],
-    "spotlight": {
-      "tab": "skill tree",
-      "title": "A map of every skill",
-      "text": "Each student has a skill tree that connects the math and physics they're learning. Mastering one skill unlocks the next, and the tree always suggests where to go from here. Teachers can open it too, to see who needs help.",
-      "image": { "src": "images/world-class-academy/skill-tree-map.png", "alt": "Part of the skill tree: Algebra and Functions and Graphs skills joined by dotted trails, with Systems of Equations and Linear Equations and Functions in progress" }
-    },
+    "spotlight": [
+      {
+        "tab": "courses",
+        "title": "Math taught through mountain biking",
+        "text": "Six full courses, from Algebra 1 to Physics. Geometry comes from bike design and jump shapes, algebra from trail gradients and speed, and physics from braking, berms and suspension. Students can see how far they've come and pick up where they left off.",
+        "image": { "src": "images/world-class-academy/courses.png", "alt": "The Courses page in World Class Academy Math, with cards for Physics, Geometry, Algebra 1, Algebra 2, Precalculus and Statistics, each described through mountain biking" }
+      },
+      {
+        "tab": "skill tree",
+        "title": "A map of every skill",
+        "text": "Each student has a skill tree that connects the math and physics they're learning. Mastering one skill unlocks the next, and the tree always suggests where to go from here. Teachers can open it too, to see who needs help.",
+        "image": { "src": "images/world-class-academy/skill-tree-map.png", "alt": "Part of the skill tree: Algebra and Functions and Graphs skills joined by dotted trails, with Systems of Equations and Linear Equations and Functions in progress" }
+      }
+    ],
     "access": "public course pages; labs and lesson plans need an access code or account",
     "summary": "Math and physics courses taught through mountain biking, in use at World Class Academy.",
     "description": "A learning platform built for World Class Academy, where student athletes learn math and physics through the sport they already love.",
@@ -249,9 +257,28 @@
     "problem": "Students at a sports academy care deeply about their sport, and a standard textbook rarely mentions it. Their teachers can write better problems themselves, but building a full year of them, with labs, lesson plans and a way to see who's keeping up, is more than one teacher has time for.",
     "sections": [
       {
+        "title": "the courses",
+        "body": [
+          "There are six full courses, organized into units and topics. Each one teaches the standard material through bikes and trails.",
+          "",
+          "- **Algebra 1:** equations, functions and graphs, through trail gradients, speed and elevation.",
+          "- **Geometry:** angles, triangles, circles, area and volume, through bike design, trail building and jump shapes.",
+          "- **Algebra 2:** quadratics, polynomials and exponentials, through jump trajectories and suspension.",
+          "- **Precalculus:** functions, trigonometry and vectors, through jumps, trail profiles and rotation.",
+          "- **Statistics:** an honors-level year, through trail counts, bike sizing and fair bike tests.",
+          "- **Physics:** motion, forces and energy, through jumps, braking, pump tracks and berms."
+        ],
+        "images": [
+          {
+            "src": "images/world-class-academy/courses.png",
+            "alt": "The Courses page in World Class Academy Math, with cards for Physics, Geometry, Algebra 1, Algebra 2, Precalculus and Statistics, each described through mountain biking",
+            "caption": "The six courses. Students can pick up where they left off."
+          }
+        ]
+      },
+      {
         "title": "for students",
         "body": [
-          "- **Full courses:** Algebra 1, Geometry, Algebra 2, Precalculus, Statistics and Physics, organized into units and topics.",
           "- **Interactive labs:** design a jump and predict the landing, gear a race bike for a course, or lay out signs for a trail network.",
           "- **Work that's saved:** students pick up where they left off, and their dashboard shows what's been assigned.",
           "- **A built-in whiteboard:** scratch paper that opens beside any lab, so the working stays next to the question."
@@ -295,9 +322,9 @@
     ],
     "tags": ["education", "tutoring", "mountain-biking"],
     "technologies": ["JavaScript", "HTML & CSS", "Supabase (Postgres)", "Cloudflare"],
-    "thumbnail": "images/mathlete-platform.png",
-    "thumbnailAlt": "The Geometry course in World Class Academy Math: 9 units and 43 topics, starting with Foundations of Geometry, where students draft a trail bike",
-    "thumbnailCaption": "The Geometry course, taught through bike frames, wheels, berms and jumps.",
+    "thumbnail": "images/world-class-academy/welcome.png",
+    "thumbnailAlt": "The World Class Academy Math home page for a teacher, with a link to their classes and lesson plans, above a photo of mountain bikers on a ridge titled Next Destination: Queenstown, New Zealand",
+    "thumbnailCaption": "A teacher's home page, with their classes, their lesson plans and the school's next destination.",
     "liveUrl": "https://www.mathletemtb.com/"
   },
   {
