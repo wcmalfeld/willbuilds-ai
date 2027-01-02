@@ -166,6 +166,7 @@
       "about": "World Class Academy is an accredited, nonprofit high school for student athletes. Students travel the world with their teachers and coaches, keeping up their classes while they train in mountain biking, climbing, kayaking, kiteboarding, surfing or snow sports.",
       "logo": "images/businesses/world-class-academy-logo.svg",
       "logoDark": "images/businesses/world-class-academy-logo-dark.svg",
+      "logoHeight": 30,
       "website": "https://worldclassacademy.com/",
       "websiteImage": { "src": "images/businesses/world-class-academy-website.jpg", "alt": "The World Class Academy website, with the school's name over a mountain at dusk" }
     },
@@ -247,7 +248,8 @@
       "name": "Energy Innovations",
       "about": "Energy Innovations is a home energy company in Boulder. It designs heating and cooling systems, rates how efficiently homes use energy (HERS ratings), and inspects and tests houses to see how they really perform.",
       "logo": "images/businesses/energy-innovations-logo.png",
-      "logoDark": "images/businesses/energy-innovations-logo-dark.png"
+      "logoDark": "images/businesses/energy-innovations-logo-dark.png",
+      "logoHeight": 24
     },
     "highlights": [
       { "label": "Plan", "text": "Draw rooms over the architect's plans, and their sizes go into the building record." },
