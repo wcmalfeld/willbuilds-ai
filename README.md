@@ -98,7 +98,7 @@ The homepage's description (the text Google usually shows under the link) is `de
 
 ## Contact links
 
-`links` in `content/site.json` appear in the footer of every page and under "elsewhere" on the About page. Add `"footer": false` to a link to keep it out of the footer.
+`links` in `content/site.json` appear in the footer of every page and under "elsewhere" on the About page.
 
 ## Add a note
 

@@ -15,14 +15,12 @@
     "This all started from my love of finding and solving problems. I like noticing what slows people down, working out why, and building something that fixes it.",
     "Teaching shaped how I work with people: I listen first, and I explain things clearly. At Willbuilds LLC, my team and I build custom solutions and specialize in building education platforms, and we always start with the people who'll use them.",
     "For University Bicycles in Boulder, that meant a training app shaped with the shop from the start. For World Class Academy, it meant a learning platform that teaches math and physics through the sports its students love. For Energy Innovations, a home energy company in Boulder, it meant one workspace that follows each house from the architect's plans to the finished package.",
-    "If something in your business could work better, email me and tell me about it. For my full background, see willmalfeld.com."
+    "If something in your business could work better, email me and tell me about it."
   ],
   "skills": [],
   "interests": [],
   "email": "wcmalfeld@gmail.com",
   "links": [
-    { "flag": "--about", "url": "https://willmalfeld.com", "text": "willmalfeld.com", "footer": false },
-    { "flag": "--linkedin", "url": "https://www.linkedin.com/in/will-malfeld-683378200/", "text": "linkedin.com/in/will-malfeld-683378200", "footer": false },
     { "flag": "--github", "url": "https://github.com/wcmalfeld", "text": "github.com/wcmalfeld" }
   ],
   "groups": {

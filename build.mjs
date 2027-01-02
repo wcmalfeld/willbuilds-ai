@@ -402,7 +402,7 @@ ${body}
     <h2 class="footer-title">contact</h2>
     <div class="footer-lines">
       <p class="term-line"><span class="term-prompt" aria-hidden="true">$</span> contact --email <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
-${site.links.filter((l) => l.footer !== false).map((l) => `      <p class="term-line"><span class="term-prompt" aria-hidden="true">$</span> contact ${esc(l.flag)} <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)}</a></p>`).join('\n')}
+${site.links.map((l) => `      <p class="term-line"><span class="term-prompt" aria-hidden="true">$</span> contact ${esc(l.flag)} <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)}</a></p>`).join('\n')}
     </div>
     <p class="footer-note"># © ${new Date().getFullYear()} ${esc(site.company)} · willbuilds.ai</p>
   </div>
