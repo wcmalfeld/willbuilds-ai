@@ -526,10 +526,10 @@ function testimonialHtml(t) {
 
 // A business's logo, with its light version (logoDark) for dark mode.
 function logoHtml(b, r) {
-  return `<picture>${b.logoDark ? `<source media="(prefers-color-scheme: dark)" srcset="${r}${esc(b.logoDark)}">` : ''}<img class="biz-logo" src="${r}${esc(b.logo)}"${sizeAttrs(b.logo)} alt="${esc(b.name)}"></picture>`;
+  return `<picture>${b.logoDark ? `<source media="(prefers-color-scheme: dark)" srcset="${r}${esc(b.logoDark)}">` : ''}<img class="biz-logo" src="${r}${esc(b.logo)}"${sizeAttrs(b.logo)} alt="${esc(b.name)}"${b.logoHeight ? ` style="max-height:${Number(b.logoHeight)}px"` : ''}></picture>`;
 }
 
-// The client's business: { name, about, logo, logoDark, website, websiteImage, photo }.
+// The client's business: { name, about, logo, logoDark, logoHeight, website, websiteImage, photo }.
 // websiteImage is a screenshot of their site and photo is their building; each is
 // { src, alt } and takes its place beside the description once it's there. The
 // homepage has the logo above the box already, so it passes the name as the top.

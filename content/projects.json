@@ -10,8 +10,9 @@
     "business": {
       "name": "University Bicycles",
       "about": "University Bicycles has been a Boulder bike shop since 1985. At its store on Pearl Street it sells, rents, fits and repairs everything from kids' bikes to e-bikes, and it displays a museum of more than 50 bikes dating back to 1888.",
-      "logo": "images/businesses/university-bicycles-logo.png",
-      "logoDark": "images/businesses/university-bicycles-logo-dark.png",
+      "logo": "images/businesses/university-bicycles-wide.png",
+      "logoDark": "images/businesses/university-bicycles-wide-dark.png",
+      "logoHeight": 32,
       "website": "https://www.ubikes.com/",
       "websiteImage": { "src": "images/businesses/university-bicycles-website.jpg", "alt": "The University Bicycles website, with the words: Since 1985, we've been supporting Boulder with unrelenting friendliness and expert service" }
     },
