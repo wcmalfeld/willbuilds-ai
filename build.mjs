@@ -68,6 +68,7 @@ function homePage() {
   const picks = (featured.length || flagships.length ? featured : inSection('projects')).slice(0, 9);
   const recent = notes.slice(0, 3);
   const body = `
+  <div class="home-logo" role="img" aria-label="Willbuilds">${inlineSvg('images/willbuilds-logo.svg')}</div>
   <section class="term" aria-labelledby="intro-title">
     <div class="term-bar" aria-hidden="true">
       <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
@@ -352,7 +353,7 @@ function shell({ path, root, title, description, active, image, head = '', body,
 
 <header class="topbar">
   <div class="wrap">
-    <a class="prompt-logo" href="${home}"><span class="user">will</span><span class="at">@</span><span class="host">builds</span><span class="sep">:~$</span><span class="visually-hidden"> — willbuilds.ai home</span></a>
+    <a class="brand" href="${home}">${inlineSvg('images/willbuilds-wordmark.svg')}<span class="visually-hidden">willbuilds.ai home</span></a>
     <nav aria-label="Primary">
       <ul class="topnav">
 ${nav.join('\n')}
@@ -380,6 +381,12 @@ ${site.links.map((l) => `      <p class="term-line"><span class="term-prompt" ar
 </body>
 </html>
 `;
+}
+
+// The logos are written into the page rather than linked, so they take the text
+// color and follow light and dark mode.
+function inlineSvg(file) {
+  return readFileSync(join(ROOT, file), 'utf8').trim().replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 }
 
 function pageHead(r, trail, title, lede) {

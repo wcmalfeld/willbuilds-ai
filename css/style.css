@@ -128,15 +128,9 @@ img { max-width: 100%; }
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-5);
 }
-.prompt-logo {
-  font-weight: 500;
-  white-space: nowrap;
-  color: var(--color-text-primary);
-}
-.prompt-logo:hover { text-decoration: none; }
-.prompt-logo .at,
-.prompt-logo .sep { color: var(--color-text-secondary); }
-.prompt-logo .host { color: var(--color-accent); }
+.brand { display: block; padding: var(--space-2) 0; color: var(--color-text-primary); }
+.brand:hover { color: var(--color-accent); }
+.brand svg { display: block; height: 18px; width: auto; }
 
 .topnav {
   display: flex;
@@ -203,6 +197,10 @@ img { max-width: 100%; }
   color: var(--color-on-accent);
   font-weight: 600;
 }
+
+/* ---------- homepage logo ---------- */
+.home-logo { max-width: 480px; margin: var(--space-7) auto 0; }
+.home-logo svg { display: block; width: 100%; height: auto; }
 
 /* ---------- terminal window (home intro, 404) ---------- */
 .term {
@@ -693,6 +691,9 @@ img { max-width: 100%; }
 /* ---------- small screens ---------- */
 @media (max-width: 640px) {
   :root { --gutter: 16px; --text-2xl: 28px; --text-xl: 22px; }
+  .topbar .wrap { gap: var(--space-2) var(--space-3); }
+  .brand svg { height: 13px; }
+  .home-logo { max-width: 300px; margin-top: var(--space-6); }
   .term { margin: var(--space-6) 0; }
   .term-body { padding: var(--space-4); }
   .page-head { margin: var(--space-6) 0 var(--space-5); }
