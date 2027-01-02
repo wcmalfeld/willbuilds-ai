@@ -75,7 +75,7 @@ function homePage() {
     </div>
     <div class="term-body">
       <p class="term-line"><span class="term-prompt" aria-hidden="true">$</span> whoami</p>
-      <h1 class="term-line term-out term-h1" id="intro-title">${esc(site.name.toLowerCase())}, ${esc(site.role)}</h1>
+      <h1 class="term-line term-out term-h1" id="intro-title">${esc(site.name.toLowerCase())}, founder of ${esc(site.company)}<br>${esc(site.role)}</h1>
       <p class="term-line"><span class="term-prompt" aria-hidden="true">$</span> cat about.txt</p>
 ${site.intro.map((l) => `      <p class="term-line term-out">${esc(l)}</p>`).join('\n')}
       <div class="term-actions">
