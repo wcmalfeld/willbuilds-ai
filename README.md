@@ -70,6 +70,7 @@ Optional fields — any that are missing are simply left off the page:
 | `flagship` | `true` to show it under "Current projects" on the homepage: one large window per project, in file order, in a row that scrolls left and right |
 | `highlights` | Short points in the project's homepage window: `[{ "label": "Learn", "text": "…" }]`. Three works well |
 | `testimonial` | A client's own words, used with their permission: `{ "quote": "…", "name": "…", "role": "Owner, …" }`. For a longer one, make `quote` a list of paragraphs. Shown in the project's homepage window and on the project page. Don't type quotation marks around the quote; the build adds them |
+| `business` | About the client's business, shown in the project's homepage window and on the project page: `{ "name": "…", "about": "…", "logo": "images/businesses/…", "website": "https://…", "websiteImage": { "src": "…", "alt": "…" }, "photo": { "src": "…", "alt": "…" } }`. `photo` is for a picture of their building. Only `name` and `about` are required |
 | `client`, `access` | Who it was built for, and who can use it (for private apps with no public link). Shown under the title |
 | `stats` | Headline numbers under the main screenshot: `[{ "value": "33", "label": "bike models" }]` |
 | `sections` | Case-study sections: `[{ "title": "…", "body": ["Markdown line", …], "images": [{ "src": "images/…", "alt": "…", "caption": "…" }] }]`. Two or more images sit side by side |

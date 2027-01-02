@@ -7,6 +7,13 @@
     "status": "live",
     "flagship": true,
     "client": "University Bicycles, Boulder, Colorado",
+    "business": {
+      "name": "University Bicycles",
+      "about": "University Bicycles has been a Boulder bike shop since 1985. At its store on Pearl Street it sells, rents, fits and repairs everything from kids' bikes to e-bikes, and it displays a museum of more than 50 bikes dating back to 1888.",
+      "logo": "images/businesses/university-bicycles-logo.png",
+      "website": "https://www.ubikes.com/",
+      "websiteImage": { "src": "images/businesses/university-bicycles-website.jpg", "alt": "The University Bicycles website, with the words: Since 1985, we've been supporting Boulder with unrelenting friendliness and expert service" }
+    },
     "highlights": [
       { "label": "Learn", "text": "A six-stage roadmap, from kids' bikes to e-bikes." },
       { "label": "Practice", "text": "Conversations with simulated customers, each scored with feedback." },
@@ -152,6 +159,13 @@
     "status": "live",
     "flagship": true,
     "client": "World Class Academy",
+    "business": {
+      "name": "World Class Academy",
+      "about": "World Class Academy is an accredited, nonprofit high school for student athletes. Students travel the world with their teachers and coaches, keeping up their classes while they train in mountain biking, climbing, kayaking, kiteboarding, surfing or snow sports.",
+      "logo": "images/businesses/world-class-academy-logo.svg",
+      "website": "https://worldclassacademy.com/",
+      "websiteImage": { "src": "images/businesses/world-class-academy-website.jpg", "alt": "The World Class Academy website, with the school's name over a mountain at dusk" }
+    },
     "highlights": [
       { "label": "Students", "text": "Courses and interactive labs built around mountain biking." },
       { "label": "Teachers", "text": "Ready-to-teach lesson plans, classes and assignments." },
@@ -217,6 +231,90 @@
     "thumbnailAlt": "The Geometry course on Mathlete MTB: 9 units and 43 topics, starting with Foundations of Geometry, where students draft a trail bike",
     "thumbnailCaption": "The Geometry course, taught through bike frames, wheels, berms and jumps.",
     "liveUrl": "https://www.mathletemtb.com/"
+  },
+  {
+    "slug": "energy-innovations",
+    "title": "Energy Innovations Workspace",
+    "category": "projects",
+    "group": "business",
+    "status": "live",
+    "flagship": true,
+    "client": "Energy Innovations, Boulder, Colorado",
+    "business": {
+      "name": "Energy Innovations",
+      "about": "Energy Innovations is a home energy company in Boulder. It designs heating and cooling systems, rates how efficiently homes use energy (HERS ratings), and inspects and tests houses to see how they really perform.",
+      "logo": "images/businesses/energy-innovations-logo.jpg"
+    },
+    "highlights": [
+      { "label": "Plan", "text": "Draw rooms over the architect's plans, and their sizes go into the building record." },
+      { "label": "Design", "text": "Heating and cooling loads, equipment and ducts, all working from that one record." },
+      { "label": "Deliver", "text": "Field tests, reviews and finished packages, sent through a client portal." }
+    ],
+    "access": "private, by invitation only",
+    "summary": "One workspace for home energy and HVAC design projects, from the first plans to the client's finished package.",
+    "description": "A custom workspace for Energy Innovations in Boulder. It follows each house from the architect's plans, through design and testing, to the client's finished package.",
+    "overview": [
+      "I built Energy Innovations one private workspace for its projects, from the first plans to the last test. A project starts with the architect's plans. The team draws the rooms over them, builds up a record of the house, and uses that record for load calculations, equipment, ducts, energy studies and site visits. At the end, the client gets a finished package through their own portal.",
+      "The workspace is live at ei.willbuilds.ai, by invitation."
+    ],
+    "problem": "One house produces a lot of paper: plan sets that keep changing, window schedules, load reports, equipment data, duct drawings, site photos and test results. When those live in separate programs, folders and email threads, the same measurements get typed in again and again, and it's hard to tell which work is out of date after the architect sends new plans.",
+    "stats": [
+      { "value": "19", "label": "sections in every project, from plans to packages" },
+      { "value": "6", "label": "roles, from owner to outside client" },
+      { "value": "3\"", "label": "grid for drawing rooms to scale" },
+      { "value": "1,300+", "label": "automated tests" }
+    ],
+    "sections": [
+      {
+        "title": "from plans to rooms",
+        "body": [
+          "The plans already hold most of what a load calculation needs. The workspace makes it quick to get it out.",
+          "",
+          "- **Draw over the real plans:** set the scale from one written dimension, then outline each room on a grid that snaps to 3 inches.",
+          "- **Walls, ceilings and floors:** mark what faces outdoors, a garage or the ground. Lengths and areas come from the outlines.",
+          "- **Windows and overhangs:** import them from a spreadsheet, place them on the plan, and send them to the right room.",
+          "- **A head start in other software:** download a floor as a true-scale drawing to trace in the company's load calculation program."
+        ]
+      },
+      {
+        "title": "design the system",
+        "body": [
+          "- **Load calculations:** the app lists what's missing, prepares an entry sheet in the order the calculation program asks for it, and keeps the results.",
+          "- **Equipment:** compare candidates side by side against the home's loads, using the manufacturer's published data.",
+          "- **Ducts:** draw them over the plans and see what each room needs beside what its outlets deliver.",
+          "- **Energy studies:** compare the house as it is with options such as better windows."
+        ]
+      },
+      {
+        "title": "work in the field",
+        "body": [
+          "Technicians fill in surveys, inspections and tests on a phone or tablet, with photos, even without a connection. Everything is sent when they're back online, and a reviewer decides what goes into the building record."
+        ]
+      },
+      {
+        "title": "review and deliver",
+        "body": [
+          "- **Checks before approval:** the app looks for missing, conflicting and outdated information across the whole project.",
+          "- **Packages that stay put:** each finished package is a numbered revision that can't change afterwards.",
+          "- **A client portal:** clients, architects and builders open what they've been given, answer questions and send files. They see nothing else."
+        ]
+      },
+      {
+        "title": "built on trust",
+        "body": [
+          "- **No guesses.** A value nobody knows stays \"Not known\", and is never counted as zero.",
+          "- **Every number has a source.** The app keeps where a value came from and who verified it.",
+          "- **New plans raise a flag.** When plans or values change, the work that depends on them is marked for another look.",
+          "- **People decide.** The app doesn't size ducts, choose equipment or declare that something meets code. The engineering stays with the team and the programs they trust."
+        ]
+      }
+    ],
+    "tags": ["hvac", "home-energy", "field-work", "client-portal", "small-business"],
+    "technologies": ["React", "TypeScript", "Python", "FastAPI", "Supabase (Postgres)"],
+    "thumbnail": "images/energy-innovations.png",
+    "thumbnailAlt": "The Floor Plans tab of the Energy Innovations workspace: a bedroom outlined in orange over an architect's floor plan, with tools for drawing rooms and marking outside walls",
+    "thumbnailCaption": "Drawing rooms over the architect's plans. The project's address and file name are hidden.",
+    "liveUrl": "https://ei.willbuilds.ai"
   },
   {
     "slug": "hvac-studio",

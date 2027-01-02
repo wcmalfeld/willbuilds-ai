@@ -221,7 +221,7 @@ ${meta.map(([k, v]) => `      <div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n')
     <div class="btn-row">${links.join('\n      ')}</div>` : ''}${p.thumbnail ? `
     ${figure({ src: p.thumbnail, alt: p.thumbnailAlt || `${p.title} screenshot`, caption: p.thumbnailCaption }, r)}` : ''}${statsHtml(p.stats)}
 ${p.testimonial ? `    ${testimonialHtml(p.testimonial)}` : ''}
-${readmeSection('overview', p.overview?.map((t) => `<p>${esc(t)}</p>`).join('\n'))}
+${p.business ? readmeSection(`about ${esc(p.business.name)}`, businessHtml(p.business, r)) + '\n' : ''}${readmeSection('overview', p.overview?.map((t) => `<p>${esc(t)}</p>`).join('\n'))}
 ${readmeSection('problem', p.problem && `<p>${esc(p.problem)}</p>`)}
 ${readmeSection('solution', p.solution && `<p>${esc(p.solution)}</p>`)}
 ${readmeSection('how to use it', howToHtml(p.howTo))}
@@ -486,7 +486,10 @@ ${p.highlights.map((h) => `              <div><dt>${esc(h.label)}</dt><dd>${esc(
             </dl>` : ''}
           </div>${p.thumbnail ? `
           <a class="slide-shot" href="${href}" tabindex="-1" aria-hidden="true"><img src="${r}${esc(thumb(p.thumbnail))}"${sizeAttrs(thumb(p.thumbnail))} alt=""></a>` : ''}${statsHtml(p.stats)}
-        </div>${testimonialHtml(p.testimonial)}
+        </div>${p.business ? `
+        <section class="biz-panel" aria-label="About ${esc(p.business.name)}">
+          <h4 class="biz-head">about the business</h4>${businessHtml(p.business, r)}
+        </section>` : ''}${testimonialHtml(p.testimonial)}
         <div class="slide-foot">
           ${statusBadge(p.status)}
           <a class="btn btn--primary" href="${href}">read the case study →</a>
@@ -513,6 +516,23 @@ function testimonialHtml(t) {
           <blockquote>${paras.map((q, i) => `<p>“${esc(q)}${i === last ? '”' : ''}</p>`).join('')}</blockquote>
           <figcaption>${esc(t.name)}${t.role ? `, ${esc(t.role)}` : ''}</figcaption>
         </figure>`;
+}
+
+// The client's business: { name, about, logo, website, websiteImage, photo }.
+// websiteImage is a screenshot of their site and photo is their building; each is
+// { src, alt } and takes its place beside the description once it's there.
+function businessHtml(b, r) {
+  const shots = [b.photo, b.websiteImage].filter(Boolean);
+  const site = b.website && b.website.replace(/^https?:\/\/(www\.)?|\/$/g, '');
+  return `
+          <div class="biz biz--${shots.length}">
+            <div class="biz-text">${b.logo ? `
+              <span class="biz-logo"><img src="${r}${esc(b.logo)}"${sizeAttrs(b.logo)} alt="${esc(b.name)} logo"></span>` : ''}
+              <p>${esc(b.about)}</p>${site ? `
+              <p class="biz-link"><a href="${esc(b.website)}" target="_blank" rel="noopener">visit ${esc(site)} →</a></p>` : ''}
+            </div>${shots.map((s) => `
+            <img class="biz-shot" src="${r}${esc(thumb(s.src))}"${sizeAttrs(thumb(s.src))} alt="${esc(s.alt)}" loading="lazy">`).join('')}
+          </div>`;
 }
 
 // One case-study section: { title, body: [Markdown lines], images: [{ src, alt, caption }] }.
@@ -615,6 +635,16 @@ function validate() {
     if (p.thumbnail && !existsSync(join(ROOT, p.thumbnail))) fail(`${where}: thumbnail ${p.thumbnail} not found`);
     if (p.highlights?.some((h) => !h.label || !h.text)) fail(`${where}: every highlight needs a "label" and a "text"`);
     if (p.testimonial && !(p.testimonial.quote && p.testimonial.name)) fail(`${where}: a testimonial needs a "quote" and a "name"`);
+    if (p.business) {
+      const b = p.business;
+      if (!b.name || !b.about) fail(`${where}: "business" needs a "name" and an "about"`);
+      if (b.logo && !existsSync(join(ROOT, b.logo))) fail(`${where}: business logo ${b.logo} not found`);
+      for (const k of ['photo', 'websiteImage']) {
+        if (!b[k]) continue;
+        if (!b[k].src || !existsSync(join(ROOT, b[k].src))) fail(`${where}: business ${k} ${b[k].src} not found`);
+        if (!b[k].alt) fail(`${where}: business ${k} needs "alt" text`);
+      }
+    }
     for (const s of p.sections || []) {
       if (!s.title || !Array.isArray(s.body)) fail(`${where}: every section needs a "title" and a "body" list`);
       for (const i of s.images || []) {
