@@ -16,6 +16,9 @@ document.querySelectorAll('[data-listing]').forEach((listing) => {
   const groups = [...listing.querySelectorAll('[data-group]')];
   const links = [...listing.querySelectorAll('[data-show]')];
   const { noun, nouns } = listing.dataset;
+  const homes = new Map(rows.map((row) => [row, { list: row.parentElement, group: row.closest('[data-group]')?.dataset.group }]));
+  const frontList = listing.querySelector('[data-front-list]');
+  const frontRows = rows.filter((row) => row.dataset.front).sort((a, b) => a.dataset.front - b.dataset.front);
   let activeTag = '';
 
   // Which group the tree has open: '' means all of them, in one grid.
@@ -35,7 +38,7 @@ document.querySelectorAll('[data-listing]').forEach((listing) => {
     let shown = 0;
     let inView = 0;
     rows.forEach((row) => {
-      const group = row.closest('[data-group]')?.dataset.group;
+      const { group } = homes.get(row);
       const visibleGroup = searching || !current || group === current;
       const match =
         visibleGroup &&
@@ -45,8 +48,15 @@ document.querySelectorAll('[data-listing]').forEach((listing) => {
       if (visibleGroup) inView++;
       if (match) shown++;
     });
-    // One continuous grid, unless a single group is open (see css/style.css).
-    listing.classList.toggle('listing--flat', searching || !current);
+    // One continuous grid, client projects first, unless a single group is open
+    // (see css/style.css). Then every card goes back to its place in its group.
+    const flat = searching || !current;
+    listing.classList.toggle('listing--flat', flat);
+    if (frontList && flat === frontList.hidden) {
+      frontList.hidden = !flat;
+      if (flat) frontList.append(...frontRows);
+      else rows.forEach((row) => homes.get(row).list.append(row));
+    }
     groups.forEach((g) => {
       g.hidden = !g.querySelector('[data-search]:not([hidden])');
     });

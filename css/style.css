@@ -585,7 +585,7 @@ html:not(.js) .slider-nav { display: none; }
   margin-bottom: var(--space-7);
 }
 .listing--flat .list-count, .listing--flat .empty { grid-column: 1 / -1; margin: 0; }
-.listing--flat .proj-group, .listing--flat .proj-group .card-grid { display: contents; }
+.listing--flat .proj-group, .listing--flat .explorer-main .card-grid { display: contents; }
 .listing--flat .group-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .group-head { margin: 0 0 var(--space-4); }
 .group-title {

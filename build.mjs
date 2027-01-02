@@ -164,6 +164,7 @@ ${usedGroups.map((g) => `          <li><a href="#${g.key}" data-show="${g.key}">
       </nav>
       <div class="explorer-main">
         <p class="list-count" data-count aria-live="polite">${plural(items.length, noun)}</p>
+        <ul class="card-grid" data-front-list aria-label="Current clients" hidden></ul>
 ${sections.join('\n')}
         <div class="empty" data-empty hidden>
           <p>No ${noun[1]} match that search.</p>
@@ -444,7 +445,9 @@ function searchText(p) {
 // A project without a screenshot gets its folder path in the picture's place.
 function projectCard(p, r, { h = 'h3', search = false } = {}) {
   const folder = p.group || p.category;
-  const data = search ? ` data-search="${esc(searchText(p))}" data-tags="${esc(p.tags.join(' '))}"` : '';
+  // Client projects lead the full list, in the homepage's order (js/main.js moves them).
+  const front = p.flagship ? ` data-front="${projects.filter((q) => q.flagship).indexOf(p)}"` : '';
+  const data = search ? ` data-search="${esc(searchText(p))}" data-tags="${esc(p.tags.join(' '))}"${front}` : '';
   return `      <li class="card"${data}>${p.thumbnail ? `
         <div class="card-shot"><img class="card-thumb" src="${r}${esc(thumb(p.thumbnail))}"${sizeAttrs(thumb(p.thumbnail))} alt="" loading="lazy"></div>` : `
         <div class="card-shot" aria-hidden="true"><div class="card-thumb card-thumb--none"><span class="term-prompt">$</span> cd ${esc(p.slug)}</div></div>`}
