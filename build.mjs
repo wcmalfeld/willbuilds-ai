@@ -88,7 +88,7 @@ ${site.cta ? `        <a class="btn btn--primary" href="mailto:${esc(site.email)
       <p class="term-line"><span class="term-prompt" aria-hidden="true">$</span> <span class="cursor" aria-hidden="true"></span></p>
     </div>
   </section>
-${flagships.length ? flagshipSection(flagships, r) : ''}
+${flagships.length ? currentProjects(flagships, r) : ''}
 ${picks.length ? `
   <section class="sect" aria-labelledby="featured-title">
     ${sectHead('featured-title', '$ ls ./projects --featured', 'Featured projects')}
@@ -219,10 +219,7 @@ function projectPage(p) {
 ${meta.map(([k, v]) => `      <div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n')}
     </dl>${links.length ? `
     <div class="btn-row">${links.join('\n      ')}</div>` : ''}${p.thumbnail ? `
-    ${figure({ src: p.thumbnail, alt: p.thumbnailAlt || `${p.title} screenshot`, caption: p.thumbnailCaption }, r)}` : ''}${p.stats?.length ? `
-    <dl class="stats">
-${p.stats.map((s) => `      <div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('\n')}
-    </dl>` : ''}
+    ${figure({ src: p.thumbnail, alt: p.thumbnailAlt || `${p.title} screenshot`, caption: p.thumbnailCaption }, r)}` : ''}${statsHtml(p.stats)}
 ${p.testimonial ? `    ${testimonialHtml(p.testimonial)}` : ''}
 ${readmeSection('overview', p.overview?.map((t) => `<p>${esc(t)}</p>`).join('\n'))}
 ${readmeSection('problem', p.problem && `<p>${esc(p.problem)}</p>`)}
@@ -448,36 +445,72 @@ function projectCard(p, r) {
       </li>`;
 }
 
-// Projects marked "flagship" (up to three) get larger cards above the featured
-// grid. They share the row evenly, so one, two or three all fill it.
-function flagshipSection(items, r) {
+// Projects marked "flagship" are the homepage's "Current projects": one large
+// window each, in a row that scrolls left and right. js/main.js runs the name
+// tabs and arrows; without JavaScript the row still scrolls and swipes.
+function currentProjects(items, r) {
+  const many = items.length > 1;
+  const name = (p) => (p.client || p.title).split(',')[0];
   return `
-  <section class="sect" aria-labelledby="flagship-title">
-    ${sectHead('flagship-title', '$ ls ./projects --flagship', items.length > 1 ? 'Flagship projects' : 'Flagship project')}
-    <ul class="flagship-grid">
-${items.map((p) => flagshipCard(p, r)).join('\n')}
+  <section class="sect" aria-labelledby="current-title"${many ? ' data-slider' : ''}>
+    ${sectHead('current-title', '$ ls ./projects --current', 'Current projects')}${many ? `
+    <div class="slider-nav">
+      <div class="slider-tabs" role="group" aria-label="Choose a project">
+${items.map((p, i) => `        <button class="chip" type="button" data-slide-to="${i}" aria-pressed="${i === 0}">${esc(name(p))}</button>`).join('\n')}
+      </div>
+      <div class="slider-arrows">
+        <button class="btn" type="button" data-step="-1" aria-label="Previous project">←</button>
+        <button class="btn" type="button" data-step="1" aria-label="Next project">→</button>
+      </div>
+    </div>` : ''}
+    <ul class="slides${many ? ' slides--many' : ''}"${many ? ' tabindex="0" role="group" aria-label="Current projects, scrolls left and right" data-track' : ''}>
+${items.map((p) => projectWindow(p, r)).join('\n')}
     </ul>
   </section>`;
 }
 
-function flagshipCard(p, r) {
-  return `      <li class="card flagship">${p.thumbnail ? `
-      <img class="card-thumb" src="${r}${esc(thumb(p.thumbnail))}"${sizeAttrs(thumb(p.thumbnail))} alt="">` : ''}
-      <div class="card-body">${p.client ? `
-        <p class="card-path">built for ${esc(p.client)}</p>` : ''}
-        <h3 class="card-title"><a class="proj-title" href="${r}${p.category}/${p.slug}/">${esc(p.title)}</a></h3>
-        <p class="card-desc">${esc(p.description)}</p>${testimonialHtml(p.testimonial)}
-        <div class="card-meta">${statusBadge(p.status)}<span class="flagship-more" aria-hidden="true">read the case study →</span></div>
-      </div>
+function projectWindow(p, r) {
+  const href = `${r}${p.category}/${p.slug}/`;
+  return `      <li class="slide">
+        <div class="term-bar" aria-hidden="true">
+          <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+          <span class="term-title">~/projects/${esc(p.slug)}</span>
+        </div>
+        <div class="slide-main">
+          <div class="slide-text">${p.client ? `
+            <p class="card-path">built for ${esc(p.client)}</p>` : ''}
+            <h3 class="slide-title"><a href="${href}">${esc(p.title)}</a></h3>
+            <p class="slide-desc">${esc(p.description)}</p>${p.highlights?.length ? `
+            <dl class="slide-points">
+${p.highlights.map((h) => `              <div><dt>${esc(h.label)}</dt><dd>${esc(h.text)}</dd></div>`).join('\n')}
+            </dl>` : ''}
+          </div>${p.thumbnail ? `
+          <a class="slide-shot" href="${href}" tabindex="-1" aria-hidden="true"><img src="${r}${esc(thumb(p.thumbnail))}"${sizeAttrs(thumb(p.thumbnail))} alt=""></a>` : ''}${statsHtml(p.stats)}
+        </div>${testimonialHtml(p.testimonial)}
+        <div class="slide-foot">
+          ${statusBadge(p.status)}
+          <a class="btn btn--primary" href="${href}">read the case study →</a>
+        </div>
       </li>`;
 }
 
-// A client's own words: { quote, name, role }. Shown on the homepage card and the project page.
+function statsHtml(stats) {
+  if (!stats?.length) return '';
+  return `
+    <dl class="stats">
+${stats.map((s) => `      <div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('\n')}
+    </dl>`;
+}
+
+// A client's own words: { quote, name, role }. quote is a string, or a list of
+// paragraphs for a longer one. Shown in the homepage window and on the project page.
 function testimonialHtml(t) {
   if (!t) return '';
+  const paras = [].concat(t.quote);
+  const last = paras.length - 1;
   return `
         <figure class="testimonial">
-          <blockquote>“${esc(t.quote)}”</blockquote>
+          <blockquote>${paras.map((q, i) => `<p>“${esc(q)}${i === last ? '”' : ''}</p>`).join('')}</blockquote>
           <figcaption>${esc(t.name)}${t.role ? `, ${esc(t.role)}` : ''}</figcaption>
         </figure>`;
 }
@@ -580,6 +613,7 @@ function validate() {
       fail(`${where}: "group" must be one of ${groups.map((g) => g.key).join(', ')} (set in content/site.json)`);
     }
     if (p.thumbnail && !existsSync(join(ROOT, p.thumbnail))) fail(`${where}: thumbnail ${p.thumbnail} not found`);
+    if (p.highlights?.some((h) => !h.label || !h.text)) fail(`${where}: every highlight needs a "label" and a "text"`);
     if (p.testimonial && !(p.testimonial.quote && p.testimonial.name)) fail(`${where}: a testimonial needs a "quote" and a "name"`);
     for (const s of p.sections || []) {
       if (!s.title || !Array.isArray(s.body)) fail(`${where}: every section needs a "title" and a "body" list`);
@@ -590,7 +624,6 @@ function validate() {
     }
     p.tags ||= [];
   });
-  if (projects.filter((p) => p.flagship).length > 3) fail('content/projects.json: at most three projects can be flagships');
 }
 
 /* ---------- helpers ---------- */

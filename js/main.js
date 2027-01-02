@@ -1,3 +1,5 @@
+// Two parts: the Projects and Lab listings, then the homepage project windows.
+
 // Section tree, search and tag filters for the Projects and Lab listings.
 // build.mjs renders every entry as plain HTML; this script only hides and
 // shows rows, so without JavaScript the full list still appears (unfiltered).
@@ -86,4 +88,40 @@ document.querySelectorAll('[data-listing]').forEach((listing) => {
   });
 
   apply();
+});
+
+// Homepage "Current projects": name tabs and arrows for a row that already
+// scrolls by touch, trackpad and keyboard. The tabs follow the scroll position.
+document.querySelectorAll('[data-slider]').forEach((slider) => {
+  const track = slider.querySelector('[data-track]');
+  const slides = [...track.children];
+  const tabs = [...slider.querySelectorAll('[data-slide-to]')];
+  const arrows = [...slider.querySelectorAll('[data-step]')];
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+
+  function mark(index) {
+    current = index;
+    tabs.forEach((t, i) => t.setAttribute('aria-pressed', String(i === index)));
+    arrows.forEach((a) => a.setAttribute('aria-disabled', String(!slides[index + Number(a.dataset.step)])));
+  }
+
+  function go(index) {
+    if (!slides[index]) return;
+    track.scrollTo({ left: slides[index].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
+  }
+
+  function follow() {
+    // The last window can't reach the left edge, so the end of the row counts as it.
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    const gaps = slides.map((s) => Math.abs(s.offsetLeft - track.scrollLeft));
+    const index = atEnd ? slides.length - 1 : gaps.indexOf(Math.min(...gaps));
+    if (index !== current) mark(index);
+  }
+
+  tabs.forEach((t) => t.addEventListener('click', () => go(Number(t.dataset.slideTo))));
+  arrows.forEach((a) => a.addEventListener('click', () => go(current + Number(a.dataset.step))));
+  track.addEventListener('scroll', follow, { passive: true });
+  mark(0);
+  follow();
 });

@@ -24,7 +24,7 @@ content/
   notes/           Notes as Markdown; files starting with _ are ignored
 build.mjs          Turns content/ into HTML pages
 css/style.css      All styling: design tokens, light + dark theme
-js/main.js         Search + tag filters on the Projects and Lab pages
+js/main.js         Search + tag filters on the Projects and Lab pages; homepage project windows
 images/            Screenshots, favicon.svg and the two logos: willbuilds-wordmark.svg (top bar)
                    and willbuilds-logo.svg (homepage). Both take the text color, so one file
                    works in light and dark mode
@@ -66,9 +66,10 @@ Optional fields — any that are missing are simply left off the page:
 
 | Field | Notes |
 |---|---|
-| `featured` | `true` to show it as a card on the homepage below the flagships (up to 9; any beyond that are left off, in file order). None are featured now, so the homepage shows only flagships |
-| `flagship` | `true` on up to three projects: they get larger cards above the homepage's featured grid, in file order |
-| `testimonial` | A client's own words, used with their permission: `{ "quote": "…", "name": "…", "role": "Owner, …" }`. Shown on the flagship card and the project page. Don't type quotation marks around the quote; the build adds them |
+| `featured` | `true` to show it as a card on the homepage below the current projects (up to 9; any beyond that are left off, in file order). None are featured now |
+| `flagship` | `true` to show it under "Current projects" on the homepage: one large window per project, in file order, in a row that scrolls left and right |
+| `highlights` | Short points in the project's homepage window: `[{ "label": "Learn", "text": "…" }]`. Three works well |
+| `testimonial` | A client's own words, used with their permission: `{ "quote": "…", "name": "…", "role": "Owner, …" }`. For a longer one, make `quote` a list of paragraphs. Shown in the project's homepage window and on the project page. Don't type quotation marks around the quote; the build adds them |
 | `client`, `access` | Who it was built for, and who can use it (for private apps with no public link). Shown under the title |
 | `stats` | Headline numbers under the main screenshot: `[{ "value": "33", "label": "bike models" }]` |
 | `sections` | Case-study sections: `[{ "title": "…", "body": ["Markdown line", …], "images": [{ "src": "images/…", "alt": "…", "caption": "…" }] }]`. Two or more images sit side by side |
@@ -86,7 +87,7 @@ The build stops with a clear message if a required field is missing, a slug is d
 
 ## Search engine description
 
-The homepage's description (the text Google usually shows under the link) is `description` in `content/site.json`. Keep it within about 160 characters, and update it when the flagship clients change.
+The homepage's description (the text Google usually shows under the link) is `description` in `content/site.json`. Keep it within about 160 characters, and update it when the client projects change.
 
 ## Add a note
 

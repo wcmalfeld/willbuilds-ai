@@ -60,29 +60,79 @@
     </div>
   </section>
 
-  <section class="sect" aria-labelledby="flagship-title">
+  <section class="sect" aria-labelledby="current-title" data-slider>
     <div class="sect-head">
-      <p class="sect-cmd" aria-hidden="true">$ ls ./projects --flagship</p>
-      <h2 class="sect-title" id="flagship-title">Flagship projects</h2>
+      <p class="sect-cmd" aria-hidden="true">$ ls ./projects --current</p>
+      <h2 class="sect-title" id="current-title">Current projects</h2>
     </div>
-    <ul class="flagship-grid">
-      <li class="card flagship">
-      <img class="card-thumb" src="images/thumbs/ubikes-training.jpg" width="800" height="610" alt="">
-      <div class="card-body">
-        <p class="card-path">built for University Bicycles, Boulder, Colorado</p>
-        <h3 class="card-title"><a class="proj-title" href="projects/ubikes-training/">University Bicycles Training Platform</a></h3>
-        <p class="card-desc">A custom training app for University Bicycles in Boulder, where staff learn the bikes and practice with simulated customers before they meet real ones.</p>
-        <div class="card-meta"><span class="status status--live"><span class="status-mark" aria-hidden="true"></span>status: live</span><span class="flagship-more" aria-hidden="true">read the case study →</span></div>
+    <div class="slider-nav">
+      <div class="slider-tabs" role="group" aria-label="Choose a project">
+        <button class="chip" type="button" data-slide-to="0" aria-pressed="true">University Bicycles</button>
+        <button class="chip" type="button" data-slide-to="1" aria-pressed="false">World Class Academy</button>
       </div>
+      <div class="slider-arrows">
+        <button class="btn" type="button" data-step="-1" aria-label="Previous project">←</button>
+        <button class="btn" type="button" data-step="1" aria-label="Next project">→</button>
+      </div>
+    </div>
+    <ul class="slides slides--many" tabindex="0" role="group" aria-label="Current projects, scrolls left and right" data-track>
+      <li class="slide">
+        <div class="term-bar" aria-hidden="true">
+          <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+          <span class="term-title">~/projects/ubikes-training</span>
+        </div>
+        <div class="slide-main">
+          <div class="slide-text">
+            <p class="card-path">built for University Bicycles, Boulder, Colorado</p>
+            <h3 class="slide-title"><a href="projects/ubikes-training/">University Bicycles Training Platform</a></h3>
+            <p class="slide-desc">A custom training app for University Bicycles in Boulder, where staff learn the bikes and practice with simulated customers before they meet real ones.</p>
+            <dl class="slide-points">
+              <div><dt>Learn</dt><dd>A six-stage roadmap, from kids' bikes to e-bikes.</dd></div>
+              <div><dt>Practice</dt><dd>Conversations with simulated customers, each scored with feedback.</dd></div>
+              <div><dt>Coach</dt><dd>Managers see who's ready for the sales floor and what to work on next.</dd></div>
+            </dl>
+          </div>
+          <a class="slide-shot" href="projects/ubikes-training/" tabindex="-1" aria-hidden="true"><img src="images/thumbs/ubikes-training.jpg" width="800" height="610" alt=""></a>
+    <dl class="stats">
+      <div><dt>bike models, in 69 builds</dt><dd>33</dd></div>
+      <div><dt>knowledge questions</dt><dd>168</dd></div>
+      <div><dt>lessons</dt><dd>19</dd></div>
+      <div><dt>practice customers</dt><dd>8</dd></div>
+    </dl>
+        </div>
+        <div class="slide-foot">
+          <span class="status status--live"><span class="status-mark" aria-hidden="true"></span>status: live</span>
+          <a class="btn btn--primary" href="projects/ubikes-training/">read the case study →</a>
+        </div>
       </li>
-      <li class="card flagship">
-      <img class="card-thumb" src="images/thumbs/mathlete-platform.jpg" width="800" height="555" alt="">
-      <div class="card-body">
-        <p class="card-path">built for World Class Academy</p>
-        <h3 class="card-title"><a class="proj-title" href="projects/mathlete-mtb/">Mathlete MTB</a></h3>
-        <p class="card-desc">A learning platform built for World Class Academy, where student athletes learn math and physics through the sport they already love.</p>
-        <div class="card-meta"><span class="status status--live"><span class="status-mark" aria-hidden="true"></span>status: live</span><span class="flagship-more" aria-hidden="true">read the case study →</span></div>
-      </div>
+      <li class="slide">
+        <div class="term-bar" aria-hidden="true">
+          <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+          <span class="term-title">~/projects/mathlete-mtb</span>
+        </div>
+        <div class="slide-main">
+          <div class="slide-text">
+            <p class="card-path">built for World Class Academy</p>
+            <h3 class="slide-title"><a href="projects/mathlete-mtb/">Mathlete MTB</a></h3>
+            <p class="slide-desc">A learning platform built for World Class Academy, where student athletes learn math and physics through the sport they already love.</p>
+            <dl class="slide-points">
+              <div><dt>Students</dt><dd>Courses and interactive labs built around mountain biking.</dd></div>
+              <div><dt>Teachers</dt><dd>Ready-to-teach lesson plans, classes and assignments.</dd></div>
+              <div><dt>Schools</dt><dd>A private workspace with their own members, classes and records.</dd></div>
+            </dl>
+          </div>
+          <a class="slide-shot" href="projects/mathlete-mtb/" tabindex="-1" aria-hidden="true"><img src="images/thumbs/mathlete-platform.jpg" width="800" height="555" alt=""></a>
+    <dl class="stats">
+      <div><dt>courses, from Algebra 1 to Physics</dt><dd>6</dd></div>
+      <div><dt>units</dt><dd>59</dd></div>
+      <div><dt>topics</dt><dd>277</dd></div>
+      <div><dt>50-minute lesson plans</dt><dd>154</dd></div>
+    </dl>
+        </div>
+        <div class="slide-foot">
+          <span class="status status--live"><span class="status-mark" aria-hidden="true"></span>status: live</span>
+          <a class="btn btn--primary" href="projects/mathlete-mtb/">read the case study →</a>
+        </div>
       </li>
     </ul>
   </section>

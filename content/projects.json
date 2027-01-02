@@ -7,6 +7,11 @@
     "status": "live",
     "flagship": true,
     "client": "University Bicycles, Boulder, Colorado",
+    "highlights": [
+      { "label": "Learn", "text": "A six-stage roadmap, from kids' bikes to e-bikes." },
+      { "label": "Practice", "text": "Conversations with simulated customers, each scored with feedback." },
+      { "label": "Coach", "text": "Managers see who's ready for the sales floor and what to work on next." }
+    ],
     "access": "private, by invitation only",
     "summary": "Bike shop staff learn the bikes, then practice on simulated customers.",
     "description": "A custom training app for University Bicycles in Boulder, where staff learn the bikes and practice with simulated customers before they meet real ones.",
@@ -147,6 +152,11 @@
     "status": "live",
     "flagship": true,
     "client": "World Class Academy",
+    "highlights": [
+      { "label": "Students", "text": "Courses and interactive labs built around mountain biking." },
+      { "label": "Teachers", "text": "Ready-to-teach lesson plans, classes and assignments." },
+      { "label": "Schools", "text": "A private workspace with their own members, classes and records." }
+    ],
     "access": "public course pages; labs and lesson plans need an access code or account",
     "summary": "Math and physics courses taught through mountain biking, in use at World Class Academy.",
     "description": "A learning platform built for World Class Academy, where student athletes learn math and physics through the sport they already love.",
