@@ -117,11 +117,13 @@ ${recent.map((n) => noteRow(n, r, 'h3')).join('\n')}
     path: '',
     title: site.title,
     description: site.description,
-    // The picture shown when the homepage link is shared. It's square, so ask for
-    // the small card rather than a wide one that would crop it.
-    image: site.photo,
-    head: `${site.photo ? `<meta property="og:image:alt" content="${esc(site.name)}">
-<meta name="twitter:card" content="summary">
+    // The picture shown when the homepage link is shared: 1200 by 630, with the
+    // subject in the middle, so wide and square crops both keep it.
+    image: site.sharePhoto,
+    head: `${site.sharePhoto ? `<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(site.name)}">
+<meta name="twitter:card" content="summary_large_image">
 ` : ''}<script>
   /* The site used to be one page; send old #projects / #about links to the new pages. */
   (function () { var to = { '#projects': 'projects/', '#about': 'about/' }[location.hash]; if (to) location.replace(to); })();
