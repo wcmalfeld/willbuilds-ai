@@ -24,6 +24,10 @@ const STATUS = {
   archived: 'archived',
 };
 
+// The arrow at the end of a link or button; it slides a little on hover.
+const ARROW = '<span class="arrow" aria-hidden="true">→</span>';
+const ARROW_BACK = '<span class="arrow arrow--back" aria-hidden="true">←</span>';
+
 const site = readJSON('content/site.json');
 const projects = readJSON('content/projects.json');
 const notes = readNotes();
@@ -79,10 +83,10 @@ function homePage() {
       <p class="term-line"><span class="term-prompt" aria-hidden="true">$</span> cat about.txt</p>
 ${site.intro.map((l) => `      <p class="term-line term-out">${esc(l)}</p>`).join('\n')}
       <div class="term-actions">
-${site.cta ? `        <a class="btn btn--primary" href="mailto:${esc(site.email)}">${esc(site.cta)} →</a>
-` : ''}        <a class="btn${site.cta ? '' : ' btn--primary'}" href="projects/">explore projects →</a>${shown('lab') ? `
-        <a class="btn" href="lab/">visit the lab →</a>` : ''}${notes.length ? `
-        <a class="btn" href="notes/">read notes →</a>` : ''}
+${site.cta ? `        <a class="btn btn--primary" href="mailto:${esc(site.email)}">${esc(site.cta)} ${ARROW}</a>
+` : ''}        <a class="btn${site.cta ? '' : ' btn--primary'}" href="projects/">explore projects ${ARROW}</a>${shown('lab') ? `
+        <a class="btn" href="lab/">visit the lab ${ARROW}</a>` : ''}${notes.length ? `
+        <a class="btn" href="notes/">read notes ${ARROW}</a>` : ''}
       </div>
       <p class="term-line"><span class="term-prompt" aria-hidden="true">$</span> <span class="cursor" aria-hidden="true"></span></p>
     </div>
@@ -97,8 +101,8 @@ ${picks.map((p) => projectCard(p, r)).join('\n')}
     </ul>
   </section>` : ''}
   <p class="sect-more home-more">
-    <a href="projects/">all projects (${inSection('projects').length}) →</a>${shown('lab') ? `
-    <a href="lab/">lab experiments (${inSection('lab').length}) →</a>` : ''}
+    <a href="projects/">all projects (${inSection('projects').length}) ${ARROW}</a>${shown('lab') ? `
+    <a href="lab/">lab experiments (${inSection('lab').length}) ${ARROW}</a>` : ''}
   </p>
 ${recent.length ? `
   <section class="sect" aria-labelledby="notes-title">
@@ -106,7 +110,7 @@ ${recent.length ? `
     <ul class="proj-list">
 ${recent.map((n) => noteRow(n, r, 'h3')).join('\n')}
     </ul>
-    <p class="sect-more"><a href="notes/">all notes (${notes.length}) →</a></p>
+    <p class="sect-more"><a href="notes/">all notes (${notes.length}) ${ARROW}</a></p>
   </section>` : ''}`;
   return shell({
     path: '',
@@ -141,7 +145,7 @@ function listingPage(key) {
     return `      <section class="proj-group" id="${g.key}" data-group="${g.key}" aria-labelledby="group-${g.key}">
         <div class="group-head">
           <h2 class="group-title" id="group-${g.key}"><span class="hash" aria-hidden="true"># </span>${esc(g.title)}</h2>${g.blurb ? `
-          <p class="group-blurb">${esc(g.blurb)}${g.link ? ` <a href="${esc(g.link.url)}" target="_blank" rel="noopener">${esc(g.link.text)} →</a>` : ''}</p>` : ''}
+          <p class="group-blurb">${esc(g.blurb)}${g.link ? ` <a href="${esc(g.link.url)}" target="_blank" rel="noopener">${esc(g.link.text)} ${ARROW}</a>` : ''}</p>` : ''}
         </div>
         <ul class="card-grid">
 ${rows.map((p) => projectCard(p, r, { search: true })).join('\n')}
@@ -201,9 +205,9 @@ function projectPage(p) {
   const group = site.groups?.[p.category]?.find((g) => g.key === p.group);
   const sectionHref = `${r}${p.category}/${group ? `#${group.key}` : ''}`;
   const links = [
-    p.liveUrl && `<a class="btn btn--primary" href="${esc(p.liveUrl)}" target="_blank" rel="noopener">open live project →</a>`,
-    p.readmeUrl && `<a class="btn${p.liveUrl ? '' : ' btn--primary'}" href="${esc(p.readmeUrl)}" target="_blank" rel="noopener">read the readme →</a>`,
-    p.sourceUrl && `<a class="btn" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">source code →</a>`,
+    p.liveUrl && `<a class="btn btn--primary" href="${esc(p.liveUrl)}" target="_blank" rel="noopener">open live project ${ARROW}</a>`,
+    p.readmeUrl && `<a class="btn${p.liveUrl ? '' : ' btn--primary'}" href="${esc(p.readmeUrl)}" target="_blank" rel="noopener">read the readme ${ARROW}</a>`,
+    p.sourceUrl && `<a class="btn" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">source code ${ARROW}</a>`,
   ].filter(Boolean);
   const meta = [
     ['status', statusBadge(p.status, '')],
@@ -243,7 +247,7 @@ ${sections.map(([title]) => `          <li><a href="#${sectionId(title)}">${esc(
     ${figure({ src: p.thumbnail, alt: p.thumbnailAlt || `${p.title} screenshot`, caption: p.thumbnailCaption }, r)}` : ''}${statsHtml(p.stats)}
 ${p.testimonial ? `    ${testimonialHtml(p.testimonial)}` : ''}
 ${sections.map(([title, html, after = '']) => readmeSection(title, html) + after).join('\n')}
-    <p class="back-link"><a href="${sectionHref}">← back to ${group ? esc(group.title.toLowerCase()) : section.title.toLowerCase()}</a></p>
+    <p class="back-link"><a href="${sectionHref}">${ARROW_BACK} back to ${group ? esc(group.title.toLowerCase()) : section.title.toLowerCase()}</a></p>
     </div>
     </div>
   </article>`;
@@ -278,7 +282,7 @@ function notePage(n) {
     <div class="prose">
 ${markdown(n.body)}
     </div>
-    <p class="back-link"><a href="${r}notes/">← back to notes</a></p>
+    <p class="back-link"><a href="${r}notes/">${ARROW_BACK} back to notes</a></p>
   </article>`;
   return shell({ path, title: `${n.title} | ${site.company}`, description: n.summary, active: 'notes', body });
 }
@@ -318,9 +322,9 @@ function notFoundPage() {
       <h1 class="term-line term-out term-h1" id="nf-title">404: no such file or directory</h1>
       <p class="term-line term-comment"># the page may have moved when the site was reorganized</p>
       <div class="term-actions">
-        <a class="btn btn--primary" href="${r}">go home →</a>
-        <a class="btn" href="${r}projects/">projects →</a>${shown('lab') ? `
-        <a class="btn" href="${r}lab/">lab →</a>` : ''}
+        <a class="btn btn--primary" href="${r}">go home ${ARROW}</a>
+        <a class="btn" href="${r}projects/">projects ${ARROW}</a>${shown('lab') ? `
+        <a class="btn" href="${r}lab/">lab ${ARROW}</a>` : ''}
       </div>
     </div>
   </section>`;
@@ -442,8 +446,8 @@ function projectCard(p, r, { h = 'h3', search = false } = {}) {
   const folder = p.group || p.category;
   const data = search ? ` data-search="${esc(searchText(p))}" data-tags="${esc(p.tags.join(' '))}"` : '';
   return `      <li class="card"${data}>${p.thumbnail ? `
-        <img class="card-thumb" src="${r}${esc(thumb(p.thumbnail))}"${sizeAttrs(thumb(p.thumbnail))} alt="" loading="lazy">` : `
-        <div class="card-thumb card-thumb--none" aria-hidden="true"><span class="term-prompt">$</span> cd ${esc(p.slug)}</div>`}
+        <div class="card-shot"><img class="card-thumb" src="${r}${esc(thumb(p.thumbnail))}"${sizeAttrs(thumb(p.thumbnail))} alt="" loading="lazy"></div>` : `
+        <div class="card-shot" aria-hidden="true"><div class="card-thumb card-thumb--none"><span class="term-prompt">$</span> cd ${esc(p.slug)}</div></div>`}
         <div class="card-body">
           <p class="card-path" aria-hidden="true">~/${esc(p.category)}/${p.group ? `${esc(folder)}/` : ''}</p>
           <${h} class="card-title"><a class="proj-title" href="${r}${p.category}/${p.slug}/">${esc(p.title)}</a></${h}>
@@ -486,7 +490,7 @@ function clientBox(p, r) {
               <h4 class="panel-title"><a href="${href}">${esc(p.title)}</a></h4>
               <p class="panel-desc">${esc(p.description)}</p>
               <div class="panel-foot">
-                <a class="btn btn--primary" href="${href}">read the case study →</a>
+                <a class="btn btn--primary" href="${href}">read the case study ${ARROW}</a>
                 ${statusBadge(p.status)}
               </div>
             </div>${p.thumbnail ? `
@@ -566,7 +570,7 @@ function businessHtml(b, r, top = b.logo ? logoHtml(b, r) : '') {
             <div class="biz-text">
               ${top}
               <p>${esc(b.about)}</p>${site ? `
-              <p class="biz-link"><a href="${esc(b.website)}" target="_blank" rel="noopener">visit ${esc(site)} →</a></p>` : ''}
+              <p class="biz-link"><a href="${esc(b.website)}" target="_blank" rel="noopener">visit ${esc(site)} ${ARROW}</a></p>` : ''}
             </div>${shots.map((s) => `
             <img class="biz-shot" ${boxShot(s.src, r)} alt="${esc(s.alt)}" loading="lazy">`).join('')}
           </div>`;

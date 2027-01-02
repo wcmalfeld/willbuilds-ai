@@ -173,6 +173,10 @@ img { max-width: 100%; }
 .btn--primary:hover { background: var(--color-accent); color: var(--color-on-accent); }
 .btn--small { min-height: 36px; padding: var(--space-1) var(--space-3); font-size: var(--text-xs); }
 
+/* Buttons are flex boxes, which drop the space before the arrow. */
+.arrow { display: inline-block; }
+.btn .arrow { margin-left: 1ch; }
+
 .btn-row {
   display: flex;
   flex-wrap: wrap;
@@ -400,13 +404,13 @@ img { max-width: 100%; }
 }
 .card:hover { border-color: var(--color-accent); }
 .card:hover .card-title a { color: var(--color-accent); }
+.card-shot { overflow: hidden; border-bottom: 1px solid var(--color-border-soft); }
 .card-thumb {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top left;
-  border-bottom: 1px solid var(--color-border-soft);
 }
 .card-thumb--none {
   display: flex;
@@ -492,7 +496,7 @@ html:not(.js) .slider-nav { display: none; }
 .panel-title a:hover { color: var(--color-accent); }
 .panel-desc { margin: 0; font-size: var(--text-sm); line-height: 1.6; }
 .panel-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-top: var(--space-4); font-size: var(--text-xs); }
-.split-shot { display: block; border: 1px solid var(--color-border-soft); }
+.split-shot { display: block; overflow: hidden; border: 1px solid var(--color-border-soft); }
 .split-shot:hover { border-color: var(--color-accent); }
 .split-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
 .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-5); margin: 0; font-size: var(--text-sm); line-height: 1.5; }
@@ -759,6 +763,34 @@ html:not(.js) .slider-nav { display: none; }
   color: var(--color-text-secondary);
   font-size: var(--text-xs);
   margin: var(--space-5) 0 0;
+}
+
+/* ---------- motion ----------
+   Decoration only, and only for visitors who haven't asked for reduced motion.
+   Hover effects are for a mouse or trackpad; cards also lift on keyboard focus. */
+@media (prefers-reduced-motion: no-preference) {
+  /* The homepage mountain draws itself once, left to right. */
+  .ridge svg { animation: ridge-draw 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.25s both; }
+
+  .btn, .chip, .tree a, .topnav a { transition: color 0.15s, background-color 0.15s, border-color 0.15s; }
+  .arrow { transition: transform 0.2s ease-out; }
+  .card { transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s; }
+  .card-thumb, .split-shot img { transition: transform 0.4s ease-out; }
+
+  .card:has(:focus-visible) { transform: translateY(-4px); box-shadow: 0 4px 0 var(--color-accent); }
+
+  @media (hover: hover) {
+    a:hover > .arrow { transform: translateX(4px); }
+    a:hover > .arrow--back { transform: translateX(-4px); }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 4px 0 var(--color-accent); }
+    /* Keep the strip a lifted card leaves behind clickable, so it doesn't drop and flicker. */
+    .card:hover .proj-title::after { bottom: -6px; }
+    .card:hover .card-thumb, .split-shot:hover img { transform: scale(1.04); }
+  }
+}
+@keyframes ridge-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
 }
 
 /* ---------- wide screens ---------- */
