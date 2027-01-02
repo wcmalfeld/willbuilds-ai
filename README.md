@@ -93,7 +93,7 @@ The build stops with a clear message if a required field is missing, a slug is d
 
 ## Search engine description
 
-The homepage's description (the text Google usually shows under the link) is `description` in `content/site.json`. Keep it within about 160 characters, and update it when the client projects change.
+The homepage's description (the text Google usually shows under the link) is `description` in `content/site.json`. Keep it within about 160 characters, and update it when the client projects change. When someone shares the homepage link, the preview shows this text with the headshot (`photo` in the same file).
 
 ## Add a note
 

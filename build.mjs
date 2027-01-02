@@ -117,7 +117,12 @@ ${recent.map((n) => noteRow(n, r, 'h3')).join('\n')}
     path: '',
     title: site.title,
     description: site.description,
-    head: `<script>
+    // The picture shown when the homepage link is shared. It's square, so ask for
+    // the small card rather than a wide one that would crop it.
+    image: site.photo,
+    head: `${site.photo ? `<meta property="og:image:alt" content="${esc(site.name)}">
+<meta name="twitter:card" content="summary">
+` : ''}<script>
   /* The site used to be one page; send old #projects / #about links to the new pages. */
   (function () { var to = { '#projects': 'projects/', '#about': 'about/' }[location.hash]; if (to) location.replace(to); })();
 </script>`,
