@@ -194,7 +194,7 @@
   },
   {
     "slug": "mathlete-mtb",
-    "title": "World Class Academy Math",
+    "title": "World Class Academy Math Program",
     "category": "projects",
     "group": "learning",
     "status": "live",
@@ -216,13 +216,19 @@
     ],
     "spotlight": [
       {
-        "tab": "courses",
-        "title": "Math taught through mountain biking",
-        "text": "Six full courses, from Algebra 1 to Physics. Geometry comes from bike design and jump shapes, algebra from trail gradients and speed, and physics from braking, berms and suspension. Students can see how far they've come and pick up where they left off.",
-        "image": { "src": "images/world-class-academy/courses.png", "alt": "The Courses page in World Class Academy Math, with cards for Physics, Geometry, Algebra 1, Algebra 2, Precalculus and Statistics, each described through mountain biking" }
+        "tab": "lessons",
+        "title": "Physics on real trails",
+        "text": "Lessons use real riding footage. This one pauses a rider mid-trail and draws the forces over the video: gravity pulling down, the trail pushing up and the air pushing back. Then students try it themselves.",
+        "image": { "src": "images/world-class-academy/free-body-diagram.jpg", "alt": "A video from a physics lesson, paused as a mountain biker rides down a dusty trail. A dashed box marks the system, rider plus bike, beside a free-body diagram of gravity, the trail pushing up and the air pushing back" }
       },
       {
-        "tab": "skill tree",
+        "tab": "teachers",
+        "title": "Everything a teacher needs",
+        "text": "Teachers sign in and go straight to their classes, lesson plans and worksheets. They can set a lab or a topic for a class, see who's done, and teach from 154 ready-made lesson plans.",
+        "image": { "src": "images/world-class-academy/welcome.png", "alt": "The World Class Academy Math Program home page for a teacher, with a link to their classes and lesson plans, above a photo of mountain bikers on a ridge titled Next Destination: Queenstown, New Zealand" }
+      },
+      {
+        "tab": "skills",
         "title": "A map of every skill",
         "text": "Each student has a skill tree that connects the math and physics they're learning. Mastering one skill unlocks the next, and the tree always suggests where to go from here. Teachers can open it too, to see who needs help.",
         "image": { "src": "images/world-class-academy/skill-tree-map.png", "alt": "Part of the skill tree: Algebra and Functions and Graphs skills joined by dotted trails, with Systems of Equations and Linear Equations and Functions in progress" }
@@ -230,7 +236,7 @@
     ],
     "access": "public course pages; labs and lesson plans need an access code or account",
     "summary": "Math and physics courses taught through mountain biking, in use at World Class Academy.",
-    "description": "A learning platform built for World Class Academy, where student athletes learn math and physics through the sport they already love.",
+    "description": "A learning platform built for World Class Academy. Student athletes take six courses, from Algebra 1 to Physics, all taught through the sport they already love.",
     "stats": [
       {
         "value": "6",
@@ -250,7 +256,7 @@
       }
     ],
     "overview": [
-      "World Class Academy Math is built around a simple idea: young athletes learn math faster when the problems are about something they care about. Slope is a trail gradient, a parabola is a jump, and torque is a drivetrain.",
+      "World Class Academy Math Program is built around a simple idea: young athletes learn math faster when the problems are about something they care about. Slope is a trail gradient, a parabola is a jump, and torque is a drivetrain.",
       "I taught math and physics at World Class Academy, and I built this platform for it. The academy's students and teachers use it now. Students get courses and interactive labs, and teachers get lesson plans and a view of how each class is doing.",
       "It's also the home of my one-on-one math and physics coaching, and a ski version brings the same approach to skiing."
     ],
@@ -267,21 +273,27 @@
           "- **Precalculus:** functions, trigonometry and vectors, through jumps, trail profiles and rotation.",
           "- **Statistics:** an honors-level year, through trail counts, bike sizing and fair bike tests.",
           "- **Physics:** motion, forces and energy, through jumps, braking, pump tracks and berms."
-        ],
-        "images": [
-          {
-            "src": "images/world-class-academy/courses.png",
-            "alt": "The Courses page in World Class Academy Math, with cards for Physics, Geometry, Algebra 1, Algebra 2, Precalculus and Statistics, each described through mountain biking",
-            "caption": "The six courses. Students can pick up where they left off."
-          }
         ]
       },
       {
         "title": "for students",
         "body": [
+          "- **Lessons on real footage:** videos pause to draw the forces on a rider, or slow down so students can see what the bike and body are doing.",
           "- **Interactive labs:** design a jump and predict the landing, gear a race bike for a course, or lay out signs for a trail network.",
           "- **Work that's saved:** students pick up where they left off, and their dashboard shows what's been assigned.",
           "- **A built-in whiteboard:** scratch paper that opens beside any lab, so the working stays next to the question."
+        ],
+        "images": [
+          {
+            "src": "images/world-class-academy/free-body-diagram.jpg",
+            "alt": "A video from a physics lesson, paused as a mountain biker rides down a dusty trail. A dashed box marks the system, rider plus bike, beside a free-body diagram of gravity, the trail pushing up and the air pushing back",
+            "caption": "The video pauses, and the forces on the rider appear over it."
+          },
+          {
+            "src": "images/world-class-academy/rock-garden.jpg",
+            "alt": "A physics activity called Rock garden: watch the rider, not the bike. A downhill racer rides over rocks beside controls for half and quarter speed and the question: over the rocks, which moves up and down more, the front wheel, the helmet, or about the same?",
+            "caption": "Students slow down a race clip and predict which moves more, the wheel or the helmet."
+          }
         ]
       },
       {
@@ -309,6 +321,26 @@
           "- **Ready-to-teach lesson plans:** 50-minute lessons with objectives, an activity and practice.",
           "- **Classes and assignments:** set a lab or a topic for a class, with a due date, and see who's done.",
           "- **Protected answer keys:** they open only for school instructors and teachers whose accounts have been verified."
+        ],
+        "images": [
+          {
+            "src": "images/world-class-academy/welcome.png",
+            "alt": "The World Class Academy Math Program home page for a teacher, with a link to their classes and lesson plans, above a photo of mountain bikers on a ridge titled Next Destination: Queenstown, New Zealand",
+            "caption": "A teacher's home page, with their classes, their lesson plans and the school's next destination."
+          }
+        ]
+      },
+      {
+        "title": "one-on-one coaching",
+        "body": [
+          "Students can also book online sessions in math or physics. We work through problems together on a shared whiteboard, starting from something they know, like whether a jump will work."
+        ],
+        "images": [
+          {
+            "src": "images/world-class-academy/coaching-whiteboard.jpg",
+            "alt": "Will Malfeld on a video call above a shared whiteboard of handwritten math, working out a jump's speed, peak height, landing time and landing distance, with a sketch of the jump",
+            "caption": "Will this jump work? At 20 mph off a 35-degree takeoff, the rider lands at 29.93 feet and needs 30. That's a case: just short."
+          }
         ]
       },
       {
@@ -322,9 +354,9 @@
     ],
     "tags": ["education", "tutoring", "mountain-biking"],
     "technologies": ["JavaScript", "HTML & CSS", "Supabase (Postgres)", "Cloudflare"],
-    "thumbnail": "images/world-class-academy/welcome.png",
-    "thumbnailAlt": "The World Class Academy Math home page for a teacher, with a link to their classes and lesson plans, above a photo of mountain bikers on a ridge titled Next Destination: Queenstown, New Zealand",
-    "thumbnailCaption": "A teacher's home page, with their classes, their lesson plans and the school's next destination.",
+    "thumbnail": "images/world-class-academy/courses.png",
+    "thumbnailAlt": "The Courses page in World Class Academy Math Program, with cards for Physics, Geometry, Algebra 1, Algebra 2, Precalculus and Statistics, each described through mountain biking",
+    "thumbnailCaption": "The six courses. Students can pick up where they left off.",
     "liveUrl": "https://www.mathletemtb.com/"
   },
   {
@@ -347,6 +379,12 @@
       { "label": "Design", "text": "Heating and cooling loads, equipment and ducts, all working from that one record." },
       { "label": "Deliver", "text": "Field tests, reviews and finished packages, sent through a client portal." }
     ],
+    "spotlight": {
+      "tab": "design tools",
+      "title": "Cutting-edge HVAC design tools",
+      "text": "Engineers trace each room right on the architect's plans, on a grid that snaps to 3 inches. Those rooms feed one digital record of the house, which carries through to heating and cooling loads, equipment and ducts. When the plans change, the work that depends on them is flagged.",
+      "image": { "src": "images/energy-innovations-rooms.png", "alt": "Two rooms outlined over an architect's floor plan in the Energy Innovations workspace: a master bedroom in blue and a master bath in orange, on a fine blue grid" }
+    },
     "access": "private, by invitation only",
     "summary": "One workspace for home energy and HVAC design projects, from the first plans to the client's finished package.",
     "description": "A custom workspace for Energy Innovations in Boulder. It follows each house from the architect's plans, through design and testing, to the client's finished package.",
@@ -374,12 +412,22 @@
         ]
       },
       {
-        "title": "design the system",
+        "title": "hvac design tools",
         "body": [
-          "- **Load calculations:** the app lists what's missing, prepares an entry sheet in the order the calculation program asks for it, and keeps the results.",
-          "- **Equipment:** compare candidates side by side against the home's loads, using the manufacturer's published data.",
-          "- **Ducts:** draw them over the plans and see what each room needs beside what its outlets deliver.",
-          "- **Energy studies:** compare the house as it is with options such as better windows."
+          "Cutting-edge tools connect every step of the engineering. The rooms drawn on the plans become a digital record of the house, and the loads, equipment and ducts all build on it.",
+          "",
+          "- **Heating and cooling loads (Manual J):** the app lists what's missing, prepares an entry sheet in the order the calculation program asks for it, and keeps the results.",
+          "- **Equipment (Manual S):** compare candidates side by side against the home's loads, using the manufacturer's published data. The app shows which capacities were published for those exact conditions and which were worked out between published points.",
+          "- **Ducts (Manual D):** draw ducts and outlets over the plans, and see the air each room needs beside what its outlets deliver.",
+          "- **Energy studies:** compare the house as it is with options such as better windows.",
+          "- **Changes carry through:** when the plans, loads or equipment change, the designs that rest on them are marked for another look."
+        ],
+        "images": [
+          {
+            "src": "images/energy-innovations-rooms.png",
+            "alt": "Two rooms outlined over an architect's floor plan in the Energy Innovations workspace: a master bedroom in blue and a master bath in orange, on a fine blue grid",
+            "caption": "Rooms traced over the architect's plans, ready to go into the record of the house."
+          }
         ]
       },
       {

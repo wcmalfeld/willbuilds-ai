@@ -268,8 +268,9 @@ ${markdown(n.body)}
 function aboutPage() {
   const path = 'about/';
   const r = rel(path);
+  const founder = `${site.name}, founder of ${site.company}`;
   const body = `
-  ${pageHead(r, [['about']], 'About', `${site.name}, ${site.role}`)}
+  ${pageHead(r, [['about']], 'About', `${founder}\n${site.role}`)}
   <div class="about-intro">${site.photo ? `
     <img class="about-photo" src="${r}${esc(site.photo)}"${sizeAttrs(site.photo)} alt="${esc(site.name)}">` : ''}
     <div class="prose">
@@ -282,7 +283,7 @@ ${readmeSection('elsewhere', `<ul class="link-list">
 ${site.links.map((l) => `      <li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)}</a></li>`).join('\n')}
       <li><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></li>
     </ul>`)}`;
-  return shell({ path, title: 'About | willbuilds.ai', description: `${site.name}, ${site.role}.`, active: 'about', body });
+  return shell({ path, title: 'About | willbuilds.ai', description: `${founder}, ${site.role}.`, active: 'about', body });
 }
 
 function notFoundPage() {
