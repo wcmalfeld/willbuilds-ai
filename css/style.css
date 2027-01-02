@@ -750,9 +750,6 @@ html:has(.viewer[open]) { overflow: hidden; }
   letter-spacing: 0.08em;
 }
 
-.link-list { list-style: none; padding: 0 !important; }
-.link-list li::before { content: '→ '; color: var(--color-text-secondary); }
-
 .back-link { margin: var(--space-7) 0 0; font-size: var(--text-sm); }
 
 .note-meta {
@@ -766,7 +763,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 }
 
 /* ---------- about page: text with a headshot on the right, or above it on a phone ---------- */
-.about-intro { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: flex-start; gap: var(--space-5); }
+.about-intro { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: flex-start; gap: var(--space-5); margin-bottom: var(--space-7); }
 .about-intro .prose { flex: 1 1 auto; min-width: 0; }
 .about-photo { flex: none; display: block; width: 190px; height: auto; margin-top: var(--space-1); border: 1px solid var(--color-border); }
 

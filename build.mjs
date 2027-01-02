@@ -309,11 +309,7 @@ ${site.about.map((t) => `      <p>${linkify(esc(t))}</p>`).join('\n')}
     </div>
   </div>
 ${readmeSection('skills', site.skills.length && tagList(site.skills))}
-${readmeSection('currently exploring', site.interests.length && `<ul>${site.interests.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`)}
-${readmeSection('elsewhere', `<ul class="link-list">
-${site.links.map((l) => `      <li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)}</a></li>`).join('\n')}
-      <li><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></li>
-    </ul>`)}`;
+${readmeSection('currently exploring', site.interests.length && `<ul>${site.interests.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`)}`;
   return shell({ path, title: `About | ${site.company}`, description: `${founder}, ${site.role}.`, active: 'about', body });
 }
 

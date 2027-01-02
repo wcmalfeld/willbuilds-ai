@@ -48,7 +48,7 @@ projects/  lab/  about/  notes/
 | **Projects** (`/projects/`) | Working software: tools, games and apps people can use or that are substantially built |
 | **Lab** (`/lab/`) | Prototypes and experiments that aren't finished products yet. Hidden from the nav and homepage while empty |
 | **Notes** (`/notes/`) | Writing. Hidden from the nav and homepage until the first note exists |
-| **About** (`/about/`) | Who I am, with a headshot (`photo` in `content/site.json`), plus links |
+| **About** (`/about/`) | Who I am, with a headshot (`photo` in `content/site.json`) |
 
 Old links still work: `willbuilds.ai/#projects` and `#about` redirect to the new pages, and `#contact` lands on the footer of any page.
 
@@ -98,7 +98,7 @@ The homepage's description (the text Google usually shows under the link) is `de
 
 ## Contact links
 
-`links` in `content/site.json` appear in the footer of every page and under "elsewhere" on the About page.
+`links` in `content/site.json` appear in the footer of every page, after the email address.
 
 ## Add a note
 
