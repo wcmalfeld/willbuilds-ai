@@ -21,8 +21,8 @@
   "interests": [],
   "email": "wcmalfeld@gmail.com",
   "links": [
-    { "flag": "--about", "url": "https://willmalfeld.com", "text": "willmalfeld.com" },
-    { "flag": "--linkedin", "url": "https://www.linkedin.com/in/will-malfeld-683378200/", "text": "linkedin.com/in/will-malfeld-683378200" },
+    { "flag": "--about", "url": "https://willmalfeld.com", "text": "willmalfeld.com", "footer": false },
+    { "flag": "--linkedin", "url": "https://www.linkedin.com/in/will-malfeld-683378200/", "text": "linkedin.com/in/will-malfeld-683378200", "footer": false },
     { "flag": "--github", "url": "https://github.com/wcmalfeld", "text": "github.com/wcmalfeld" }
   ],
   "groups": {

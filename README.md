@@ -96,6 +96,10 @@ The build stops with a clear message if a required field is missing, a slug is d
 
 The homepage's description (the text Google usually shows under the link) is `description` in `content/site.json`. Keep it within about 160 characters, and update it when the client projects change. When someone shares the homepage link, the preview shows this text with a wide version of the headshot (`sharePhoto` in the same file). It must be 1200 by 630 pixels, with the face in the middle, because some apps crop it to a square. Give a new picture a new file name, or apps may keep showing the old one.
 
+## Contact links
+
+`links` in `content/site.json` appear in the footer of every page and under "elsewhere" on the About page. Add `"footer": false` to a link to keep it out of the footer.
+
 ## Add a note
 
 Copy `content/notes/_template.md` to `content/notes/your-slug.md`, fill in the front matter (`title`, `date`, `summary`, `tags`) and write the body in Markdown. The first note makes Notes appear in the navigation and on the homepage.
