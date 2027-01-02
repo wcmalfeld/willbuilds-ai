@@ -25,8 +25,8 @@ content/
 build.mjs          Turns content/ into HTML pages
 css/style.css      All styling: design tokens, light + dark theme
 js/main.js         Search + tag filters on the Projects and Lab pages; homepage project boxes
-images/            Screenshots, favicon.svg and the logos: willbuilds-logo.svg (top bar and
-                   homepage) and willbuilds-wordmark.svg (the name without the mountain, not
+images/            Screenshots, favicon.svg and the logos: willbuilds-logo.svg (top bar)
+                   and willbuilds-wordmark.svg (the name without the mountain, not
                    used now). Both take the text color, so one file works in light and dark mode
   thumbs/          800px JPEG copies of screenshots for homepage cards; made by build.mjs
                    with macOS sips and remade when a screenshot changes. Commit them.

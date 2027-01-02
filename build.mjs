@@ -68,7 +68,6 @@ function homePage() {
   const picks = (featured.length || flagships.length ? featured : inSection('projects')).slice(0, 9);
   const recent = notes.slice(0, 3);
   const body = `
-  <div class="home-logo" role="img" aria-label="Willbuilds">${inlineSvg('images/willbuilds-logo.svg')}</div>
   <section class="term" aria-labelledby="intro-title">
     <div class="term-bar" aria-hidden="true">
       <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
