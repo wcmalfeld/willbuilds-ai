@@ -92,7 +92,6 @@ ${site.cta ? `        <a class="btn btn--primary" href="mailto:${esc(site.email)
       </div>
       <p class="term-line"><span class="term-prompt" aria-hidden="true">$</span> <span class="cursor" aria-hidden="true"></span></p>
     </div>
-    <div class="ridge">${inlineSvg('images/ridge.svg')}</div>
   </section>
 ${flagships.length ? currentProjects(flagships, r) : ''}
 ${picks.length ? `

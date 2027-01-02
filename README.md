@@ -29,8 +29,7 @@ js/main.js         Search + tag filters on the Projects and Lab pages; homepage 
                    numbers on scroll
 images/            Screenshots, favicon.svg and the logos: willbuilds-logo.svg (top bar)
                    and willbuilds-wordmark.svg (the name without the mountain, not
-                   used now). Both take the text color, so one file works in light and dark mode.
-                   ridge.svg is the mountain on its own, for the homepage intro
+                   used now). Both take the text color, so one file works in light and dark mode
   thumbs/          800px JPEG copies of screenshots for project cards and homepage boxes, plus
                    1400px ones (-1400.jpg) for the boxes on large screens; made by build.mjs
                    with macOS sips and remade when a screenshot changes. Commit them.

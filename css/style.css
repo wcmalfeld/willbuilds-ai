@@ -233,16 +233,8 @@ img { max-width: 100%; }
   margin: var(--space-5) 0;
 }
 
-/* The homepage intro has the mountain from the logo in its lower right corner. */
-.term--intro { position: relative; overflow: hidden; }
-.term--intro .term-body { position: relative; z-index: 1; }
+/* The homepage intro has a larger headline. */
 .term--intro .term-h1 { margin: var(--space-3) 0 var(--space-5); font-size: var(--text-xl); line-height: 1.3; }
-.ridge {
-  color: var(--color-accent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
-  mask-image: linear-gradient(90deg, transparent, #000 45%);
-}
-.ridge svg { display: block; width: 100%; height: auto; }
 
 .cursor {
   display: inline-block;
@@ -813,9 +805,6 @@ html:has(.viewer[open]) { overflow: hidden; }
    Decoration only, and only for visitors who haven't asked for reduced motion.
    Hover effects are for a mouse or trackpad; cards also lift on keyboard focus. */
 @media (prefers-reduced-motion: no-preference) {
-  /* The homepage mountain draws itself once, left to right. */
-  .ridge svg { animation: ridge-draw 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.25s both; }
-
   .btn, .chip, .tree a, .topnav a { transition: color 0.15s, background-color 0.15s, border-color 0.15s; }
   .arrow { transition: transform 0.2s ease-out; }
   .card { transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s; }
@@ -849,16 +838,11 @@ html:has(.viewer[open]) { overflow: hidden; }
 @keyframes reveal { from { opacity: 0; transform: translateY(16px); } }
 @keyframes viewer-open { from { opacity: 0; transform: scale(0.97); } }
 @keyframes viewer-fade { from { opacity: 0; } }
-@keyframes ridge-draw {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
 
 /* ---------- wide screens ---------- */
 @media (min-width: 961px) {
   .term--intro .term-body { padding: var(--space-6); }
   .term--intro .term-h1 { font-size: 30px; }
-  .ridge { position: absolute; right: 0; bottom: 0; width: 56%; }
 
   /* Screenshots get the larger share of the client boxes. */
   .split, .panel .biz--1 { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-6); }
