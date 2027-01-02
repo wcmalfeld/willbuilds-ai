@@ -1,5 +1,5 @@
-// Three parts: the Projects and Lab listings, the homepage project boxes, and
-// click-to-enlarge for the pictures on project pages.
+// Four parts: the Projects and Lab listings, the homepage project boxes,
+// click-to-enlarge for the pictures on project pages, and the scroll effects.
 
 // Section tree, search and tag filters for the Projects and Lab listings.
 // build.mjs renders every entry as plain HTML; this script only hides and
@@ -191,4 +191,41 @@ if (zooms.length && window.HTMLDialogElement) {
     e.preventDefault();
     view(at + (e.key === 'ArrowRight' ? 1 : -1));
   });
+}
+
+// Scroll effects: sections fade up and headline numbers count up, once, as they
+// come into view. Skipped for visitors who ask for reduced motion. What's on
+// screen when the page opens is never hidden, and without JavaScript nothing is.
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const once = (run) => new IntersectionObserver((entries, watcher) => {
+    entries.filter((e) => e.isIntersecting).forEach((e) => { watcher.unobserve(e.target); run(e.target); });
+  });
+
+  const fade = once((el) => {
+    el.classList.replace('reveal', 'revealed');
+    // Tidy up, so filtering the project cards doesn't play it again.
+    el.addEventListener('animationend', (e) => { if (e.target === el) el.classList.remove('revealed'); });
+  });
+  document.querySelectorAll('.client, .readme-sect, .readme-media, .card').forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.classList.add('reveal');
+    fade.observe(el);
+  });
+
+  const count = once((stats) => stats.querySelectorAll('dd').forEach((dd) => {
+    const final = dd.textContent;
+    // Plain numbers only, such as 168 or 1,300+. A measurement like 3" stays put.
+    const [, digits, plus] = final.match(/^(\d[\d,]*)(\+?)$/) || [];
+    if (!digits) return;
+    const target = Number(digits.replaceAll(',', ''));
+    let start;
+    const step = (now) => {
+      start ??= now;
+      const t = Math.min((now - start) / 1200, 1);
+      dd.textContent = t < 1 ? Math.round(target * (1 - (1 - t) ** 3)).toLocaleString('en-US') + plus : final;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }));
+  document.querySelectorAll('.stats').forEach((stats) => count.observe(stats));
 }

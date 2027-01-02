@@ -823,6 +823,17 @@ html:has(.viewer[open]) { overflow: hidden; }
 
   .card:has(:focus-visible) { transform: translateY(-4px); box-shadow: 0 4px 0 var(--color-accent); }
 
+  /* Sections waiting below the screen, then fading up as they arrive (js/main.js). */
+  @media screen {
+    .reveal { opacity: 0; }
+    .revealed { animation: reveal 0.5s ease-out; }
+  }
+
+  /* A quick fade from page to page, in browsers that support it. */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: 0.2s; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.2s; }
+
   .viewer[open] { animation: viewer-open 0.18s ease-out; }
   .viewer[open]::backdrop { animation: viewer-fade 0.18s ease-out; }
 
@@ -835,6 +846,7 @@ html:has(.viewer[open]) { overflow: hidden; }
     .card:hover .card-thumb, .split-shot:hover img { transform: scale(1.04); }
   }
 }
+@keyframes reveal { from { opacity: 0; transform: translateY(16px); } }
 @keyframes viewer-open { from { opacity: 0; transform: scale(0.97); } }
 @keyframes viewer-fade { from { opacity: 0; } }
 @keyframes ridge-draw {
