@@ -1,4 +1,4 @@
-// Two parts: the Projects and Lab listings, then the homepage project windows.
+// Two parts: the Projects and Lab listings, then the homepage project boxes.
 
 // Section tree, search and tag filters for the Projects and Lab listings.
 // build.mjs renders every entry as plain HTML; this script only hides and
@@ -90,8 +90,9 @@ document.querySelectorAll('[data-listing]').forEach((listing) => {
   apply();
 });
 
-// Homepage "Current projects": name tabs and arrows for a row that already
-// scrolls by touch, trackpad and keyboard. The tabs follow the scroll position.
+// Homepage "Current projects": each business has a box that already scrolls by
+// touch, trackpad and keyboard. This runs its tabs and arrows, and keeps the
+// tabs in step with the scroll position.
 document.querySelectorAll('[data-slider]').forEach((slider) => {
   const track = slider.querySelector('[data-track]');
   const slides = [...track.children];
@@ -112,7 +113,7 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
   }
 
   function follow() {
-    // The last window can't reach the left edge, so the end of the row counts as it.
+    // The last panel can't reach the left edge, so the end of the row counts as it.
     const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
     const gaps = slides.map((s) => Math.abs(s.offsetLeft - track.scrollLeft));
     const index = atEnd ? slides.length - 1 : gaps.indexOf(Math.min(...gaps));

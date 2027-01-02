@@ -24,7 +24,7 @@ content/
   notes/           Notes as Markdown; files starting with _ are ignored
 build.mjs          Turns content/ into HTML pages
 css/style.css      All styling: design tokens, light + dark theme
-js/main.js         Search + tag filters on the Projects and Lab pages; homepage project windows
+js/main.js         Search + tag filters on the Projects and Lab pages; homepage project boxes
 images/            Screenshots, favicon.svg and the two logos: willbuilds-wordmark.svg (top bar)
                    and willbuilds-logo.svg (homepage). Both take the text color, so one file
                    works in light and dark mode
@@ -67,10 +67,10 @@ Optional fields — any that are missing are simply left off the page:
 | Field | Notes |
 |---|---|
 | `featured` | `true` to show it as a card on the homepage below the current projects (up to 9; any beyond that are left off, in file order). None are featured now |
-| `flagship` | `true` to show it under "Current projects" on the homepage: one large window per project, in file order, in a row that scrolls left and right |
-| `highlights` | Short points in the project's homepage window: `[{ "label": "Learn", "text": "…" }]`. Three works well |
-| `testimonial` | A client's own words, used with their permission: `{ "quote": "…", "name": "…", "role": "Owner, …" }`. For a longer one, make `quote` a list of paragraphs. Shown in the project's homepage window and on the project page. Don't type quotation marks around the quote; the build adds them |
-| `business` | About the client's business, shown in the project's homepage window and on the project page: `{ "name": "…", "about": "…", "logo": "images/businesses/…", "website": "https://…", "websiteImage": { "src": "…", "alt": "…" }, "photo": { "src": "…", "alt": "…" } }`. `photo` is for a picture of their building. Only `name` and `about` are required |
+| `flagship` | `true` to show it under "Current projects" on the homepage: a section per business, in file order, each with a wide box that scrolls left and right through the project, what it does, the business and the testimonial |
+| `highlights` | Short points in the project's homepage box: `[{ "label": "Learn", "text": "…" }]`. Three works well |
+| `testimonial` | A client's own words, used with their permission: `{ "quote": "…", "name": "…", "role": "Owner, …" }`. For a longer one, make `quote` a list of paragraphs. Shown in the project's homepage box and on the project page. Don't type quotation marks around the quote; the build adds them |
+| `business` | About the client's business, shown in the project's homepage box and on the project page: `{ "name": "…", "about": "…", "logo": "images/businesses/…", "website": "https://…", "websiteImage": { "src": "…", "alt": "…" }, "photo": { "src": "…", "alt": "…" } }`. `photo` is for a picture of their building. Only `name` and `about` are required |
 | `client`, `access` | Who it was built for, and who can use it (for private apps with no public link). Shown under the title |
 | `stats` | Headline numbers under the main screenshot: `[{ "value": "33", "label": "bike models" }]` |
 | `sections` | Case-study sections: `[{ "title": "…", "body": ["Markdown line", …], "images": [{ "src": "images/…", "alt": "…", "caption": "…" }] }]`. Two or more images sit side by side |

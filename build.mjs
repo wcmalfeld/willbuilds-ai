@@ -445,56 +445,60 @@ function projectCard(p, r) {
       </li>`;
 }
 
-// Projects marked "flagship" are the homepage's "Current projects": one large
-// window each, in a row that scrolls left and right. js/main.js runs the name
-// tabs and arrows; without JavaScript the row still scrolls and swipes.
+// Projects marked "flagship" are the homepage's "Current projects": a section for
+// each business, with a wide, short box that scrolls left and right through its
+// panels. js/main.js runs the tabs and arrows; without JavaScript the box still
+// scrolls and swipes.
 function currentProjects(items, r) {
-  const many = items.length > 1;
-  const name = (p) => (p.client || p.title).split(',')[0];
   return `
-  <section class="sect" aria-labelledby="current-title"${many ? ' data-slider' : ''}>
-    ${sectHead('current-title', '$ ls ./projects --current', 'Current projects')}${many ? `
-    <div class="slider-nav">
-      <div class="slider-tabs" role="group" aria-label="Choose a project">
-${items.map((p, i) => `        <button class="chip" type="button" data-slide-to="${i}" aria-pressed="${i === 0}">${esc(name(p))}</button>`).join('\n')}
-      </div>
-      <div class="slider-arrows">
-        <button class="btn" type="button" data-step="-1" aria-label="Previous project">←</button>
-        <button class="btn" type="button" data-step="1" aria-label="Next project">→</button>
-      </div>
-    </div>` : ''}
-    <ul class="slides${many ? ' slides--many' : ''}"${many ? ' tabindex="0" role="group" aria-label="Current projects, scrolls left and right" data-track' : ''}>
-${items.map((p) => projectWindow(p, r)).join('\n')}
-    </ul>
+  <section class="sect" aria-labelledby="current-title">
+    ${sectHead('current-title', '$ ls ./projects --current', 'Current projects')}
+${items.map((p) => clientBox(p, r)).join('\n')}
   </section>`;
 }
 
-function projectWindow(p, r) {
+function clientBox(p, r) {
   const href = `${r}${p.category}/${p.slug}/`;
-  return `      <li class="slide">
-        <div class="term-bar" aria-hidden="true">
-          <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
-          <span class="term-title">~/projects/${esc(p.slug)}</span>
-        </div>
-        <div class="slide-main">
-          <div class="slide-text">${p.client ? `
-            <p class="card-path">built for ${esc(p.client)}</p>` : ''}
-            <h3 class="slide-title"><a href="${href}">${esc(p.title)}</a></h3>
-            <p class="slide-desc">${esc(p.description)}</p>${p.highlights?.length ? `
-            <dl class="slide-points">
-${p.highlights.map((h) => `              <div><dt>${esc(h.label)}</dt><dd>${esc(h.text)}</dd></div>`).join('\n')}
-            </dl>` : ''}
-          </div>${p.thumbnail ? `
-          <a class="slide-shot" href="${href}" tabindex="-1" aria-hidden="true"><img src="${r}${esc(thumb(p.thumbnail))}"${sizeAttrs(thumb(p.thumbnail))} alt=""></a>` : ''}${statsHtml(p.stats)}
-        </div>${p.business ? `
-        <section class="biz-panel" aria-label="About ${esc(p.business.name)}">
-          <h4 class="biz-head">about the business</h4>${businessHtml(p.business, r)}
-        </section>` : ''}${testimonialHtml(p.testimonial)}
-        <div class="slide-foot">
-          ${statusBadge(p.status)}
-          <a class="btn btn--primary" href="${href}">read the case study →</a>
-        </div>
-      </li>`;
+  const name = p.business?.name || (p.client || p.title).split(',')[0];
+  const panels = [
+    ['the project', `
+          <div class="split">
+            <div class="split-text">
+              <h4 class="panel-title"><a href="${href}">${esc(p.title)}</a></h4>
+              <p class="panel-desc">${esc(p.description)}</p>
+              <div class="panel-foot">
+                <a class="btn btn--primary" href="${href}">read the case study →</a>
+                ${statusBadge(p.status)}
+              </div>
+            </div>${p.thumbnail ? `
+            <a class="split-shot" href="${href}" tabindex="-1" aria-hidden="true"><img src="${r}${esc(thumb(p.thumbnail))}"${sizeAttrs(thumb(p.thumbnail))} alt=""></a>` : ''}
+          </div>`],
+    (p.highlights?.length || p.stats?.length) && ['what it does', `${p.highlights?.length ? `
+          <dl class="points">
+${p.highlights.map((h) => `            <div><dt>${esc(h.label)}</dt><dd>${esc(h.text)}</dd></div>`).join('\n')}
+          </dl>` : ''}${statsHtml(p.stats)}`],
+    p.business && ['the business', businessHtml(p.business, r)],
+    p.testimonial && ['in their words', testimonialHtml(p.testimonial)],
+  ].filter(Boolean);
+  const many = panels.length > 1;
+  return `    <section class="client" aria-labelledby="${esc(p.slug)}-name"${many ? ' data-slider' : ''}>
+      <div class="client-head">
+        <h3 class="client-name" id="${esc(p.slug)}-name">${esc(name)}</h3>${many ? `
+        <div class="slider-nav">
+          <div class="slider-tabs" role="group" aria-label="${esc(name)}: choose what to see">
+${panels.map(([label], i) => `            <button class="chip" type="button" data-slide-to="${i}" aria-pressed="${i === 0}">${label}</button>`).join('\n')}
+          </div>
+          <div class="slider-arrows">
+            <button class="btn" type="button" data-step="-1" aria-label="${esc(name)}: previous">←</button>
+            <button class="btn" type="button" data-step="1" aria-label="${esc(name)}: next">→</button>
+          </div>
+        </div>` : ''}
+      </div>
+      <ul class="panels"${many ? ` tabindex="0" role="group" aria-label="${esc(name)}, scrolls left and right" data-track` : ''}>
+${panels.map(([, html]) => `        <li class="panel">${html}
+        </li>`).join('\n')}
+      </ul>
+    </section>`;
 }
 
 function statsHtml(stats) {
@@ -506,7 +510,7 @@ ${stats.map((s) => `      <div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd><
 }
 
 // A client's own words: { quote, name, role }. quote is a string, or a list of
-// paragraphs for a longer one. Shown in the homepage window and on the project page.
+// paragraphs for a longer one. Shown in the homepage box and on the project page.
 function testimonialHtml(t) {
   if (!t) return '';
   const paras = [].concat(t.quote);
