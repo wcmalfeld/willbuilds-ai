@@ -525,7 +525,10 @@ ${p.highlights.map((h) => `            <div><dt>${esc(h.label)}</dt><dd>${esc(h.
   const many = panels.length > 1;
   return `    <section class="client" aria-labelledby="${esc(p.slug)}-name"${many ? ' data-slider' : ''}>
       <div class="client-head">
-        <h3 class="client-name" id="${esc(p.slug)}-name">${p.business?.logo ? logoHtml(p.business, r) : esc(name)}</h3>${many ? `
+        <div class="client-id">
+          <h3 class="client-name" id="${esc(p.slug)}-name">${p.business?.logo ? logoHtml(p.business, r) : esc(name)}</h3>${p.logoLink && p.liveUrl ? `
+          <a class="client-link" href="${esc(p.liveUrl)}" target="_blank" rel="noopener">${esc(bareUrl(p.liveUrl))} ${ARROW}</a>` : ''}
+        </div>${many ? `
         <div class="slider-nav">
           <div class="slider-tabs" role="group" aria-label="${esc(name)}: choose what to see">
 ${panels.map(([label], i) => `            <button class="chip" type="button" data-slide-to="${i}" aria-pressed="${i === 0}">${esc(label)}</button>`).join('\n')}
@@ -575,7 +578,7 @@ function logoHtml(b, r) {
 // homepage has the logo above the box already, so it passes the name as the top.
 function businessHtml(b, r, top = b.logo ? logoHtml(b, r) : '') {
   const shots = [b.photo, b.websiteImage].filter(Boolean);
-  const site = b.website && b.website.replace(/^https?:\/\/(www\.)?|\/$/g, '');
+  const site = b.website && bareUrl(b.website);
   return `
           <div class="biz biz--${shots.length}">
             <div class="biz-text">
@@ -764,6 +767,11 @@ function markdown(src) {
 function linkify(escaped) {
   // Turn bare domains in About copy (e.g. willmalfeld.com) into links.
   return escaped.replace(/\b([a-z0-9-]+\.(?:com|ai|dev|io|org))\b/g, '<a href="https://$1" target="_blank" rel="noopener">$1</a>');
+}
+
+// https://www.example.com/ as example.com, for link text.
+function bareUrl(url) {
+  return url.replace(/^https?:\/\/(www\.)?|\/$/g, '');
 }
 
 function plural(n, [one, many]) {

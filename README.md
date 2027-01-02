@@ -88,6 +88,7 @@ Optional fields — any that are missing are simply left off the page:
 | `thumbnail`, `thumbnailAlt`, `thumbnailCaption` | e.g. `images/my-tool.png`; shown on the project's card and its page. Without one, the card shows the project's folder name instead |
 | `howTo` | A "how to use it" section: `{ "intro": "…", "setup": ["command", …], "steps": ["…"], "tryAlso": ["…"] }`. Setup lines show as a code block, steps as a numbered list, `tryAlso` as "other things to try". Every part is optional |
 | `liveUrl`, `readmeUrl`, `sourceUrl` | Buttons on the project page (`readmeUrl` is for projects documented by a README page rather than a live app) |
+| `logoLink` | `true` to also show a `flagship` project's `liveUrl` beside the client's logo on the homepage |
 
 The build stops with a clear message if a required field is missing, a slug is duplicated, or a thumbnail file doesn't exist.
 

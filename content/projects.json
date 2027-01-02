@@ -361,7 +361,8 @@
     "thumbnail": "images/world-class-academy/courses.png",
     "thumbnailAlt": "The Courses page in World Class Academy Math Program, with cards for Physics, Geometry, Algebra 1, Algebra 2, Precalculus and Statistics, each described through mountain biking",
     "thumbnailCaption": "The six courses. Students can pick up where they left off.",
-    "liveUrl": "https://www.mathletemtb.com/"
+    "liveUrl": "https://www.mathletemtb.com/",
+    "logoLink": true
   },
   {
     "slug": "energy-innovations",

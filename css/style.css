@@ -453,6 +453,8 @@ img { max-width: 100%; }
 .client-name { display: flex; align-items: center; min-height: 48px; margin: 0; font-size: var(--text-lg); font-weight: 600; line-height: 1.3; }
 .slider-nav { display: flex; align-items: center; gap: var(--space-3); }
 html:not(.js) .slider-nav { display: none; }
+.client-id { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-4); }
+.client-link { padding: var(--space-3) 0; font-size: var(--text-sm); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .slider-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .slider-tabs .chip { min-height: 44px; }
 .slider-arrows { display: flex; gap: var(--space-2); }
