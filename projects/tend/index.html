@@ -43,32 +43,42 @@
     <h1 class="page-title">Tend</h1>
     <p class="page-lede">A native iPhone app for habits, tasks and goals: one Today view shows the week's progress, every habit and the day's tasks, with streaks that follow your actual schedule.</p>
   </header>
-    <dl class="readme-meta">
-      <div><dt>status</dt><dd><span class="status status--in-development"><span class="status-mark" aria-hidden="true"></span>in development</span></dd></div>
-      <div><dt>section</dt><dd><a href="../../projects/#personal">projects / personal</a></dd></div>
-      <div><dt>built with</dt><dd>Swift, SwiftUI, SwiftData, iOS 17</dd></div>
-    </dl>
+    <div class="readme-cols">
+    <aside class="readme-side" aria-label="Project facts">
+      <dl class="readme-meta">
+        <div><dt>status</dt><dd><span class="status status--in-development"><span class="status-mark" aria-hidden="true"></span>in development</span></dd></div>
+        <div><dt>section</dt><dd><a href="../../projects/#personal">projects / personal</a></dd></div>
+        <div><dt>built with</dt><dd>Swift, SwiftUI, SwiftData, iOS 17</dd></div>
+      </dl>
+      <nav class="toc" aria-labelledby="toc-title">
+        <p class="toc-title" id="toc-title">on this page</p>
+        <ul>
+          <li><a href="#s-overview">overview</a></li>
+          <li><a href="#s-details">details</a></li>
+          <li><a href="#s-tags">tags</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <div class="readme-main">
     <div class="btn-row"><a class="btn" href="https://github.com/wcmalfeld/Tend" target="_blank" rel="noopener">source code →</a></div>
     <figure class="readme-media"><img src="../../images/tend.png" width="1600" height="1000" alt="Tend's Today screen on an iPhone: a week strip with completion rings, 45% of the day done, and habit cards for drinking water, meditating, reading and working out"></figure>
 
-    <section class="readme-sect">
+    <section class="readme-sect" id="s-overview">
       <h2 class="readme-h"><span class="hash" aria-hidden="true">## </span>overview</h2>
       <p>Most habit apps treat every habit as a daily checkbox. Tend handles the way habits actually work: drink 8 glasses of water, meditate 10 minutes, work out 3 times a week, or quit something entirely. The Today view puts a week strip with completion rings, a progress summary, every habit card and the day's tasks on one screen, with undo on everything.</p>
 <p>All of the habit logic lives in a standalone, unit-tested Swift engine. Statuses and streaks are recomputed from the full history every time, so editing a past day always updates every number. Days are stored as calendar days rather than timestamps, so daylight saving time and travel never shift your history.</p>
     </section>
-
-
-
-
-    <section class="readme-sect">
+    <section class="readme-sect" id="s-details">
       <h2 class="readme-h"><span class="hash" aria-hidden="true">## </span>details</h2>
       <ul><li>Five habit types: check-off, amount, times per period, measurement and quit.</li><li>Flexible schedules (daily, weekdays, every N days, N times a week or month), with partial, skipped and paused days that each affect streaks differently.</li><li>A library of 121 habit templates to search, preview and customize.</li><li>Tasks with lists, due dates, priorities, recurrence, reminders and drag-to-reorder.</li><li>A calendar with habit rings and task dots on every day.</li><li>Multiple reminders per habit that fire only on scheduled days; JSON export and import.</li><li>29 unit tests on the habit engine cover time zones, daylight saving time, weekly streaks, pauses, rule changes and relapses.</li><li>Coming soon on TestFlight.</li></ul>
     </section>
-    <section class="readme-sect">
+    <section class="readme-sect" id="s-tags">
       <h2 class="readme-h"><span class="hash" aria-hidden="true">## </span>tags</h2>
       <ul class="tags" aria-label="Tags"><li class="tag">productivity</li><li class="tag">habits</li><li class="tag">ios</li><li class="tag">personal-development</li></ul>
     </section>
     <p class="back-link"><a href="../../projects/#personal">← back to personal assistant tools</a></p>
+    </div>
+    </div>
   </article>
 </main>
 

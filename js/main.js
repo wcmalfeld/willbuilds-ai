@@ -17,13 +17,13 @@ document.querySelectorAll('[data-listing]').forEach((listing) => {
   const { noun, nouns } = listing.dataset;
   let activeTag = '';
 
-  // Which group the tree has open: '' means all of them.
+  // Which group the tree has open: '' means all of them, in one grid.
   const groupFromHash = () => {
     const key = location.hash.slice(1);
     if (key === 'all') return '';
     return groups.some((g) => g.dataset.group === key) ? key : null;
   };
-  let current = groups.length ? groupFromHash() ?? groups[0].dataset.group : '';
+  let current = groups.length ? groupFromHash() ?? '' : '';
 
   listing.querySelector('[data-tools]').hidden = false;
 
@@ -44,6 +44,8 @@ document.querySelectorAll('[data-listing]').forEach((listing) => {
       if (visibleGroup) inView++;
       if (match) shown++;
     });
+    // One continuous grid, unless a single group is open (see css/style.css).
+    listing.classList.toggle('listing--flat', searching || !current);
     groups.forEach((g) => {
       g.hidden = !g.querySelector('[data-search]:not([hidden])');
     });

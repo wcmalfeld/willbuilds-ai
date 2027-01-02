@@ -34,7 +34,7 @@
   --space-7: 48px;
   --space-8: 64px;
 
-  --wrap: 880px;
+  --wrap: 1200px;
   --gutter: 24px;
   --measure: 66ch;
 }
@@ -229,6 +229,17 @@ img { max-width: 100%; }
   margin: var(--space-5) 0;
 }
 
+/* The homepage intro has the mountain from the logo in its lower right corner. */
+.term--intro { position: relative; overflow: hidden; }
+.term--intro .term-body { position: relative; z-index: 1; }
+.term--intro .term-h1 { margin: var(--space-3) 0 var(--space-5); font-size: var(--text-xl); line-height: 1.3; }
+.ridge {
+  color: var(--color-accent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
+  mask-image: linear-gradient(90deg, transparent, #000 45%);
+}
+.ridge svg { display: block; width: 100%; height: auto; }
+
 .cursor {
   display: inline-block;
   width: 9px;
@@ -294,7 +305,7 @@ img { max-width: 100%; }
   font-size: var(--text-sm);
 }
 
-/* ---------- project / note list ---------- */
+/* ---------- note list ---------- */
 .proj-list {
   list-style: none;
   margin: 0;
@@ -313,7 +324,6 @@ img { max-width: 100%; }
 }
 .proj:last-child { border-bottom: 0; }
 .proj:hover { background: var(--color-surface); }
-.proj--thumb { grid-template-columns: minmax(0, 1fr) 200px; align-items: start; }
 
 .proj-name {
   font-size: var(--text-lg);
@@ -338,32 +348,6 @@ img { max-width: 100%; }
   align-items: center;
   gap: var(--space-2) var(--space-4);
   font-size: var(--text-xs);
-}
-
-/* Compact rows on listing pages: name + status on one line, a one-line summary below. */
-.proj--compact { padding: var(--space-4); gap: 0; }
-.proj-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-4);
-}
-.proj--compact .proj-name { margin: 0; font-size: var(--text-base); }
-.proj--compact .status { font-size: var(--text-xs); white-space: nowrap; }
-.proj-summary {
-  margin: var(--space-1) 0 0 calc(var(--space-2) + 1ch);
-  color: var(--color-text-secondary);
-  font-size: var(--text-sm);
-}
-
-.proj-thumb {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top left;
-  border: 1px solid var(--color-border);
 }
 
 .tags {
@@ -398,7 +382,7 @@ img { max-width: 100%; }
 .status--prototype .status-mark,
 .status--experimental .status-mark { border-style: dashed; }
 
-/* ---------- featured card grid (homepage) ---------- */
+/* ---------- project cards (Projects and Lab pages, and featured ones on the homepage) ---------- */
 .card-grid {
   list-style: none;
   margin: 0;
@@ -423,6 +407,15 @@ img { max-width: 100%; }
   object-fit: cover;
   object-position: top left;
   border-bottom: 1px solid var(--color-border-soft);
+}
+.card-thumb--none {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1ch;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
 }
 .card-body {
   flex: 1;
@@ -533,10 +526,11 @@ html:not(.js) .slider-nav { display: none; }
 .testimonial blockquote p { margin: 0; }
 .testimonial blockquote p + p { margin-top: var(--space-3); }
 .testimonial figcaption { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-secondary); }
-.readme > .testimonial { margin: var(--space-6) 0 0; max-width: var(--measure); }
-.readme > .testimonial blockquote { font-size: var(--text-lg); }
+.readme-main > .testimonial { margin: var(--space-6) 0 0; max-width: var(--measure); }
+.readme-main > .testimonial blockquote { font-size: var(--text-lg); }
 
 /* ---------- section explorer: file tree + one group at a time ---------- */
+.listing { position: relative; }
 .explorer {
   display: grid;
   grid-template-columns: 210px minmax(0, 1fr);
@@ -579,6 +573,16 @@ html:not(.js) .slider-nav { display: none; }
 /* ---------- groups within a listing ---------- */
 .proj-group { margin-bottom: var(--space-7); }
 .explorer-main .list-count { margin-bottom: var(--space-4); }
+/* All projects, or search results: the groups join into one grid. Their headings stay for screen readers. */
+.listing--flat .explorer-main {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-5);
+  margin-bottom: var(--space-7);
+}
+.listing--flat .list-count, .listing--flat .empty { grid-column: 1 / -1; margin: 0; }
+.listing--flat .proj-group, .listing--flat .proj-group .card-grid { display: contents; }
+.listing--flat .group-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .group-head { margin: 0 0 var(--space-4); }
 .group-title {
   font-size: var(--text-xl);
@@ -650,10 +654,12 @@ html:not(.js) .slider-nav { display: none; }
 .readme-meta dt { color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--text-xs); padding-top: 2px; }
 .readme-meta dd { margin: 0; }
 
+.toc { display: none; }
+
 .readme-media { margin: var(--space-5) 0; }
 .readme-media img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); }
 .readme-media figcaption { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-secondary); }
-.media-row { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: var(--space-5); }
+.media-row { display: grid; grid-template-columns: repeat(2, minmax(0, 360px)); gap: var(--space-5); }
 
 .stats {
   display: grid;
@@ -665,7 +671,9 @@ html:not(.js) .slider-nav { display: none; }
 .stats dt { font-size: var(--text-xs); color: var(--color-text-secondary); }
 .stats dd { margin: 0; font-size: var(--text-xl); font-weight: 600; line-height: 1.25; color: var(--color-accent); }
 
-.readme-sect { margin-top: var(--space-7); max-width: var(--measure); }
+/* Headings and pictures use the full column; running text stays at a readable length. */
+.readme-sect { margin-top: var(--space-7); scroll-margin-top: var(--space-5); }
+.readme-sect > :is(p, ul, ol) { max-width: var(--measure); }
 .readme-h {
   margin: 0 0 var(--space-4);
   padding-bottom: var(--space-2);
@@ -753,6 +761,41 @@ html:not(.js) .slider-nav { display: none; }
   margin: var(--space-5) 0 0;
 }
 
+/* ---------- wide screens ---------- */
+@media (min-width: 961px) {
+  .term--intro .term-body { padding: var(--space-6); }
+  .term--intro .term-h1 { font-size: 30px; }
+  .ridge { position: absolute; right: 0; bottom: 0; width: 56%; }
+
+  /* Screenshots get the larger share of the client boxes. */
+  .split, .panel .biz--1 { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-6); }
+  .panel-title { font-size: 22px; }
+  .panel-desc, .panel .biz-text p { font-size: var(--text-base); }
+
+  /* Project facts and section links sit beside the page and stay in view. */
+  .readme-cols { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--space-7); align-items: start; }
+  .readme-main { grid-column: 1; grid-row: 1; min-width: 0; }
+  .readme-side {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: var(--space-5);
+    max-height: calc(100vh - 2 * var(--space-5));
+    overflow-y: auto;
+  }
+  .readme-main > :first-child { margin-top: 0; }
+  .readme-meta { gap: var(--space-3); }
+  .readme-meta div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .toc { display: block; padding-top: var(--space-4); font-size: var(--text-sm); }
+  .toc-title { margin: 0 0 var(--space-2); font-size: var(--text-xs); color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
+  .toc ul { list-style: none; margin: 0; padding: 0; }
+  .toc a { display: block; padding: 5px 0; color: var(--color-text-primary); line-height: 1.4; }
+  .toc a:hover { color: var(--color-accent); }
+
+  .about-intro { justify-content: space-between; gap: var(--space-7); }
+  .about-photo { width: 380px; }
+}
+
 /* ---------- small screens ---------- */
 @media (max-width: 640px) {
   :root { --gutter: 16px; --text-2xl: 28px; --text-xl: 22px; }
@@ -764,8 +807,6 @@ html:not(.js) .slider-nav { display: none; }
   .term-body { padding: var(--space-4); }
   .page-head { margin: var(--space-6) 0 var(--space-5); }
   .page-lede { font-size: var(--text-base); }
-  .proj--thumb { grid-template-columns: minmax(0, 1fr); }
-  .proj-thumb { order: -1; max-width: 420px; }
   /* Swiping and the tabs are enough on a phone. */
   .slider-arrows { display: none; }
   .slider-tabs { gap: var(--space-1); }

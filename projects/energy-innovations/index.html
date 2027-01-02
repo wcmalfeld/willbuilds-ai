@@ -43,13 +43,31 @@
     <h1 class="page-title">Energy Innovations HVAC Workspace</h1>
     <p class="page-lede">A custom workspace for Energy Innovations in Boulder. It follows each house from the architect's plans, through design and testing, to the client's finished package.</p>
   </header>
-    <dl class="readme-meta">
-      <div><dt>status</dt><dd><span class="status status--live"><span class="status-mark" aria-hidden="true"></span>live</span></dd></div>
-      <div><dt>built for</dt><dd>Energy Innovations, Boulder, Colorado</dd></div>
-      <div><dt>access</dt><dd>private, by invitation only</dd></div>
-      <div><dt>section</dt><dd><a href="../../projects/#business">projects / business</a></dd></div>
-      <div><dt>built with</dt><dd>React, TypeScript, Python, FastAPI, Supabase (Postgres)</dd></div>
-    </dl>
+    <div class="readme-cols">
+    <aside class="readme-side" aria-label="Project facts">
+      <dl class="readme-meta">
+        <div><dt>status</dt><dd><span class="status status--live"><span class="status-mark" aria-hidden="true"></span>live</span></dd></div>
+        <div><dt>built for</dt><dd>Energy Innovations, Boulder, Colorado</dd></div>
+        <div><dt>access</dt><dd>private, by invitation only</dd></div>
+        <div><dt>section</dt><dd><a href="../../projects/#business">projects / business</a></dd></div>
+        <div><dt>built with</dt><dd>React, TypeScript, Python, FastAPI, Supabase (Postgres)</dd></div>
+      </dl>
+      <nav class="toc" aria-labelledby="toc-title">
+        <p class="toc-title" id="toc-title">on this page</p>
+        <ul>
+          <li><a href="#s-about-energy-innovations">about Energy Innovations</a></li>
+          <li><a href="#s-overview">overview</a></li>
+          <li><a href="#s-problem">problem</a></li>
+          <li><a href="#s-from-plans-to-rooms">from plans to rooms</a></li>
+          <li><a href="#s-hvac-design-tools">hvac design tools</a></li>
+          <li><a href="#s-work-in-the-field">work in the field</a></li>
+          <li><a href="#s-review-and-deliver">review and deliver</a></li>
+          <li><a href="#s-built-on-trust">built on trust</a></li>
+          <li><a href="#s-tags">tags</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <div class="readme-main">
     <div class="btn-row"><a class="btn btn--primary" href="https://ei.willbuilds.ai" target="_blank" rel="noopener">open live project →</a></div>
     <figure class="readme-media"><img src="../../images/energy-innovations.png" width="1800" height="1199" alt="The Floor Plans tab of the Energy Innovations workspace: a bedroom outlined in orange over an architect's floor plan, with tools for drawing rooms and marking outside walls"><figcaption>Drawing rooms over the architect's plans. The project's address and file name are hidden.</figcaption></figure>
     <dl class="stats">
@@ -59,7 +77,7 @@
       <div><dt>automated tests</dt><dd>1,300+</dd></div>
     </dl>
 
-    <section class="readme-sect">
+    <section class="readme-sect" id="s-about-energy-innovations">
       <h2 class="readme-h"><span class="hash" aria-hidden="true">## </span>about Energy Innovations</h2>
       
           <div class="biz biz--0">
@@ -69,46 +87,45 @@
             </div>
           </div>
     </section>
-    <section class="readme-sect">
+    <section class="readme-sect" id="s-overview">
       <h2 class="readme-h"><span class="hash" aria-hidden="true">## </span>overview</h2>
       <p>I built Energy Innovations one private workspace for its projects, from the first plans to the last test. A project starts with the architect's plans. The team draws the rooms over them, builds up a record of the house, and uses that record for load calculations, equipment, ducts, energy studies and site visits. At the end, the client gets a finished package through their own portal.</p>
 <p>The workspace is live at ei.willbuilds.ai, by invitation.</p>
     </section>
-    <section class="readme-sect">
+    <section class="readme-sect" id="s-problem">
       <h2 class="readme-h"><span class="hash" aria-hidden="true">## </span>problem</h2>
       <p>One house produces a lot of paper: plan sets that keep changing, window schedules, load reports, equipment data, duct drawings, site photos and test results. When those live in separate programs, folders and email threads, the same measurements get typed in again and again, and it's hard to tell which work is out of date after the architect sends new plans.</p>
     </section>
-
-
-    <section class="readme-sect">
+    <section class="readme-sect" id="s-from-plans-to-rooms">
       <h2 class="readme-h"><span class="hash" aria-hidden="true">## </span>from plans to rooms</h2>
       <p>The plans already hold most of what a load calculation needs. The workspace makes it quick to get it out.</p>
 <ul><li><strong>Draw over the real plans:</strong> set the scale from one written dimension, then outline each room on a grid that snaps to 3 inches.</li><li><strong>Walls, ceilings and floors:</strong> mark what faces outdoors, a garage or the ground. Lengths and areas come from the outlines.</li><li><strong>Windows and overhangs:</strong> import them from a spreadsheet, place them on the plan, and send them to the right room.</li><li><strong>A head start in other software:</strong> download a floor as a true-scale drawing to trace in the company's load calculation program.</li></ul>
     </section>
-    <section class="readme-sect">
+    <section class="readme-sect" id="s-hvac-design-tools">
       <h2 class="readme-h"><span class="hash" aria-hidden="true">## </span>hvac design tools</h2>
       <p>Cutting-edge tools connect every step of the engineering. The rooms drawn on the plans become a digital record of the house, and the loads, equipment and ducts all build on it.</p>
 <ul><li><strong>Heating and cooling loads (Manual J):</strong> the app lists what's missing, prepares an entry sheet in the order the calculation program asks for it, and keeps the results.</li><li><strong>Equipment (Manual S):</strong> compare candidates side by side against the home's loads, using the manufacturer's published data. The app shows which capacities were published for those exact conditions and which were worked out between published points.</li><li><strong>Ducts (Manual D):</strong> draw ducts and outlets over the plans, and see the air each room needs beside what its outlets deliver.</li><li><strong>Energy studies:</strong> compare the house as it is with options such as better windows.</li><li><strong>Changes carry through:</strong> when the plans, loads or equipment change, the designs that rest on them are marked for another look.</li></ul>
     </section>
     <figure class="readme-media"><img src="../../images/energy-innovations-rooms.png" width="774" height="676" alt="Two rooms outlined over an architect's floor plan in the Energy Innovations workspace: a master bedroom in blue and a master bath in orange, on a fine blue grid" loading="lazy"><figcaption>Rooms traced over the architect's plans, ready to go into the record of the house.</figcaption></figure>
-    <section class="readme-sect">
+    <section class="readme-sect" id="s-work-in-the-field">
       <h2 class="readme-h"><span class="hash" aria-hidden="true">## </span>work in the field</h2>
       <p>Technicians fill in surveys, inspections and tests on a phone or tablet, with photos, even without a connection. Everything is sent when they're back online, and a reviewer decides what goes into the building record.</p>
     </section>
-    <section class="readme-sect">
+    <section class="readme-sect" id="s-review-and-deliver">
       <h2 class="readme-h"><span class="hash" aria-hidden="true">## </span>review and deliver</h2>
       <ul><li><strong>Checks before approval:</strong> the app looks for missing, conflicting and outdated information across the whole project.</li><li><strong>Packages that stay put:</strong> each finished package is a numbered revision that can't change afterwards.</li><li><strong>A client portal:</strong> clients, architects and builders open what they've been given, answer questions and send files. They see nothing else.</li></ul>
     </section>
-    <section class="readme-sect">
+    <section class="readme-sect" id="s-built-on-trust">
       <h2 class="readme-h"><span class="hash" aria-hidden="true">## </span>built on trust</h2>
       <ul><li><strong>No guesses.</strong> A value nobody knows stays &quot;Not known&quot;, and is never counted as zero.</li><li><strong>Every number has a source.</strong> The app keeps where a value came from and who verified it.</li><li><strong>New plans raise a flag.</strong> When plans or values change, the work that depends on them is marked for another look.</li><li><strong>People decide.</strong> The app doesn't size ducts, choose equipment or declare that something meets code. The engineering stays with the team and the programs they trust.</li></ul>
     </section>
-
-    <section class="readme-sect">
+    <section class="readme-sect" id="s-tags">
       <h2 class="readme-h"><span class="hash" aria-hidden="true">## </span>tags</h2>
       <ul class="tags" aria-label="Tags"><li class="tag">hvac</li><li class="tag">home-energy</li><li class="tag">field-work</li><li class="tag">client-portal</li><li class="tag">small-business</li></ul>
     </section>
     <p class="back-link"><a href="../../projects/#business">← back to business tools</a></p>
+    </div>
+    </div>
   </article>
 </main>
 
