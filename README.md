@@ -70,6 +70,7 @@ Optional fields — any that are missing are simply left off the page:
 
 | Field | Notes |
 |---|---|
+| `hidden` | `true` to take a project off the whole site for now, while keeping its text here. Delete the line to bring it back |
 | `featured` | `true` to show it as a card on the homepage below the current clients (up to 9; any beyond that are left off, in file order). None are featured now |
 | `flagship` | `true` to show it under "Current Clients" on the homepage: a section per business, in file order, each with a wide box that scrolls left and right through the project, what it does, the business and the testimonial |
 | `highlights` | Short points in the project's homepage box: `[{ "label": "Learn", "text": "…" }]`. Three works well |

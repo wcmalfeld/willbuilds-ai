@@ -587,6 +587,7 @@
   },
   {
     "slug": "surface-studio",
+    "hidden": true,
     "title": "Surface Studio",
     "category": "projects",
     "group": "writing",

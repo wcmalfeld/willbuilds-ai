@@ -29,7 +29,9 @@ const ARROW = '<span class="arrow" aria-hidden="true">→</span>';
 const ARROW_BACK = '<span class="arrow arrow--back" aria-hidden="true">←</span>';
 
 const site = readJSON('content/site.json');
-const projects = readJSON('content/projects.json');
+const allProjects = readJSON('content/projects.json');
+// "hidden": true keeps a project in the file but off the site.
+const projects = allProjects.filter((p) => !p.hidden);
 const notes = readNotes();
 validate();
 
@@ -669,7 +671,7 @@ function readNotes() {
 
 function validate() {
   const seen = new Set();
-  projects.forEach((p, i) => {
+  allProjects.forEach((p, i) => {
     const where = `content/projects.json, entry ${i + 1}${p.slug ? ` (${p.slug})` : ''}`;
     for (const k of ['slug', 'title', 'category', 'status', 'description']) if (!p[k]) fail(`${where}: missing "${k}"`);
     if (!/^[a-z0-9-]+$/.test(p.slug)) fail(`${where}: slug must be lowercase-with-dashes`);
