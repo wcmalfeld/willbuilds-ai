@@ -606,6 +606,9 @@
     ],
     "tags": ["writing", "image-generation", "social-media"],
     "technologies": ["JavaScript", "Canvas", "Next.js", "SQLite", "esbuild"],
+    "thumbnail": "images/surface-studio.jpg",
+    "thumbnailAlt": "Surface Studio with a short piece of writing painted in white capitals on a brick wall, a list of surfaces to choose from on the left and type and material controls on the right",
+    "thumbnailCaption": "The same writing in four compositions on a brick wall, one of 61 surfaces.",
     "readmeUrl": "https://wcmalfeld.github.io/surface-studio/",
     "sourceUrl": "https://github.com/wcmalfeld/surface-studio"
   },
