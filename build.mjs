@@ -556,11 +556,11 @@ function businessHtml(b, r, top = b.logo ? logoHtml(b, r) : '') {
 }
 
 // One case-study section: { title, body: [Markdown lines], images: [{ src, alt, caption }] }.
-// Two or more images sit side by side.
+// Two or more images sit side by side, or full width below each other with stack: true.
 function caseSection(s, r) {
   const images = s.images || [];
   const figures = images.map((i) => figure(i, r, ' loading="lazy"')).join('\n');
-  return `${readmeSection(s.title, markdown(s.body.join('\n')))}${images.length > 1 ? `
+  return `${readmeSection(s.title, markdown(s.body.join('\n')))}${images.length > 1 && !s.stack ? `
     <div class="media-row">${figures}</div>` : figures && `\n    ${figures}`}`;
 }
 

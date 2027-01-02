@@ -113,7 +113,13 @@
           "",
           "Then they see what went well, what they missed, and one thing to try next time."
         ],
+        "stack": true,
         "images": [
+          {
+            "src": "images/ubikes-training.png",
+            "alt": "A practice conversation in the University Bicycles training app: Riley, a simulated customer who wants a first gravel bike, shares a name, riding plans and commuting needs as the associate asks",
+            "caption": "A practice conversation. The customer shares details only when asked."
+          },
           {
             "src": "images/ubikes-training/debrief.png",
             "alt": "A practice debrief scoring 53 of 100, split into discovery, recommendation fit, product knowledge and communication, with what to work on next, what went well and questions the associate could have asked",
@@ -173,9 +179,9 @@
     ],
     "tags": ["staff-training", "retail", "sales-coaching", "small-business"],
     "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase (Postgres)", "Render"],
-    "thumbnail": "images/ubikes-training.png",
-    "thumbnailAlt": "A practice conversation in the University Bicycles training app: Riley, a simulated customer who wants a first gravel bike, shares a name, riding plans and commuting needs as the associate asks",
-    "thumbnailCaption": "A practice conversation. The customer shares details only when asked."
+    "thumbnail": "images/ubikes-training/six-stages.png",
+    "thumbnailAlt": "The learning roadmap in the University Bicycles training app: Kids Bikes completed, Town Bikes and Gravel Bikes ready to start, joined by a winding route with the shop's bike at stage two",
+    "thumbnailCaption": "The learning roadmap. The bike from the shop's logo marks how far someone has come."
   },
   {
     "slug": "mathlete-mtb",

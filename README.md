@@ -74,7 +74,7 @@ Optional fields — any that are missing are simply left off the page:
 | `business` | About the client's business, shown in the project's homepage box and on the project page: `{ "name": "…", "about": "…", "logo": "images/businesses/…", "logoDark": "images/businesses/…", "website": "https://…", "websiteImage": { "src": "…", "alt": "…" }, "photo": { "src": "…", "alt": "…" } }`. The logo is the heading of the project's homepage section; give it a transparent background, and a light version in `logoDark` for dark mode. `logoHeight` makes it smaller than the usual 48 pixels (`"logoHeight": 32`). When you replace a logo, give the new file a new name, or browsers may keep showing the old one. `photo` is for a picture of their building. Only `name` and `about` are required |
 | `client`, `access` | Who it was built for, and who can use it (for private apps with no public link). Shown under the title |
 | `stats` | Headline numbers under the main screenshot: `[{ "value": "33", "label": "bike models" }]` |
-| `sections` | Case-study sections: `[{ "title": "…", "body": ["Markdown line", …], "images": [{ "src": "images/…", "alt": "…", "caption": "…" }] }]`. Two or more images sit side by side |
+| `sections` | Case-study sections: `[{ "title": "…", "body": ["Markdown line", …], "images": [{ "src": "images/…", "alt": "…", "caption": "…" }] }]`. Two or more images sit side by side; add `"stack": true` to show them full width, one below the other |
 | `summary` | A short one-liner for the homepage cards and the compact rows on the Projects page; falls back to `description` |
 | `overview` | List of paragraphs for the project page |
 | `problem`, `solution` | One paragraph each |
