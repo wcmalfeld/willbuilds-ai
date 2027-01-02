@@ -66,8 +66,8 @@ Optional fields — any that are missing are simply left off the page:
 
 | Field | Notes |
 |---|---|
-| `featured` | `true` to show it as a card on the homepage below the current projects (up to 9; any beyond that are left off, in file order). None are featured now |
-| `flagship` | `true` to show it under "Current projects" on the homepage: a section per business, in file order, each with a wide box that scrolls left and right through the project, what it does, the business and the testimonial |
+| `featured` | `true` to show it as a card on the homepage below the current clients (up to 9; any beyond that are left off, in file order). None are featured now |
+| `flagship` | `true` to show it under "Current Clients" on the homepage: a section per business, in file order, each with a wide box that scrolls left and right through the project, what it does, the business and the testimonial |
 | `highlights` | Short points in the project's homepage box: `[{ "label": "Learn", "text": "…" }]`. Three works well |
 | `spotlight` | One feature worth its own tab in the project's homepage box: `{ "tab": "compare bikes", "title": "…", "text": "…", "image": { "src": "…", "alt": "…" } }`. Make it a list for more than one |
 | `testimonial` | A client's own words, used with their permission: `{ "quote": "…", "name": "…", "role": "Owner, …" }`. For a longer one, make `quote` a list of paragraphs. Shown in the project's homepage box and on the project page. Don't type quotation marks around the quote; the build adds them |

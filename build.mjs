@@ -448,14 +448,14 @@ function projectCard(p, r) {
       </li>`;
 }
 
-// Projects marked "flagship" are the homepage's "Current projects": a section for
+// Projects marked "flagship" are the homepage's "Current Clients": a section for
 // each business, with a wide, short box that scrolls left and right through its
 // panels. js/main.js runs the tabs and arrows; without JavaScript the box still
 // scrolls and swipes.
 function currentProjects(items, r) {
   return `
   <section class="sect" aria-labelledby="current-title">
-    ${sectHead('current-title', '$ ls ./projects --current', 'Current projects')}
+    ${sectHead('current-title', '$ ls ./clients --current', 'Current Clients')}
 ${items.map((p) => clientBox(p, r)).join('\n')}
   </section>`;
 }

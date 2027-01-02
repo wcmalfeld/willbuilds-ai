@@ -90,7 +90,7 @@ document.querySelectorAll('[data-listing]').forEach((listing) => {
   apply();
 });
 
-// Homepage "Current projects": each business has a box that already scrolls by
+// Homepage "Current Clients": each business has a box that already scrolls by
 // touch, trackpad and keyboard. This runs its tabs and arrows, and keeps the
 // tabs in step with the scroll position.
 document.querySelectorAll('[data-slider]').forEach((slider) => {

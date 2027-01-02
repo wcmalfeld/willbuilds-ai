@@ -450,7 +450,7 @@ img { max-width: 100%; }
 }
 .card-meta { margin-top: var(--space-2); font-size: var(--text-xs); }
 
-/* ---------- current projects (homepage): one wide box per business, scrolling sideways ---------- */
+/* ---------- current clients (homepage): one wide box per business, scrolling sideways ---------- */
 .client { margin-top: var(--space-5); }
 .client + .client { margin-top: var(--space-7); }
 .client-head {
