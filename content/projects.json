@@ -21,6 +21,12 @@
       { "label": "Practice", "text": "Conversations with simulated customers, each scored with feedback." },
       { "label": "Coach", "text": "Managers see who's ready for the sales floor and what to work on next." }
     ],
+    "spotlight": {
+      "tab": "compare bikes",
+      "title": "Compare any bikes, side by side",
+      "text": "Staff pick any two or three bikes the shop has in the app, from any brand or category. They see who each bike suits, what a rider gives up by choosing it, and how the specs and prices differ.",
+      "image": { "src": "images/ubikes-training/compare-bikes.png", "alt": "Three trail bikes side by side in the University Bicycles training app, the Santa Cruz Hightower, Specialized Stumpjumper 15 EVO and Pivot Trailcat LT, each with a photo, why to consider it, who it's best for, who it's less ideal for and its tradeoffs" }
+    },
     "access": "private, by invitation only",
     "summary": "Bike shop staff learn the bikes, then practice on simulated customers.",
     "description": "A custom training app for University Bicycles in Boulder, where staff learn the bikes and practice with simulated customers before they meet real ones.",
@@ -65,8 +71,6 @@
           "A six-stage roadmap covers Kids, Town, Gravel, Road, Mountain and E-Bikes. Passing one stage's final check opens the next.",
           "",
           "- **Clear bike pages:** what each bike is, who it suits, who it doesn't, and what to say about it, with real photos.",
-          "- **Side-by-side comparisons:** facts about every build are kept apart from facts about just one.",
-          "- **Similar bikes across brands:** real alternatives, with what the rider gives up by choosing each one.",
           "- **Quick knowledge checks:** missed questions come back later, so learning sticks."
         ],
         "images": [
@@ -74,6 +78,26 @@
             "src": "images/ubikes-training/roadmap.png",
             "alt": "Roadmap stages three to six: Gravel Bikes completed, Road Bikes ready to start, Mountain Bikes and E-Bikes locked until the stage before is complete",
             "caption": "The learning roadmap. Each stage opens when the one before it is passed."
+          }
+        ]
+      },
+      {
+        "title": "compare any bikes",
+        "body": [
+          "A customer is often choosing between two or three bikes, and they may come from different brands. Staff can pick any two or three bikes the shop has in the app, in any category, and see them side by side.",
+          "",
+          "- **Start with the rider:** each bike shows who it's best for, who it's less ideal for, and what someone gives up by choosing it.",
+          "- **See what's different:** the app lines up the specs, then lists what differs, what's the same and what hasn't been confirmed yet.",
+          "- **Compare fairly:** staff can choose a specific build of each bike, so a top build isn't judged against a basic one. Prices show the date they were checked.",
+          "- **Get a head start:** the shop groups similar bikes from different brands, with its own view on why to consider each one.",
+          "",
+          "The app never picks a winner. That's for the associate and the customer to work out together."
+        ],
+        "images": [
+          {
+            "src": "images/ubikes-training/compare-bikes.png",
+            "alt": "Three trail bikes side by side in the University Bicycles training app, the Santa Cruz Hightower, Specialized Stumpjumper 15 EVO and Pivot Trailcat LT, each with a photo, why to consider it, who it's best for, who it's less ideal for and its tradeoffs",
+            "caption": "Three trail bikes from three brands, compared by who they suit before the specs."
           }
         ]
       },

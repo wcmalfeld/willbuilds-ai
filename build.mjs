@@ -475,6 +475,14 @@ function clientBox(p, r) {
             </div>${p.thumbnail ? `
             <a class="split-shot" href="${href}" tabindex="-1" aria-hidden="true"><img src="${r}${esc(thumb(p.thumbnail))}"${sizeAttrs(thumb(p.thumbnail))} alt=""></a>` : ''}
           </div>`],
+    p.spotlight && [p.spotlight.tab, `
+          <div class="split">
+            <div class="split-text">
+              <h4 class="panel-title">${esc(p.spotlight.title)}</h4>
+              <p class="panel-desc">${esc(p.spotlight.text)}</p>
+            </div>
+            <a class="split-shot" href="${href}"><img src="${r}${esc(thumb(p.spotlight.image.src))}"${sizeAttrs(thumb(p.spotlight.image.src))} alt="${esc(p.spotlight.image.alt)}" loading="lazy"></a>
+          </div>`],
     (p.highlights?.length || p.stats?.length) && ['what it does', `${p.highlights?.length ? `
           <dl class="points">
 ${p.highlights.map((h) => `            <div><dt>${esc(h.label)}</dt><dd>${esc(h.text)}</dd></div>`).join('\n')}
@@ -488,7 +496,7 @@ ${p.highlights.map((h) => `            <div><dt>${esc(h.label)}</dt><dd>${esc(h.
         <h3 class="client-name" id="${esc(p.slug)}-name">${p.business?.logo ? logoHtml(p.business, r) : esc(name)}</h3>${many ? `
         <div class="slider-nav">
           <div class="slider-tabs" role="group" aria-label="${esc(name)}: choose what to see">
-${panels.map(([label], i) => `            <button class="chip" type="button" data-slide-to="${i}" aria-pressed="${i === 0}">${label}</button>`).join('\n')}
+${panels.map(([label], i) => `            <button class="chip" type="button" data-slide-to="${i}" aria-pressed="${i === 0}">${esc(label)}</button>`).join('\n')}
           </div>
           <div class="slider-arrows">
             <button class="btn" type="button" data-step="-1" aria-label="${esc(name)}: previous">←</button>
@@ -647,6 +655,11 @@ function validate() {
     if (p.thumbnail && !existsSync(join(ROOT, p.thumbnail))) fail(`${where}: thumbnail ${p.thumbnail} not found`);
     if (p.highlights?.some((h) => !h.label || !h.text)) fail(`${where}: every highlight needs a "label" and a "text"`);
     if (p.testimonial && !(p.testimonial.quote && p.testimonial.name)) fail(`${where}: a testimonial needs a "quote" and a "name"`);
+    if (p.spotlight) {
+      const { tab, title, text, image } = p.spotlight;
+      if (!tab || !title || !text || !image?.alt) fail(`${where}: "spotlight" needs a "tab", "title", "text" and an "image" with "alt" text`);
+      if (!image.src || !existsSync(join(ROOT, image.src))) fail(`${where}: spotlight image ${image.src} not found`);
+    }
     if (p.business) {
       const b = p.business;
       if (!b.name || !b.about) fail(`${where}: "business" needs a "name" and an "about"`);
