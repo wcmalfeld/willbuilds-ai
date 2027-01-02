@@ -270,8 +270,11 @@ function aboutPage() {
   const r = rel(path);
   const body = `
   ${pageHead(r, [['about']], 'About', `${site.name}, ${site.role}`)}
-  <div class="prose">
-${site.about.map((t) => `    <p>${linkify(esc(t))}</p>`).join('\n')}
+  <div class="about-intro">${site.photo ? `
+    <img class="about-photo" src="${r}${esc(site.photo)}"${sizeAttrs(site.photo)} alt="${esc(site.name)}">` : ''}
+    <div class="prose">
+${site.about.map((t) => `      <p>${linkify(esc(t))}</p>`).join('\n')}
+    </div>
   </div>
 ${readmeSection('skills', site.skills.length && tagList(site.skills))}
 ${readmeSection('currently exploring', site.interests.length && `<ul>${site.interests.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`)}

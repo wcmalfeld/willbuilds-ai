@@ -714,6 +714,11 @@ html:not(.js) .slider-nav { display: none; }
   color: var(--color-text-secondary);
 }
 
+/* ---------- about page: text with a headshot on the right, or above it on a phone ---------- */
+.about-intro { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: flex-start; gap: var(--space-5); }
+.about-intro .prose { flex: 1 1 auto; min-width: 0; }
+.about-photo { flex: none; display: block; width: 190px; height: auto; margin-top: var(--space-1); border: 1px solid var(--color-border); }
+
 /* ---------- long-form text (notes, about) ---------- */
 .prose { max-width: var(--measure); }
 .prose p, .prose ul, .prose ol, .prose blockquote, .prose pre { margin: 0 0 var(--space-4); }
@@ -752,6 +757,8 @@ html:not(.js) .slider-nav { display: none; }
   :root { --gutter: 16px; --text-2xl: 28px; --text-xl: 22px; }
   .topbar .wrap { gap: var(--space-2) var(--space-3); }
   .brand svg { height: 28px; }
+  .about-intro { display: block; }
+  .about-photo { width: 160px; margin: 0 0 var(--space-5); }
   .term { margin: var(--space-6) 0; }
   .term-body { padding: var(--space-4); }
   .page-head { margin: var(--space-6) 0 var(--space-5); }
