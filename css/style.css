@@ -199,7 +199,7 @@ img { max-width: 100%; }
 }
 
 /* ---------- homepage logo ---------- */
-.home-logo { max-width: 480px; margin: var(--space-7) auto 0; }
+.home-logo { max-width: 360px; margin: var(--space-7) auto 0; }
 .home-logo svg { display: block; width: 100%; height: auto; }
 
 /* ---------- terminal window (home intro, 404) ---------- */
@@ -759,7 +759,7 @@ html:not(.js) .slider-nav { display: none; }
   :root { --gutter: 16px; --text-2xl: 28px; --text-xl: 22px; }
   .topbar .wrap { gap: var(--space-2) var(--space-3); }
   .brand svg { height: 13px; }
-  .home-logo { max-width: 300px; margin-top: var(--space-6); }
+  .home-logo { max-width: 240px; margin-top: var(--space-6); }
   .term { margin: var(--space-6) 0; }
   .term-body { padding: var(--space-4); }
   .page-head { margin: var(--space-6) 0 var(--space-5); }
